@@ -1,3 +1,8 @@
+## Compact conversion and save flow follow-up
+- `scripts/check-repository.ps1` passed: 151/151 tests in the complete Node suite, plus per-artifact validation and exact self-extract restoration.
+- Chromium 149 verified JA/EN at 320/390/1024/1366px in all four variants. With the same fixture, the first Convert button was 69px higher at 320px width and 72px higher at 1366px. Optional settings were reachable by keyboard and initially closed. At 1366×740, settings stayed beside the scrolled result, without overlap. Expanded options, 600px height and the phone layout scrolled normally.
+- ST exported a custom-named silent H.264 MP4 using the smaller-file preset; MT exported H.264/AAC with default output settings. Both saved the previous ~4s result after the current speed was changed. Save and the result shortcut did not start a new conversion. No page exceptions or unexpected network requests. Physical devices and Safari/Firefox were not checked.
+
 ## Mobile playback controls and single target field follow-up
 - `scripts/check-repository.ps1`: 148/148 tests in the full Node suite plus variant and standalone checks. Regressions cover committing with Apply/Enter, skipping IME composition, rejecting malformed or out-of-range values, and preserving the current result when the panel is only opened.
 - Chromium 149: ST/MT readable and self-extract builds, JA/EN, widths 320/760/761/1366px. The mobile slider is below the video and above metadata, and both the slider's value and focus survive the breakpoint. A portrait fixture also kept the slider within the tested 320 × 740 viewport.

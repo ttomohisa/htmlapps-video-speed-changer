@@ -254,13 +254,24 @@
     .preview-rate { min-width: 88px; padding: 10px 11px; border-radius: 10px; background: var(--surface-muted); text-align: center; }
     .preview-rate span { display: block; color: var(--muted); font-size: 10px; }
     .preview-rate strong { display: block; margin-top: 2px; font-size: 14px; }
-    .duration-card { margin-top: 13px; padding: 13px; border: 1px solid var(--line); border-radius: 11px; background: color-mix(in srgb, var(--surface-muted) 68%, white); }
-    .duration-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .duration-item span { display: block; color: var(--muted); font-size: 10px; }
-    .duration-item strong { display: block; margin-top: 3px; font-size: 18px; letter-spacing: -.015em; }
-    .duration-item.after strong { color: var(--accent); }
-    .duration-diff { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.55; }
-    .target-toggle { width: 100%; margin-top: 10px; }
+    .duration-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 12px; margin-top:12px; padding:8px 0; border-block:1px solid var(--line); }
+    .duration-card { min-width:0; }
+    .duration-grid { display:flex; align-items:center; gap:8px; }
+    .duration-item span { display:block; color:var(--muted); font-size:10px; }
+    .duration-item strong { display:block; margin-top:1px; font-size:16px; line-height:1.25; font-variant-numeric:tabular-nums; }
+    .duration-item.after strong { color:var(--accent); }
+    .duration-arrow { align-self:flex-end; color:var(--muted); font-size:13px; }
+    .target-toggle.button { padding-inline:10px; font-size:11px; min-height:40px; margin-left:auto; }
+    .output-options { margin-top:8px; padding:0; border-bottom:1px solid var(--line); }
+    .output-options > summary { display:flex; align-items:center; gap:8px; justify-content:space-between; min-height:44px; padding:6px 2px; list-style:none; cursor:pointer; font-size:12px; font-weight:700; }
+    .output-options > summary::-webkit-details-marker { display:none; }
+    .output-options > summary svg { width:14px; height:14px; flex:none; color:var(--muted); }
+    .output-options[open] > summary svg { transform:rotate(180deg); }
+    .output-options > summary:hover { color:var(--accent); }
+    .output-options-body { padding:0 0 12px; }
+    .output-options-body .settings-section:first-child { margin-top:0; }
+    .result-jump { display:block; margin:5px auto 0; padding:6px 10px; min-height:40px; border:0; background:transparent; color:var(--accent); font-size:12px; font-weight:700; cursor:pointer; }
+    .result-jump:hover { text-decoration:underline; }
     .target-panel { margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-muted); }
     .settings-section .button { font-weight: 700; }
     .target-panel[hidden] { display: none; }
@@ -283,7 +294,7 @@
     .switch input:checked + .switch-track::after { transform: translateX(18px); }
     .switch input:focus-visible + .switch-track { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
 
-    .convert-panel { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .convert-panel { margin-top: 10px; }
     .sticky-actions-note { margin-top: 8px; color: var(--muted); font-size: 10px; line-height: 1.5; }
     .convert-button { width: 100%; min-height: 46px; }
     .convert-progress { margin-top: 11px; }
@@ -308,6 +319,7 @@
     }
     .advanced-settings { margin-top: 12px; }
     .advanced-settings summary { color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer; }
+    .quality-heading { margin-top:10px; }
     .quality-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 9px; }
     .quality-option { position: relative; min-width: 0; }
     .quality-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -322,11 +334,9 @@
     .quality-option input:disabled + span { cursor: not-allowed; opacity: .58; }
     .quality-help { margin: 8px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
     .convert-result { grid-area: result; align-self: start; min-width: 0; margin: 0 18px 18px; padding: 16px; scroll-margin-top: calc(var(--header-height) + 12px); border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line)); border-radius: 12px; background: var(--surface); }
-    .result-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .result-heading-icon { display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 auto; border-radius: 9px; background: var(--accent-soft); color: var(--accent); }
-    .result-heading-icon svg { width: 18px; height: 18px; }
-    .result-heading h2 { margin: 0; font-size: 17px; }
-    .result-done { margin-left: auto; color: var(--accent); font-size: 11px; }
+    .result-heading { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:6px 12px; }
+    .result-heading h2 { margin:0; font-size:17px; }
+    .result-heading .button { min-height:40px; padding-inline:12px; flex:0 0 auto; margin-left:auto; }
     .result-stale { margin: 9px 0 0; padding: 8px 9px; border-radius: 8px; background: #fff6df; color: #7a5718 !important; font-size: 10px !important; line-height: 1.55; }
     .result-preview { margin-top: 10px; overflow: hidden; border-radius: 10px; background: #0b0c0b; }
     .result-preview video { display: block; width: 100%; height: auto; max-height: 48vh; object-fit: contain; background: #0b0c0b; }
@@ -335,8 +345,9 @@
     .result-metric span { display: block; color: var(--muted); font-size: 9px; }
     .result-metric strong { display: block; margin-top: 2px; font-size: 12px; overflow-wrap: anywhere; }
     .convert-result-summary { margin: 9px 0 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
-    .convert-actions { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; margin-top: 10px; }
-    .convert-actions .button { width: 100%; }
+    .convert-actions { display:flex; flex-wrap:wrap; gap:2px 14px; margin-top:8px; }
+    .convert-actions .button { min-height:40px; padding:6px 0; border:0; background:transparent; color:var(--muted); font-size:12px; }
+    .convert-actions .button:hover { color:var(--accent); }
     .source-details { margin-top: 12px; }
     .source-details summary { color: var(--muted); font-size: 11px; font-weight: 750; cursor: pointer; }
     .source-details .meta-list { margin-top: 8px; }
@@ -439,6 +450,15 @@
     }
     .app-confirm-button.primary { border-color: var(--accent); background: var(--accent); color: white; }
     .app-confirm-button.danger { border-color: var(--danger); background: var(--danger); color: white; }
+    @media (min-width: 900px) and (min-height: 720px) {
+      @supports (overflow: clip) {
+        .workspace { overflow: clip; }
+        .ready-grid:has(.convert-result:not([hidden])) .info-pane:not(:has(
+          #targetDurationPanel:not([hidden]), #outputOptions[open],
+          #convertProgress:not([hidden]), #convertError:not(:empty), #convertErrorDetails:not([hidden])
+        )) { position: sticky; top: calc(var(--header-height) + 12px); }
+      }
+    }
     @media (max-width: 760px) {
       :root { --header-height: 58px; }
       .header-inner { padding-block: 8px; }
@@ -467,9 +487,6 @@
       .preview-frame video { max-height: 48vh; }
       .info-pane { padding: 16px; border-left: 0; }
       .convert-result { margin: 0 12px 12px; padding: 12px; }
-      .convert-actions { grid-template-columns: 1fr 1fr; }
-      .convert-actions .button.primary { grid-column: 1 / -1; }
-      .result-done { width: calc(100% - 38px); margin-left: 38px; }
       .info-head { display: block; }
       #mobileSpeedSlot { margin-top: 10px; }
       #mobileSpeedSlot .section-head, #mobileSpeedSlot .speed-selector-copy { display: none; }
@@ -483,9 +500,8 @@
       #mobileSpeedSlot .speed-input-row .field-label { grid-template-columns: minmax(0, 1fr) minmax(102px, 36%); }
       #mobileSpeedSlot #speedInput { padding-right: 27px; appearance: textfield; font-variant-numeric: tabular-nums; }
       #mobileSpeedSlot #speedInput::-webkit-inner-spin-button, #mobileSpeedSlot #speedInput::-webkit-outer-spin-button { appearance: none; margin: 0; }
-      .target-settings .duration-card { margin-top: 0; }
       .target-field .number-input { font-size: 16px; }
-      .duration-item strong { font-size: 17px; }
+      .duration-toolbar { margin-top:0; }
       .result-preview video { max-height: 42vh; }
       .status-panel { min-height: 290px; }
       .app-toast { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: calc(100vw - 24px); }
@@ -505,8 +521,6 @@
       .drop-actions .button { width: 100%; }
       .meta-row { grid-template-columns: minmax(72px, .75fr) minmax(0, 1.25fr); }
       .quality-options { grid-template-columns: 1fr; }
-      .convert-actions { grid-template-columns: 1fr; }
-      .convert-actions .button.primary { grid-column: auto; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -660,15 +674,16 @@
           </div>
 
           <div class="target-settings settings-section">
-            <div class="duration-card" aria-live="polite">
-              <div class="duration-grid">
-                <div class="duration-item"><span data-i18n="originalDurationLabel">元の長さ</span><strong id="originalDurationValue">—</strong></div>
-                <div class="duration-item after"><span data-i18n="afterDurationLabel">変換後</span><strong id="afterDurationValue">—</strong></div>
+            <div class="duration-toolbar">
+              <div class="duration-card" aria-live="polite">
+                <div class="duration-grid">
+                  <div class="duration-item"><span data-i18n="originalDurationLabel">元の長さ</span><strong id="originalDurationValue">—</strong></div>
+                  <span class="duration-arrow" aria-hidden="true">→</span>
+                  <div class="duration-item after"><span data-i18n="afterDurationLabel">変換後</span><strong id="afterDurationValue">—</strong></div>
+                </div>
               </div>
-              <p class="duration-diff" id="durationDiff">—</p>
+              <button class="button target-toggle" id="targetDurationButton" type="button" aria-expanded="false" aria-controls="targetDurationPanel" data-i18n="targetDurationButton">目標時間から決める</button>
             </div>
-
-            <button class="button target-toggle" id="targetDurationButton" type="button" aria-expanded="false" aria-controls="targetDurationPanel" data-i18n="targetDurationButton">目標時間から決める</button>
             <div class="target-panel" id="targetDurationPanel" hidden>
               <label class="field-label" for="targetTime" data-i18n="targetDurationTitle">変換後の長さ</label>
               <div class="target-field">
@@ -681,8 +696,56 @@
             </div>
           </div>
 
+          <details class="output-options" id="outputOptions">
+            <summary>
+              <span data-i18n="outputOptionsTitle">音声・画質・ファイル名</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="output-options-body">
+              <div class="settings-section">
+                <div class="section-head">
+                  <h3 data-i18n="audioSettingsTitle">音声</h3>
+                  <span class="section-help" data-i18n="audioSettingsHint">書き出しにも反映</span>
+                </div>
+                <div class="switch-row" id="preservePitchRow">
+                  <div class="switch-copy"><strong data-i18n="preservePitchLabel">音程を保つ</strong><span data-i18n="preservePitchBody">速度を変えても声の高さをできるだけ保ちます。</span></div>
+                  <label class="switch"><input id="preservePitchInput" type="checkbox" checked data-i18n-aria-label="preservePitchLabel" aria-label="音程を保つ"><span class="switch-track" aria-hidden="true"></span></label>
+                </div>
+                <div class="switch-row" id="noAudioRow">
+                  <div class="switch-copy"><strong data-i18n="noAudioLabel">音声を削除</strong><span data-i18n="noAudioBody">出力動画から音声を削除します。プレビューも消音します。</span></div>
+                  <label class="switch"><input id="noAudioInput" type="checkbox" data-i18n-aria-label="noAudioLabel" aria-label="音声を削除"><span class="switch-track" aria-hidden="true"></span></label>
+                </div>
+                <p class="quality-help" id="sourceAudioNote" hidden data-i18n="sourceNoAudioNote">元動画に音声がないため、音声設定は必要ありません。</p>
+              </div>
+
+              <div class="settings-section">
+                <div class="section-head">
+                  <h3 data-i18n="outputSettingsTitle">出力</h3>
+                  <span class="section-help" data-i18n="outputSettingsHint">MP4で保存</span>
+                </div>
+                <label class="output-name-field" for="outputNameInput">
+                  <span class="output-name-label" data-i18n="outputNameLabel">ファイル名</span>
+                  <span class="output-name-control">
+                    <input class="text-input" id="outputNameInput" type="text" maxlength="180" autocomplete="off" spellcheck="false" value="video-speed-1.00x">
+                    <span class="file-extension">.mp4</span>
+                  </span>
+                </label>
+                <div class="section-head quality-heading">
+                  <h3 data-i18n="qualityTitle">画質</h3>
+                </div>
+                <div class="quality-options" role="radiogroup" data-i18n-aria-label="qualityTitle" aria-label="画質">
+                  <label class="quality-option"><input type="radio" name="quality" value="high"><span data-i18n="qualityHigh">高画質</span></label>
+                  <label class="quality-option"><input type="radio" name="quality" value="standard" checked><span data-i18n="qualityStandard">標準</span></label>
+                  <label class="quality-option"><input type="radio" name="quality" value="small"><span data-i18n="qualitySmall">ファイルを小さく</span></label>
+                </div>
+                <p class="quality-help" data-i18n="qualityBody">画質を上げるとファイルが大きく、ファイルを小さくすると画質が下がる場合があります。</p>
+              </div>
+            </div>
+          </details>
+
           <div class="convert-panel">
-            <button class="button primary convert-button" id="convertButton" type="button" data-i18n="convertButton">この設定で動画を変換</button>
+            <button class="button primary convert-button" id="convertButton" type="button" data-i18n="convertButton">MP4に変換</button>
+            <button class="result-jump" id="showResultButton" type="button" hidden aria-controls="convertResult" data-i18n="showResult">変換結果を見る</button>
             <div class="convert-progress" id="convertProgress" hidden aria-live="polite">
               <progress id="convertProgressBar" max="1" value="0"></progress>
               <div class="convert-progress-row"><span data-i18n="convertingLabel">動画を変換しています</span><strong id="convertProgressText">0%</strong></div>
@@ -695,57 +758,13 @@
               <pre id="convertErrorDetailText"></pre>
             </details>
           </div>
-
-          <div class="settings-section">
-            <div class="section-head">
-              <h3 data-i18n="audioSettingsTitle">音声</h3>
-              <span class="section-help" data-i18n="audioSettingsHint">書き出しにも反映</span>
-            </div>
-            <div class="switch-row" id="preservePitchRow">
-              <div class="switch-copy"><strong data-i18n="preservePitchLabel">音程を保つ</strong><span data-i18n="preservePitchBody">速度を変えても声の高さをできるだけ保ちます。</span></div>
-              <label class="switch"><input id="preservePitchInput" type="checkbox" checked data-i18n-aria-label="preservePitchLabel" aria-label="音程を保つ"><span class="switch-track" aria-hidden="true"></span></label>
-            </div>
-            <div class="switch-row" id="noAudioRow">
-              <div class="switch-copy"><strong data-i18n="noAudioLabel">音声を削除</strong><span data-i18n="noAudioBody">出力動画から音声を削除します。プレビューも消音します。</span></div>
-              <label class="switch"><input id="noAudioInput" type="checkbox" data-i18n-aria-label="noAudioLabel" aria-label="音声を削除"><span class="switch-track" aria-hidden="true"></span></label>
-            </div>
-            <p class="quality-help" id="sourceAudioNote" hidden data-i18n="sourceNoAudioNote">元動画に音声がないため、音声設定は必要ありません。</p>
-          </div>
-
-          <div class="settings-section">
-            <div class="section-head">
-              <h3 data-i18n="outputSettingsTitle">出力</h3>
-              <span class="section-help" data-i18n="outputSettingsHint">MP4で保存</span>
-            </div>
-            <label class="output-name-field" for="outputNameInput">
-              <span class="output-name-label" data-i18n="outputNameLabel">ファイル名</span>
-              <span class="output-name-control">
-                <input class="text-input" id="outputNameInput" type="text" maxlength="180" autocomplete="off" spellcheck="false" value="video-speed-1.00x">
-                <span class="file-extension">.mp4</span>
-              </span>
-            </label>
-            <details class="advanced-settings" id="advancedSettings">
-              <summary data-i18n="advancedSettingsTitle">詳細設定</summary>
-              <div class="section-head" style="margin-top:10px">
-                <h3 data-i18n="qualityTitle">画質</h3>
-                <span class="section-help" data-i18n="qualityHint">再エンコード品質</span>
-              </div>
-              <div class="quality-options" role="radiogroup" data-i18n-aria-label="qualityTitle" aria-label="画質">
-                <label class="quality-option"><input type="radio" name="quality" value="high"><span data-i18n="qualityHigh">高画質</span></label>
-                <label class="quality-option"><input type="radio" name="quality" value="standard" checked><span data-i18n="qualityStandard">標準</span></label>
-                <label class="quality-option"><input type="radio" name="quality" value="small"><span data-i18n="qualitySmall">ファイルを小さく</span></label>
-              </div>
-              <p class="quality-help" data-i18n="qualityBody">画質を上げるとファイルが大きく、ファイルを小さくすると画質が下がる場合があります。</p>
-            </details>
-          </div>
         </aside>
         <section class="convert-result" id="convertResult" hidden aria-live="polite" aria-labelledby="resultPreviewTitle">
           <div class="result-heading">
-            <span class="result-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
             <h2 id="resultPreviewTitle" tabindex="-1" data-i18n="resultPreviewTitle">変換後の動画</h2>
-            <span class="result-done" data-i18n="convertDoneTitle">変換が完了しました</span>
+            <button class="button primary" id="downloadResultButton" type="button" data-i18n="downloadResultButton">MP4を保存</button>
           </div>
-          <p class="result-stale" id="resultStaleNotice" hidden data-i18n="resultStaleNotice">現在の設定は変換時から変更されています。保存されるのは下の変換結果です。</p>
+          <p class="result-stale" id="resultStaleNotice" hidden data-i18n="resultStaleNotice">設定を変更しました。保存できるのは前回の変換結果です。</p>
           <div class="result-preview">
             <video id="resultPreview" controls playsinline preload="metadata" data-i18n-aria-label="resultPreviewLabel" aria-label="変換後動画のプレビュー"></video>
           </div>
@@ -755,7 +774,6 @@
           </div>
           <p class="convert-result-summary" id="convertResultSummary">—</p>
           <div class="convert-actions">
-            <button class="button primary" id="downloadResultButton" type="button" data-i18n="downloadResultButton">MP4を保存</button>
             <button class="button" id="editSettingsButton" type="button" data-i18n="editSettingsButton">設定を変更</button>
             <button class="button" id="resultAnotherButton" type="button" data-i18n="chooseAnother">別の動画を選択</button>
           </div>
@@ -805,7 +823,7 @@
         <li data-i18n="helpStep1">「動画を選択」から動画を選ぶか、画面へ動画をドロップします。</li>
         <li data-i18n="helpStep2">スライダーまたは倍率入力で速度を決めます。「元動画」のプレビューで速度感を確認できます。</li>
         <li data-i18n="helpStep3">仕上がりの長さから決めるなら「目標時間から決める」を開きます。30秒なら「0:30」と入力し、「適用」を押します。</li>
-        <li data-i18n="helpStep4">ファイル名や画質を確認して変換します。「変換後の動画」で仕上がりを確認し、MP4を保存します。</li>
+        <li data-i18n="helpStep4">必要なら「音声・画質・ファイル名」を開きます。「MP4に変換」を押し、結果を確認してMP4を保存します。</li>
       </ol>
 
       <h3 data-i18n="helpFormatsTitle">対応形式</h3>
@@ -964,16 +982,16 @@ SOFTWARE.</pre>
           errorTitle: '動画を読み込めませんでした', errorDecode: 'このブラウザーで再生できない形式か、ファイルが破損している可能性があります。', errorNotVideo: '動画ファイルを選択してください。',
           chooseAnother: '別の動画を選択', videoPreviewLabel: '選択した動画の速度プレビュー', previewUnavailableTitle: 'この動画はブラウザーでプレビューできません', previewUnavailableBody: '動画情報は読み取れたため、変換は試すことができます。', speedSettingsTitle: '再生速度', speedSettingsBody: '倍率を変えると、プレビューにも反映されます。', sourcePreviewTitle: '元動画', sourcePreviewHint: '選択した速度でプレビュー', resultPreviewTitle: '変換後の動画',
           speedPresetTitle: '速度を選ぶ', speedRangeHint: '0.25〜4.00倍', selectedSpeedLabel: '現在の速度', speedStateSlow: 'ゆっくり', speedStateNormal: '標準', speedStateFast: '速く', customSpeedLabel: '細かく調整', previewSpeedLabel: 'プレビュー', speedRangeError: '0.25〜4.00倍の範囲で指定してください。',
-          originalDurationLabel: '元の長さ', afterDurationLabel: '変換後', durationSame: '元の動画と同じ長さです。', durationShorter: '{time}短くなります。', durationLonger: '{time}長くなります。',
+          originalDurationLabel: '元の長さ', afterDurationLabel: '変換後',
           targetDurationButton: '目標時間から決める', targetDurationClose: '目標時間を閉じる', targetDurationTitle: '変換後の長さ', applyTarget: '適用', targetFormatHint: '秒数だけでも入力できます（例：30、0:30、1:02:30）。', targetFormatError: '秒数か、0:30 のような形式で入力してください。', conversionSettings: '変換設定',
           targetRange: '入力できる目標時間（1秒単位）: {min}〜{max}（0.25〜4.00倍）', targetRangeUnavailable: 'この動画には入力できる1秒単位の目標時間がありません。速度を直接指定してください。', targetSuggestion: '表示は1秒単位の目安です。',
           targetNeedSpeed: '必要な速度: {speed}×', targetInvalidZero: '0秒より長い目標時間を入力してください。', targetOutOfRange: 'この長さは0.25〜4.00倍の範囲では指定できません。',
           audioSettingsTitle: '音声', audioSettingsHint: '書き出しにも反映', preservePitchLabel: '音程を保つ', preservePitchBody: '速度を変えても声の高さをできるだけ保ちます。', preservePitchUnsupported: 'このブラウザーでは音程維持の切り替えを確認できない場合があります。', noAudioLabel: '音声を削除', noAudioBody: '出力動画から音声を削除します。プレビューも消音します。', sourceNoAudioNote: '元動画に音声がないため、音声設定は必要ありません。',
-          outputSettingsTitle: '出力', outputSettingsHint: 'MP4で保存', outputNameLabel: 'ファイル名', advancedSettingsTitle: '詳細設定', qualityTitle: '画質', qualityHint: '再エンコード品質', qualityHigh: '高画質', qualityStandard: '標準', qualitySmall: 'ファイルを小さく', qualityBody: '画質を上げるとファイルが大きく、ファイルを小さくすると画質が下がる場合があります。',
-          convertButton: 'この設定で動画を変換', reconvertButton: '変更した設定で再変換', repeatConvertButton: '同じ設定でもう一度変換', convertingLabel: '動画を変換しています', progressTimeLabel: '処理位置の目安', cancelConvertButton: '変換をキャンセル', cancellingLabel: 'キャンセルしています…', cancelledToast: '変換をキャンセルしました。設定はそのままです。', technicalDetails: '詳細情報', convertDoneTitle: '変換が完了しました', downloadResultButton: 'MP4を保存', editSettingsButton: '設定を変更', resultPreviewLabel: '変換後動画のプレビュー', resultDurationLabel: '動画の長さ', resultSizeLabel: 'ファイルサイズ', resultStaleNotice: '現在の設定は変換時から変更されています。保存されるのは下の変換結果です。', convertSummary: '{speed}× · {audio} · {quality}', audioSummaryPreserve: '音程を保つ', audioSummaryShift: '音程も変える', audioSummaryNone: '音声なし', convertErrorMessage: '動画を変換できませんでした。もう一度試してください。', convertErrorMemory: '端末のメモリが不足した可能性があります。他のタブを閉じるか、短い動画でお試しください。', convertErrorUnsupported: 'この動画の形式を変換できませんでした。別の動画でお試しください。', convertErrorRuntime: '動画変換の処理を開始できませんでした。ブラウザーを再読み込みしてお試しください。', wasmCspErrorMessage: '動画変換の実行がブラウザーのセキュリティ設定でブロックされました。配布用HTMLを再ビルドしてください。', saveStartedToast: 'MP4の保存を開始しました', unsavedResultTitle: '変換結果を破棄しますか？', unsavedResultMessage: '別の動画を選ぶと現在の変換結果は消えます。保存が済んでいない場合は、先にMP4を保存してください。', discardAndChoose: '破棄して選ぶ',
+          outputSettingsTitle: '出力', outputSettingsHint: 'MP4で保存', outputNameLabel: 'ファイル名', qualityTitle: '画質', qualityHigh: '高画質', qualityStandard: '標準', qualitySmall: 'ファイルを小さく', qualityBody: '画質を上げるとファイルが大きく、ファイルを小さくすると画質が下がる場合があります。',
+          convertButton: 'MP4に変換', reconvertButton: '新しい設定で再変換', repeatConvertButton: '同じ設定でもう一度変換', convertingLabel: '動画を変換しています', progressTimeLabel: '処理位置の目安', cancelConvertButton: '変換をキャンセル', cancellingLabel: 'キャンセルしています…', cancelledToast: '変換をキャンセルしました。設定はそのままです。', technicalDetails: '詳細情報', showResult: '変換結果を見る', showPreviousResult: '前回の結果を見る', outputOptionsTitle: '音声・画質・ファイル名', downloadResultButton: 'MP4を保存', editSettingsButton: '設定を変更', resultPreviewLabel: '変換後動画のプレビュー', resultDurationLabel: '動画の長さ', resultSizeLabel: 'ファイルサイズ', resultStaleNotice: '設定を変更しました。保存できるのは前回の変換結果です。', convertSummary: '{speed}× · {audio} · {quality}', audioSummaryPreserve: '音程を保つ', audioSummaryShift: '音程も変える', audioSummaryNone: '音声なし', convertErrorMessage: '動画を変換できませんでした。もう一度試してください。', convertErrorMemory: '端末のメモリが不足した可能性があります。他のタブを閉じるか、短い動画でお試しください。', convertErrorUnsupported: 'この動画の形式を変換できませんでした。別の動画でお試しください。', convertErrorRuntime: '動画変換の処理を開始できませんでした。ブラウザーを再読み込みしてお試しください。', wasmCspErrorMessage: '動画変換の実行がブラウザーのセキュリティ設定でブロックされました。配布用HTMLを再ビルドしてください。', saveStartedToast: 'MP4の保存を開始しました', unsavedResultTitle: '変換結果を破棄しますか？', unsavedResultMessage: '別の動画を選ぶと現在の変換結果は消えます。保存が済んでいない場合は、先にMP4を保存してください。', discardAndChoose: '破棄して選ぶ',
           sourceDetailsSummary: '元動画の情報', durationLabel: '長さ', resolutionLabel: '解像度', sizeLabel: '容量', formatLabel: '形式',
           developmentNote: 'v1.0.0 正式版です。動画の読み込みから速度変更、変換、保存までブラウザー内で完結します。',
-          helpBasicsTitle: '使い方', helpStep1: '「動画を選択」から動画を選ぶか、画面へ動画をドロップします。スマホで写真アプリから読み込めない場合は、動画を端末に保存して「ファイルから選ぶ」をお試しください。', helpStep2: 'スライダーまたは倍率入力で速度を決めます。「元動画」のプレビューで速度感を確認できます。', helpStep3: '仕上がりの長さから決めるなら「目標時間から決める」を開きます。30秒なら「0:30」と入力し、「適用」を押します。', helpStep4: '必要に応じて音声・出力設定を調整し、速度設定の下にある変換ボタンを押します。「変換後の動画」で仕上がりを確認し、MP4を保存します。',
+          helpBasicsTitle: '使い方', helpStep1: '「動画を選択」から動画を選ぶか、画面へ動画をドロップします。スマホで写真アプリから読み込めない場合は、動画を端末に保存して「ファイルから選ぶ」をお試しください。', helpStep2: 'スライダーまたは倍率入力で速度を決めます。「元動画」のプレビューで速度感を確認できます。', helpStep3: '仕上がりの長さから決めるなら「目標時間から決める」を開きます。30秒なら「0:30」と入力し、「適用」を押します。', helpStep4: '必要なら「音声・画質・ファイル名」を開きます。「MP4に変換」を押し、結果を確認してMP4を保存します。',
            helpFormatsTitle: '対応形式', helpFormatsBody: 'プレビューはブラウザー標準の動画再生機能を使います。再生できない動画でも、動画情報を読み取れた場合は変換を試せます。',
           helpPrivacyTitle: 'プライバシー', helpPrivacyBody: '選択した動画はブラウザー内だけで扱います。このアプリから外部サーバーへアップロードしません。',
           buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: 'ライセンス', builtAt: '生成日時', licenseTextTitle: 'ライセンス全文', thirdPartyTitle: '使用ライブラリ・ライセンス', hostedMtOnly: '（GitHub PagesのMT版のみ）', thirdPartySources: 'ライセンス詳細と入手先',
@@ -993,16 +1011,16 @@ SOFTWARE.</pre>
           errorTitle: 'Could not load the video', errorDecode: 'The format may not be playable in this browser, or the file may be damaged.', errorNotVideo: 'Choose a video file.',
           chooseAnother: 'Choose another video', videoPreviewLabel: 'Speed preview of the selected video', previewUnavailableTitle: 'This video cannot be previewed in the browser', previewUnavailableBody: 'Its media information was read successfully, so you can still try converting it.', speedSettingsTitle: 'Playback speed', speedSettingsBody: 'Speed changes are applied to the preview immediately.', sourcePreviewTitle: 'Original video', sourcePreviewHint: 'Preview at the selected speed', resultPreviewTitle: 'Converted video',
           speedPresetTitle: 'Choose a speed', speedRangeHint: '0.25× to 4.00×', selectedSpeedLabel: 'Current speed', speedStateSlow: 'Slower', speedStateNormal: 'Normal', speedStateFast: 'Faster', customSpeedLabel: 'Fine tune', previewSpeedLabel: 'Preview', speedRangeError: 'Enter a speed from 0.25× to 4.00×.',
-          originalDurationLabel: 'Original', afterDurationLabel: 'After', durationSame: 'Same duration as the original.', durationShorter: '{time} shorter.', durationLonger: '{time} longer.',
+          originalDurationLabel: 'Original', afterDurationLabel: 'After',
           targetDurationButton: 'Set by target duration', targetDurationClose: 'Close target duration', targetDurationTitle: 'Final duration', applyTarget: 'Apply', targetFormatHint: 'Enter seconds or a time like 30, 0:30, or 1:02:30.', targetFormatError: 'Enter seconds or a time like 0:30.', conversionSettings: 'Conversion settings',
           targetRange: 'Available whole-second targets: {min}–{max} (0.25×–4.00×)', targetRangeUnavailable: 'No whole-second target fits this video and the input limits. Set the speed directly.', targetSuggestion: 'Suggested time, rounded to the nearest second.',
           targetNeedSpeed: 'Required speed: {speed}×', targetInvalidZero: 'Enter a target duration longer than 0 seconds.', targetOutOfRange: 'This duration requires a speed outside the 0.25× to 4.00× range.',
           audioSettingsTitle: 'Audio', audioSettingsHint: 'Applied to export', preservePitchLabel: 'Preserve pitch', preservePitchBody: 'Keeps voices closer to their original pitch when speed changes.', preservePitchUnsupported: 'Pitch preservation may not be switchable in this browser.', noAudioLabel: 'Remove audio', noAudioBody: 'Removes audio from the exported video and mutes the preview.', sourceNoAudioNote: 'The source video has no audio, so audio settings are not needed.',
-          outputSettingsTitle: 'Output', outputSettingsHint: 'Save as MP4', outputNameLabel: 'File name', advancedSettingsTitle: 'Advanced settings', qualityTitle: 'Quality', qualityHint: 'Re-encode quality', qualityHigh: 'High quality', qualityStandard: 'Standard', qualitySmall: 'Smaller file', qualityBody: 'Higher quality can create a larger file. Smaller file can reduce image quality.',
-          convertButton: 'Convert with these settings', reconvertButton: 'Reconvert with changed settings', repeatConvertButton: 'Convert again with same settings', convertingLabel: 'Converting video', progressTimeLabel: 'Approx. media position', cancelConvertButton: 'Cancel conversion', cancellingLabel: 'Cancelling…', cancelledToast: 'Conversion cancelled. Your settings are unchanged.', technicalDetails: 'Technical details', convertDoneTitle: 'Conversion complete', downloadResultButton: 'Save MP4', editSettingsButton: 'Change settings', resultPreviewLabel: 'Preview of the converted video', resultDurationLabel: 'Video duration', resultSizeLabel: 'File size', resultStaleNotice: 'The current settings have changed since this result was created. Save downloads the result shown below.', convertSummary: '{speed}× · {audio} · {quality}', audioSummaryPreserve: 'Preserve pitch', audioSummaryShift: 'Shift pitch', audioSummaryNone: 'No audio', convertErrorMessage: 'Could not convert the video. Try again.', convertErrorMemory: 'The device may be low on memory. Close other tabs or try a shorter video.', convertErrorUnsupported: 'This video format could not be converted. Try another video.', convertErrorRuntime: 'Video conversion could not start. Reload the browser and try again.', wasmCspErrorMessage: 'Video conversion was blocked by the page security policy. Rebuild the distributable HTML.', saveStartedToast: 'Started saving the MP4', unsavedResultTitle: 'Discard the converted video?', unsavedResultMessage: 'Choosing another video will discard this result. If you have not saved the MP4 yet, save it first.', discardAndChoose: 'Discard and choose',
+          outputSettingsTitle: 'Output', outputSettingsHint: 'Save as MP4', outputNameLabel: 'File name', qualityTitle: 'Quality', qualityHigh: 'High quality', qualityStandard: 'Standard', qualitySmall: 'Smaller file', qualityBody: 'Higher quality can create a larger file. Smaller file can reduce image quality.',
+          convertButton: 'Convert to MP4', reconvertButton: 'Convert with new settings', repeatConvertButton: 'Convert again with same settings', convertingLabel: 'Converting video', progressTimeLabel: 'Approx. media position', cancelConvertButton: 'Cancel conversion', cancellingLabel: 'Cancelling…', cancelledToast: 'Conversion cancelled. Your settings are unchanged.', technicalDetails: 'Technical details', showResult: 'View result', showPreviousResult: 'View previous result', outputOptionsTitle: 'Audio, quality and file name', downloadResultButton: 'Save MP4', editSettingsButton: 'Change settings', resultPreviewLabel: 'Preview of the converted video', resultDurationLabel: 'Video duration', resultSizeLabel: 'File size', resultStaleNotice: 'Settings changed. Save MP4 downloads the previous result.', convertSummary: '{speed}× · {audio} · {quality}', audioSummaryPreserve: 'Preserve pitch', audioSummaryShift: 'Shift pitch', audioSummaryNone: 'No audio', convertErrorMessage: 'Could not convert the video. Try again.', convertErrorMemory: 'The device may be low on memory. Close other tabs or try a shorter video.', convertErrorUnsupported: 'This video format could not be converted. Try another video.', convertErrorRuntime: 'Video conversion could not start. Reload the browser and try again.', wasmCspErrorMessage: 'Video conversion was blocked by the page security policy. Rebuild the distributable HTML.', saveStartedToast: 'Started saving the MP4', unsavedResultTitle: 'Discard the converted video?', unsavedResultMessage: 'Choosing another video will discard this result. If you have not saved the MP4 yet, save it first.', discardAndChoose: 'Discard and choose',
           sourceDetailsSummary: 'Source video information', durationLabel: 'Duration', resolutionLabel: 'Resolution', sizeLabel: 'File size', formatLabel: 'Format',
           developmentNote: 'v1.0.0 is the stable release. Loading, speed adjustment, conversion, and saving run in the browser.',
-          helpBasicsTitle: 'How to use', helpStep1: 'Choose a video or drop a video onto the page. On mobile, if the photo picker cannot open your video, save it to your device and try Browse files.', helpStep2: 'Use the slider or enter a speed directly. Original video previews the selected speed.', helpStep3: 'To set the speed by duration, open Set by target duration. For 30 seconds, enter 0:30 and select Apply.', helpStep4: 'Adjust Audio and Output if needed, then use the conversion button below the speed settings. Review Converted video and save the MP4.',
+          helpBasicsTitle: 'How to use', helpStep1: 'Choose a video or drop a video onto the page. On mobile, if the photo picker cannot open your video, save it to your device and try Browse files.', helpStep2: 'Use the slider or enter a speed directly. Original video previews the selected speed.', helpStep3: 'To set the speed by duration, open Set by target duration. For 30 seconds, enter 0:30 and select Apply.', helpStep4: 'Open Audio, quality and file name if you need to make changes. Select Convert to MP4, review the result, then save it.',
            helpFormatsTitle: 'Formats', helpFormatsBody: 'Preview uses the browser’s native video playback support. If preview is unavailable but media information can be read, conversion can still be attempted.',
           helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'The selected video is handled only inside your browser. This app does not upload it to any server.',
           buildInfo: 'About this app', appVersion: 'Version', appLicense: 'License', builtAt: 'Built at', licenseTextTitle: 'Full license text', thirdPartyTitle: 'Third-party libraries & licenses', hostedMtOnly: '(GitHub Pages MT only)', thirdPartySources: 'Licenses and source code',
@@ -1272,14 +1290,10 @@ SOFTWARE.</pre>
         updateAudioUi();
         $('#originalDurationValue').textContent = formatDuration(duration);
         if (!valid || !Number.isFinite(duration)) {
-          $('#afterDurationValue').textContent = '—'; $('#durationDiff').textContent = '—'; updateTargetFeedback(); return;
+          $('#afterDurationValue').textContent = '—'; updateTargetFeedback(); return;
         }
         const after = duration / currentSpeed;
         $('#afterDurationValue').textContent = formatDuration(after);
-        const diff = after - duration;
-        if (Math.abs(diff) < .5) $('#durationDiff').textContent = translate('durationSame');
-        else if (diff < 0) $('#durationDiff').textContent = interpolate('durationShorter', { time: formatDuration(Math.abs(diff)) });
-        else $('#durationDiff').textContent = interpolate('durationLonger', { time: formatDuration(diff) });
         if (syncTarget && targetPanelOpen) writeTargetFromSeconds(after);
         updateTargetFeedback();
       }
@@ -1469,8 +1483,12 @@ SOFTWARE.</pre>
         else button.textContent = translate('repeatConvertButton');
       }
       function markResultStaleIfNeeded() {
-        if (!resultBlob || !resultSnapshot) { updateConvertButtonLabel(); return; }
-        $('#resultStaleNotice').hidden = resultSnapshot.settingsKey === conversionSettingsKey();
+        const jump = $('#showResultButton');
+        jump.hidden = !resultBlob || !resultSnapshot;
+        if (jump.hidden) { updateConvertButtonLabel(); return; }
+        const stale = resultSnapshot.settingsKey !== conversionSettingsKey();
+        $('#resultStaleNotice').hidden = !stale;
+        jump.textContent = translate(stale ? 'showPreviousResult' : 'showResult');
         updateConvertButtonLabel();
       }
       function refreshResultUi() {
@@ -1484,12 +1502,17 @@ SOFTWARE.</pre>
         $('#resultSizeMetric').textContent = `${formatBytes(resultSnapshot.sourceSize)} → ${formatBytes(resultBlob.size)}`;
         markResultStaleIfNeeded();
       }
+      function revealResult() {
+        if (!resultBlob || $('#convertResult').hidden || $('#helpDialog').open || $('#appConfirmDialog').open) return;
+        $('#resultPreviewTitle').focus({ preventScroll: true });
+        $('#convertResult').scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'auto' : 'smooth', block: 'start' });
+      }
       function clearConvertedResult() {
         const resultPreview = $('#resultPreview');
         try { resultPreview.pause(); resultPreview.removeAttribute('src'); resultPreview.load(); } catch { /* best effort */ }
         if (resultUrl) { URL.revokeObjectURL(resultUrl); blobUrls.delete(resultUrl); resultUrl = ''; }
         resultBlob = null; resultSnapshot = null;
-        $('#convertResult').hidden = true; $('#resultStaleNotice').hidden = true;
+        $('#convertResult').hidden = true; $('#resultStaleNotice').hidden = true; $('#showResultButton').hidden = true;
         $('#convertResultSummary').textContent = '—'; $('#resultDurationMetric').textContent = '—'; $('#resultSizeMetric').textContent = '—';
         updateConvertButtonLabel();
       }
@@ -1560,10 +1583,7 @@ SOFTWARE.</pre>
           const preview = $('#resultPreview'); preview.src = resultUrl; preview.load();
           $('#convertResult').hidden = false; updateProgress(1); refreshResultUi();
           requestAnimationFrame(() => {
-            // A late frame must not reveal an obsolete result or steal focus behind a modal.
-            if (runId !== conversionGeneration || !resultBlob || $('#convertResult').hidden || $('#helpDialog').open || $('#appConfirmDialog').open) return;
-            $('#resultPreviewTitle').focus({ preventScroll: true });
-            $('#convertResult').scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'auto' : 'smooth', block: 'start' });
+            if (runId === conversionGeneration) revealResult();
           });
         } catch (error) {
           if (runId !== conversionGeneration) return;
@@ -1714,6 +1734,7 @@ SOFTWARE.</pre>
       $('#outputNameInput').addEventListener('input', () => { outputNameDirty = true; });
       $('#convertButton').addEventListener('click', convertCurrentVideo);
       $('#cancelConvertButton').addEventListener('click', cancelCurrentConversion);
+      $('#showResultButton').addEventListener('click', revealResult);
       $('#downloadResultButton').addEventListener('click', () => {
         if (!resultUrl || !resultBlob) return;
         const link = document.createElement('a'); link.href = resultUrl; link.download = resultFileName(); document.body.append(link); link.click(); link.remove();

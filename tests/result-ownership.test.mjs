@@ -749,3 +749,22 @@ test('Unfiltered mobile file picker rejects non-video files through the normal v
   await h.get('retryFileButton').emit('click');
   assert.equal(h.get('fileInput').clicked, true);
 });
+
+test('View result appears only with an output, labels stale results, and focuses the heading', async () => {
+  const h=harness('en', {reducedMotion:true});
+  await h.load('source.mp4',10);
+  const jump=h.get('showResultButton');
+  assert.equal(jump.hidden,true);
+  await h.api.convertCurrentVideo();
+  assert.equal(jump.hidden,false);
+  assert.equal(jump.textContent,'View result');
+  h.api.setSpeed(2);
+  assert.equal(jump.textContent,'View previous result');
+  assert.equal(h.get('resultStaleNotice').hidden,false);
+  const focusCalls=h.get('resultPreviewTitle').focusCalls;
+  await jump.emit('click');
+  assert.equal(h.get('resultPreviewTitle').focusCalls,focusCalls+1);
+  assert.equal(h.get('convertResult').scrollOptions.behavior,'auto');
+  await h.load('replacement.mp4',5);
+  assert.equal(jump.hidden,true);
+});

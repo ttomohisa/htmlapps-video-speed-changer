@@ -28,6 +28,10 @@ test('Desktop places the converted result under the source and keeps settings se
  assert.match(css,/grid-template-areas:\s*"source settings"\s*"result settings"/);
  for(const [selector,area]of [['preview-pane','source'],['info-pane','settings'],['convert-result','result']])assert.match(css,new RegExp('\\.'+selector+'\\s*\\{[^}]*grid-area:\\s*'+area));
 });
+test('A roomy desktop keeps compact settings beside the result without fixing expanded controls',()=>{
+ assert.match(css,/@media \(min-width: 900px\) and \(min-height: 720px\)[\s\S]*?\.ready-grid:has\(\.convert-result:not\(\[hidden\]\)\)[\s\S]*?#outputOptions\[open\][\s\S]*?position: sticky/);
+ assert.doesNotMatch(css,/\.info-pane[^{}]*\{[^{}]*position:\s*fixed/);
+});
 test('Narrow workflow keeps speed controls immediately after the source, followed by the result',()=>{
  const mobile=css.slice(css.indexOf('@media (max-width: 760px)'));
  assert.match(mobile,/grid-template-areas:\s*"source"\s*"settings"\s*"result"/);
@@ -58,12 +62,19 @@ test('Live-preview explanation appears once inside the current-speed card, not b
  assert.equal(workspace.slice(workspace.indexOf('id="speedSettingsTitle"'),start).includes('data-i18n="speedSettingsBody"'),false);
  assert.match(html,/speedSettingsBody: 'Speed changes are applied to the preview immediately.'/);
 });
-test('One conversion action with progress and cancellation follows speed settings before audio and output options',()=>{
- const speedEnd=workspace.indexOf('id="targetResult"'),convert=workspace.indexOf('id="convertButton"'),progress=workspace.indexOf('id="convertProgress"'),cancel=workspace.indexOf('id="cancelConvertButton"'),audio=workspace.indexOf('data-i18n="audioSettingsTitle"'),output=workspace.indexOf('data-i18n="outputSettingsTitle"');
- assert.ok(speedEnd<convert&&convert<progress&&progress<cancel&&cancel<audio&&audio<output,'conversion must be reachable immediately after choosing speed');
- assert.equal([...workspace.matchAll(/id="convertButton"/g)].length,1,'one primary conversion action');
- assert.ok(ancestors('convertButton').includes('settingsPane'));
- assert.ok(ancestors('cancelConvertButton').includes('settingsPane'));
+test('Duration, optional settings and the single conversion action follow their natural order',()=>{
+ const speedEnd=workspace.indexOf('id="targetResult"'),options=workspace.indexOf('id="outputOptions"'),convert=workspace.indexOf('id="convertButton"'),progress=workspace.indexOf('id="convertProgress"'),cancel=workspace.indexOf('id="cancelConvertButton"');
+ assert.ok(speedEnd<options&&options<convert&&convert<progress&&progress<cancel);
+ assert.match(workspace,/<details class="output-options" id="outputOptions">/);
+ for (const id of ['outputNameInput','preservePitchInput','noAudioInput']) assert.ok(ancestors(id).includes('outputOptions'));
+ assert.ok(!ancestors('convertButton').includes('outputOptions'));
+ assert.equal([...workspace.matchAll(/id="convertButton"/g)].length,1);
+ assert.match(workspace,/<div class="duration-toolbar">[\s\S]*?id="originalDurationValue"[\s\S]*?id="afterDurationValue"[\s\S]*?id="targetDurationButton"/);
+});
+test('Save stays at the top of the result rather than below the video',()=>{
+ assert.match(workspace,/<div class="result-heading">[\s\S]*?id="downloadResultButton"[\s\S]*?<div class="result-preview">/);
+ assert.equal([...workspace.matchAll(/id="downloadResultButton"/g)].length,1);
+ assert.ok(ancestors('showResultButton').includes('settingsPane'));
 });
 
 test('Mobile hides the privacy badge and provides an unfiltered file picker in each input state', () => {

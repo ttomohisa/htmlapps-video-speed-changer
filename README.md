@@ -26,9 +26,9 @@ Change a video's speed from 0.25× to 4.00×, check its resulting duration, and 
 1. Open the ST app, or use MT on a compatible isolated host.
 2. Choose or drop one video. On mobile, if the photo picker (including Google Photos) does not open a video, save it to your device and use **Browse files**. The available file providers depend on your browser and OS.
 3. Set speed from 0.25× to 4.00×. Alternatively, open **Set by target duration**, enter a time like `0:30` (or `30` seconds), and select **Apply**. On phones, the speed controls sit directly below the video. The initial value is only a rounded suggestion.
-4. Choose audio behavior and, if needed, output quality in **Advanced settings**.
-5. Check the filename, then choose **Convert with these settings** directly below the speed/target-duration controls. Progress and cancellation appear in the same place.
-6. Preview the result, compare duration/file size, and choose **Save MP4**.
+4. Open **Audio, quality and file name** if you need to change the defaults.
+5. Select **Convert to MP4**. Progress and cancellation stay next to the button.
+6. Review **Converted video** and select **Save MP4** next to the title.
 
 If native video preview fails, embedded FFmpeg can inspect some files and allow conversion without a native preview. Support for every codec or damaged file is not guaranteed.
 
