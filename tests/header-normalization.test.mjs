@@ -30,9 +30,26 @@ function objectBlock(source, start) {
 
 for (const file of files) {
   const html = fs.readFileSync(path.resolve(root, file), 'utf8');
-  test(`${file}: header version matches three-part app version`, () => {
+  test(`${file}: version stays out of the header and appears in app information and the desktop footer`, () => {
     assert.match(config.version, /^\d+\.\d+\.\d+$/);
-    assert.equal(html.match(/class="version-badge"[^>]*>([^<]+)/)?.[1], `v${config.version}`);
+    assert.doesNotMatch(html, /versionBadge|version-badge|footerName/);
+    assert.match(html, /<footer>.*id="footerVersion".*MIT License.*htmlapps-video-speed-changer/);
+    assert.match(html, /@media \(max-width: 760px\) \{[\s\S]*?footer \{ display: none; \}/);
+    assert.match(html, /id="helpOfflineNote"[^>]*>[^<]*<\/p>\s*<details class="build-details">[\s\S]*?id="buildVersion"[\s\S]*?MIT License[\s\S]*?id="builtAt"[\s\S]*?GPL-2\.0-or-later[\s\S]*?GitHub PagesのMT版のみ[\s\S]*?<!-- APP:HELP:END -->/);
+    const init = html.match(/(^      \$\('#footerVersion'\)[\s\S]*?)^      applyLanguage\(\);/m)?.[1];
+    assert.ok(init, 'runtime initializes build information');
+    for (const variant of ['single-thread', 'multi-thread']) {
+      const elements = new Map();
+      const $ = selector => {
+        if (!elements.has(selector)) elements.set(selector, {});
+        return elements.get(selector);
+      };
+      vm.runInNewContext(init, { $, APP_CONFIG: config, RUNTIME_THREADING: variant, BUILD_MANIFEST: { generatedAtUtc: '2026-12-07T22:21:23Z' } }, { timeout: 1000 });
+      assert.equal($('#footerVersion').textContent, `v${config.version}`);
+      assert.equal($('#buildVersion').textContent, config.version);
+      assert.equal($('#builtAt').textContent, '2026-12-07 22:21 UTC');
+      assert.equal($('#mtHelperNotice').hidden, variant === 'single-thread');
+    }
     if (!file.startsWith('src/') && appId !== 'face-redactor') {
       const embeddedStart = html.search(/const APP_CONFIG\s*=/);
       assert.ok(embeddedStart >= 0, 'built app config exists');
@@ -64,6 +81,7 @@ for (const file of files) {
       }
       return elements.get(id);
     }
+    for (const id of ['aboutTitle', 'appVersionLabel', 'appLicenseLabel', 'builtAtLabel']) get(id);
     const languageButton = get(face ? 'languageToggle' : 'languageButton');
     const helpButton = get(face ? 'helpToggle' : 'helpButton');
     const languageLabel = cutter ? get('languageLabel') : languageButton;
@@ -82,6 +100,9 @@ for (const file of files) {
       const expectedHelp = face ? (language === 'ja' ? '使い方と注意事項' : 'Help & notes') : t(cutter ? 'help' : 'helpTitle');
       assert.equal(helpButton.title, expectedHelp);
       assert.equal(helpButton.getAttribute('aria-label'), expectedHelp);
+      for (const [id, expected] of Object.entries(language === 'ja' ? { aboutTitle: 'アプリ情報', appVersionLabel: 'バージョン', appLicenseLabel: 'ライセンス', builtAtLabel: '生成日時' } : { aboutTitle: 'About this app', appVersionLabel: 'Version', appLicenseLabel: 'License', builtAtLabel: 'Built at' })) {
+        assert.equal(get(id).textContent, expected);
+      }
       const privacy = face ? get('localProcessingText').textContent : t(cutter ? 'privacy' : 'localBadge');
       assert.match(privacy, language === 'ja' ? /完全ローカル処理/ : /fully local/i);
     }

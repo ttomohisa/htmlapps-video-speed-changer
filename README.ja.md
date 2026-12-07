@@ -102,6 +102,8 @@ Node状態テストは実際のアプリスクリプトを合成DOM・動画情�
 
 ## ライセンスと依存物
 
+バージョン、生成日時（UTC）、ライセンスは「使い方と注意事項」の末尾にある「アプリ情報」で確認できます。PCのフッターからは、このリポジトリを開けます。
+
 アプリソースは [MIT](LICENSE)、内包するFFmpeg/x264のST／MTバイナリはGPL-2.0-or-laterです。Builder v1.10.7の対応ソースに関する条件を維持します。Pages補助スクリプトはcoi-serviceworker 0.1.7（MIT）をcommitとSHA-256で固定しています。詳しくは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。
 
 Copyright © 2026 ttomohisa。バグ報告・提案はGitHub Issuesへ。[CONTRIBUTING.md](CONTRIBUTING.md) も参照してください。

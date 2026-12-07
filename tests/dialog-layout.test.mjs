@@ -18,13 +18,14 @@ test('Existing Help shell retains its fixed header and shrinkable inner scroll b
 test('Existing decorative shield precedes truthful local-processing labels',()=>{
   const badge=html.match(/<div class="local-badge">([\s\S]*?)<\/div>/)[1];assert.match(badge,/<svg[^>]*aria-hidden="true"/);assert.match(badge,/M12 3 5 6v5/);assert.ok(badge.indexOf('<svg')<badge.indexOf('data-i18n="localBadge"'));assert.ok(html.includes('Fully local processing'));assert.ok(html.includes('完全ローカル処理'));
 });
-test('Narrow English header keeps its title and version visible without shrinking actions',()=>{
+test('Narrow English header can wrap its title without shrinking language and Help actions',()=>{
   const narrow=css.slice(css.indexOf('@media (max-width: 420px)'));
   const brand=narrow.match(/\.brand-name\s*\{([^}]+)\}/)?.[1]||'';
-  const version=narrow.match(/\.version-badge\s*\{([^}]+)\}/)?.[1]||'';
   const actions=narrow.match(/\.header-actions\s*\{([^}]+)\}/)?.[1]||'';
-  assert.match(brand,/display\s*:\s*flex/);assert.match(brand,/flex-wrap\s*:\s*wrap/);assert.match(brand,/white-space\s*:\s*normal/);assert.match(brand,/overflow\s*:\s*visible/);
-  assert.match(version,/flex\s*:\s*0 0 auto/);assert.match(version,/margin-left\s*:\s*0/);assert.match(actions,/flex-shrink\s*:\s*0/);
+  assert.match(brand,/white-space\s*:\s*normal/);
+  assert.match(brand,/overflow-wrap\s*:\s*anywhere/);
+  assert.doesNotMatch(css,/\.version-badge/);
+  assert.match(actions,/flex-shrink\s*:\s*0/);
 });
 for(const reducedMotion of [false,true])test(`Change settings reveals its focused input without changing values; reduced motion ${reducedMotion}`,()=>{
   const callbacks=new Map(),calls=[],frames=[];const input={value:'2.00',focus:options=>calls.push(['focus','input',options]),scrollIntoView:options=>calls.push(['scroll','input',options])};

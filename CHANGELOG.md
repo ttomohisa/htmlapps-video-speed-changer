@@ -1,6 +1,10 @@
 # Changelog
 
-## 1.1.2 - Unreleased
+## Unreleased
+
+- Remove the header version badge. Add a collapsible About section for build and license information, and align the desktop footer with Large Print Tiler.
+
+## 1.1.2 - 2026-11-12
 
 - Hide the local-processing badge at mobile widths while keeping desktop disclosure and the Help privacy description.
 - Offer a second, unrestricted system-file picker on mobile for videos that cannot be opened through the video/photo picker. Both selectors share file validation, change/cancel, and unsaved-result confirmation; retain drag-and-drop and the original video picker.

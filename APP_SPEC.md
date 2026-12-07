@@ -166,7 +166,8 @@ Cancellation returns from `processing` to `ready` while preserving source/settin
 - Narrow layouts retain source → settings → result order so speed controls stay near the source. Successful conversion focuses/reveals the result, respecting reduced motion; late frames after source replacement and open modal dialogs must not steal focus.
 - Keep the settings column compact: retain the live-preview explanation once inside the current-speed card, not below the section heading; align fine-tuning label/input in one row and avoid empty error spacing.
 - Place one conversion action, progress, cancellation and errors immediately after speed/target-duration controls, before the secondary Audio and Output settings, on desktop and narrow screens. Preserve editable filenames, older-result retention and the separate result/Save region.
-- Hide the app-name/license/local-processing footer at the existing smartphone breakpoint (760px and below); desktop retains it.
+- Do not show the version in the header. The desktop footer shows the version, MIT License and a GitHub link; it stays hidden at 760px and below.
+- The final Help disclosure shows the version, UTC build time, MIT license text and third-party notices in both languages. Distinguish the GPL-2.0-or-later FFmpeg/x264 core from the MIT app, and identify the MIT isolation helper only on MT.
 - Help privacy copy describes browser-local processing without catalog branding.
 - Browser Kitty accent `#16624F`.
 - SVG icons, no emoji UI icons.
@@ -294,7 +295,7 @@ ST and MT retain the same speed/audio, source/result ownership, cancellation, fa
 ## Header normalization (1.0.1)
 
 - The language button shows EN in Japanese and JA in English. Its title and accessible name describe the destination in the current UI language.
-- Help retains its localized title and accessible name; the header version matches the current app package.
+- Help retains its localized title and accessible name. The version is shown in Help and the desktop footer instead of the header.
 
 ## Icon refresh (1.0.2)
 
@@ -305,7 +306,7 @@ ST and MT retain the same speed/audio, source/result ownership, cancellation, fa
 
 - Lock root/body background scrolling only while a native modal dialog is open; restore ordinary scrolling on close.
 - Preserve the existing fixed Help header, inner scrolling body and decorative local-processing shield.
-- At widths up to 420 px, allow the title and version to wrap without clipping the version or shrinking the language/Help actions; preserve desktop header layout.
+- At widths up to 420 px, allow the app name to wrap without shrinking the language/Help actions; preserve the desktop header layout.
 
 - Change settings focuses and scrolls the existing speed input into view together, without changing its value; reduced-motion preferences disable smooth scrolling.
 
