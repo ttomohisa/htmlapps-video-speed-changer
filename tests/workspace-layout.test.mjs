@@ -89,5 +89,8 @@ test('Mobile hides the privacy badge and provides an unfiltered file picker in e
  }
  assert.match(html, /chooseFile: 'ファイルから選ぶ'/);
  assert.match(html, /chooseFile: 'Browse files'/);
- assert.match(html, /filePickerHint: '写真アプリで開けない場合/);
+ assert.match(mobile, /\.drop-instruction\s*\{\s*display:\s*none;/);
+ assert.match(html, /<p class="drop-instruction" data-i18n="dropBody">動画をここにドロップ<\/p>/);
+ assert.match(html, /dropBody: 'Drop a video here'/);
+ assert.doesNotMatch(html, /filePickerHint|file-picker-hint|写真アプリで開けない場合|if the photo picker cannot open/i);
 });
