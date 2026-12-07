@@ -39,10 +39,10 @@ Core user flow:
 - `result duration = source duration / speed`.
 - `speed = source duration / target duration`.
 - The selected speed is the canonical internal value.
-- Opening/closing target-duration settings never applies its rounded suggestion or changes selected speed, preview playback rate, automatic/edited filename, or result freshness. Only deliberately editing a target field invokes the existing calculation, range validation, and three-decimal speed rounding.
+- Opening/closing target-duration settings never applies its rounded suggestion or changes selected speed, preview playback rate, automatic/edited filename, or result freshness. Only **Apply** or Enter commits the target, validates it, and rounds speed to three decimals. The single field accepts whole seconds, M:SS, and H:MM:SS, including full-width digits/colon; malformed text is not silently normalized.
 - With finite positive source duration `D`, show a read-only Japanese/English whole-second input range: `max(1, ceil(D / 4))` through `min(3599999, floor(D / 0.25))`. The upper input limit is 999:59:59. Do not round endpoints outward.
 - If no whole-second target fits both the speed range and input limits, explain that users can set speed directly. Without valid metadata, hide the range rather than guessing. Refresh guidance after source replacement, native/fallback metadata, and language changes.
-- Auto-filled target fields are suggestions rounded to whole seconds and bounded by the existing input limits; opening them must not create zero/out-of-range validation errors. Deliberate zero/out-of-range edits keep the existing messages and do not apply a new speed.
+- The auto-filled target is a suggestion rounded to whole seconds and bounded by the existing input limits; opening the disclosure must not create zero/out-of-range validation errors. Applying zero or an out-of-range duration shows the corresponding validation message and leaves the speed unchanged.
 - Browser preview uses `playbackRate` without re-encoding.
 
 ### Audio
@@ -163,7 +163,7 @@ Cancellation returns from `processing` to `ready` while preserving source/settin
 - Light-only UI matching htmlapps-template tokens, using flat backgrounds without gradients.
 - The source preview is top-aligned and sized to its video rather than stretched to the settings column. Source/result videos keep their intrinsic ratio with contained, uncropped playback and viewport height limits.
 - Distinct “元動画” / “Original video” and “変換後の動画” / “Converted video” regions identify the source speed preview and encoded result. On desktop the result, metrics and Save action sit below the source, outside the settings column; source information/replacement stays with the source.
-- Narrow layouts retain source → settings → result order so speed controls stay near the source. Successful conversion focuses/reveals the result, respecting reduced motion; late frames after source replacement and open modal dialogs must not steal focus.
+- Narrow layouts retain source → settings → result order. Relocate the same speed controls directly below the source video and above source details at 760px and below, preserving the value and keyboard focus when resizing. The app name is the only top-level heading; the intro is a single sentence. Successful conversion focuses/reveals the result, respecting reduced motion; late frames after source replacement and open modal dialogs must not steal focus.
 - Keep the settings column compact: retain the live-preview explanation once inside the current-speed card, not below the section heading; align fine-tuning label/input in one row and avoid empty error spacing.
 - Place one conversion action, progress, cancellation and errors immediately after speed/target-duration controls, before the secondary Audio and Output settings, on desktop and narrow screens. Preserve editable filenames, older-result retention and the separate result/Save region.
 - Do not show the version in the header. The desktop footer shows the version, MIT License and a GitHub link; it stays hidden at 760px and below.

@@ -31,6 +31,11 @@ test('Desktop places the converted result under the source and keeps settings se
 test('Narrow workflow keeps speed controls immediately after the source, followed by the result',()=>{
  const mobile=css.slice(css.indexOf('@media (max-width: 760px)'));
  assert.match(mobile,/grid-template-areas:\s*"source"\s*"settings"\s*"result"/);
+ assert.match(workspace, /<\/div>\s*<div id="mobileSpeedSlot"><\/div>\s*<details class="source-details">/);
+ assert.ok(ancestors('mobileSpeedSlot').includes('sourcePreviewSection'));
+ assert.ok(ancestors('speedPresetRange').includes('desktopSpeedSlot'));
+ assert.match(html, /mobileSpeedLayout.matches \? '#mobileSpeedSlot' : '#desktopSpeedSlot'/);
+ for (const id of ['speedPresetRange','speedInput']) assert.equal([...workspace.matchAll(new RegExp('id="'+id+'"','g'))].length,1);
 });
 test('Source and result have distinct visible bilingual titles and source replacement lives with the source',()=>{
  assert.match(html,/<h2[^>]*id="sourcePreviewTitle"[^>]*data-i18n="sourcePreviewTitle">元動画<\/h2>/);
@@ -39,12 +44,16 @@ test('Source and result have distinct visible bilingual titles and source replac
  assert.ok(ancestors('replaceVideoButton').includes('sourcePreviewSection'));
  assert.equal(ancestors('speedInput').includes('sourcePreviewSection'),false);
 });
-test('Marked introduction sentence stays removed in both languages',()=>{
+test('The introduction is one short sentence with no promotional heading',()=>{
+ assert.doesNotMatch(html,/introTitle|動画の速度と仕上がり時間を調整/);
+ assert.match(html,/<h1[^>]*class="brand-name"/);
+ assert.match(html,/data-i18n="lead">動画の再生速度を0.25〜4倍に変えて、MP4で保存できます。/);
+ assert.match(html,/Change video speed from 0.25× to 4× and save it as an MP4/);
  for(const text of ['目標時間から倍率を逆算することもできます。','You can also calculate the required speed from a target duration.'])assert.equal(html.includes(text),false,text);
 });
 test('Live-preview explanation appears once inside the current-speed card, not below its section heading',()=>{
  const start=workspace.indexOf('<div class="speed-selector">'),end=workspace.indexOf('<div class="speed-input-row">');
- assert.match(workspace.slice(start,end),/<p class="speed-selector-copy" data-i18n="speedSettingsBody">変更した速度は左のプレビューへすぐ反映されます。<\/p>/);
+ assert.match(workspace.slice(start,end),/<p class="speed-selector-copy" data-i18n="speedSettingsBody">倍率を変えると、プレビューにも反映されます。<\/p>/);
  assert.equal([...workspace.matchAll(/data-i18n="speedSettingsBody"/g)].length,1);
  assert.equal(workspace.slice(workspace.indexOf('id="speedSettingsTitle"'),start).includes('data-i18n="speedSettingsBody"'),false);
  assert.match(html,/speedSettingsBody: 'Speed changes are applied to the preview immediately.'/);

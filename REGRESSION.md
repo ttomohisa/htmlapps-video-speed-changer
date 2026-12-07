@@ -1,3 +1,8 @@
+## Mobile playback controls and single target field follow-up
+- `scripts/check-repository.ps1`: 148/148 tests in the full Node suite plus variant and standalone checks. Regressions cover committing with Apply/Enter, skipping IME composition, rejecting malformed or out-of-range values, and preserving the current result when the panel is only opened.
+- Chromium 149: ST/MT readable and self-extract builds, JA/EN, widths 320/760/761/1366px. The mobile slider is below the video and above metadata, and both the slider's value and focus survive the breakpoint. A portrait fixture also kept the slider within the tested 320 × 740 viewport.
+- Entering `0:30` on a synthetic 60-second clip left playback unchanged until application. ST and MT then both exported the custom-named H.264/AAC MP4 measured at 30.001 s. No page exceptions or unexpected network requests. Physical phones and Safari/Firefox were not tested.
+
 ## Header, app information and footer follow-up
 - `scripts/check-repository.ps1` passed on the cloud computer with Node 24 and PowerShell 7.5.4: 146/146 tests in the complete Node suite, plus the per-artifact checks for both variants and exact self-extract restoration.
 - Chromium 149 checked JA/EN at 1366, 760 and 320 CSS px in the readable and self-extract ST files via `file://` and MT files over locally isolated HTTP. Verified header without a version, mobile footer hidden, About/UTC date/licenses, keyboard disclosure, modal focus and Escape, no horizontal overflow, and no page errors or unexpected network requests.

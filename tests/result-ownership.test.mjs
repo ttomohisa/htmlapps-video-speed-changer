@@ -36,14 +36,13 @@ function harness(language = 'en', options = {}){
   const get=id=>elements.get(id)??(()=>{throw Error(`missing element ${id}`)})();
   const qualities=['high','standard','small'].map(value=>Object.assign(new Element(),{value,checked:value==='standard'}));
   get('preservePitchInput').checked=true;
-  for(const id of ['targetHours','targetMinutes','targetSeconds']){get(id).value='0';get(id).max=id==='targetHours'?'999':'59';}
   get('ffmpeg-js-gzip').textContent = gzipSync('synthetic core').toString('base64');
   get('ffmpeg-wasm-gzip').textContent = gzipSync(new Uint8Array([0,97,115,109])).toString('base64');
   const created = [];
   const windowListeners = {};
   const document={documentElement:{},body:new Element(),head:new Element(),activeElement:null,
     querySelector(s){if(s==='input[name="quality"]:checked')return qualities.find(x=>x.checked);if(s.startsWith('#'))return get(s.slice(1));throw Error(`query ${s}`);},
-    querySelectorAll(s){if(s.startsWith('[data-i18n'))return [];if(s.includes(','))return s.split(',').flatMap(x=>this.querySelectorAll(x.trim()));if(s==='.target-time')return ['targetHours','targetMinutes','targetSeconds'].map(get);if(s==='input[name="quality"]')return qualities;if(s.startsWith('#'))return [get(s.slice(1))];throw Error(`queryAll ${s}`);},
+    querySelectorAll(s){if(s.startsWith('[data-i18n'))return [];if(s.includes(','))return s.split(',').flatMap(x=>this.querySelectorAll(x.trim()));if(s==='input[name="quality"]')return qualities;if(s.startsWith('#'))return [get(s.slice(1))];throw Error(`queryAll ${s}`);},
     createElement(type){const element=new Element(type);created.push(element);return element;}
   };
   let nextUrl=0;const revoked=[];const runtimeCalls=[];let run=async()=>({files:[{name:'/output.mp4',data:new Uint8Array([109,112,52,97])}]});
@@ -54,14 +53,14 @@ function harness(language = 'en', options = {}){
     URL:{createObjectURL(){return `blob:synthetic-${++nextUrl}`;},revokeObjectURL(url){revoked.push(url);}},
     BrowserFFmpeg,Blob,Uint8Array,AbortController,DOMException,WebAssembly,TextDecoder,Intl,HTMLElement:Element,
     location:{protocol:options.protocol || 'https:'},crossOriginIsolated:options.isolated ?? true,SharedArrayBuffer:options.sharedMemory === false ? undefined : SharedArrayBuffer,
-    DecompressionStream,Response,atob,matchMedia:()=>({matches:options.reducedMotion ?? false}),
+    DecompressionStream,Response,atob,matchMedia:()=>({matches:options.reducedMotion ?? false,addEventListener(){}}),
     clearTimeout(){},setTimeout(){return 1;},requestAnimationFrame:fn=>options.frames?options.frames.push(fn):fn(),addEventListener(type,fn){(windowListeners[type]??=[]).push(fn);}};
   sandbox.window=sandbox;
   const manifest = options.threading ? {embeddedRuntime:{ffmpeg:{threading:options.threading}}} : null;
   const script = manifest ? originalScript.replace(/const BUILD_MANIFEST = [^\n]+/, `const BUILD_MANIFEST = ${JSON.stringify(manifest)};`) : originalScript;
   const source=script.replace('__APP_CONFIG_JSON__',JSON.stringify({name:'test',slug:'test',version:'1.0.0',defaultLanguage:'en'}))
     .replace('__BUILD_MANIFEST_JSON__','{}').replace('__EMBEDDED_ASSET_BUNDLE_JSON__','{}')
-    .replace(/\}\)\(\);\s*$/,`globalThis.assessment = {loadVideo, resetSourceBoundary, setSpeed, setTargetPanel, updateTargetFromInputs, convertCurrentVideo, cancelCurrentConversion, resultFileName,
+    .replace(/\}\)\(\);\s*$/,`globalThis.assessment = {loadVideo, resetSourceBoundary, setSpeed, setTargetPanel, applyTargetTime, convertCurrentVideo, cancelCurrentConversion, resultFileName,
       getFfmpegRunner,
       setRunner(value){ffmpegRunnerPromise=Promise.resolve(value);}, clearRunner(){ffmpegRunnerPromise=null;},
       state(){return {currentFile,currentSpeed,converting,resultBlob,resultUrl,resultSnapshot,phase:asyncState.state.phase,activeProbe};}
@@ -77,7 +76,7 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
 test('ordinary supported rates and target-duration calculation',async()=>{
  const h=harness();await h.load();
  for(const rate of [.25,.5,1,1.33,1.67,2,4]){assert.equal(h.api.setSpeed(rate),true);await h.api.convertCurrentVideo();assert.equal(h.api.state().resultSnapshot.outputDuration,60/rate);assert.equal(h.runtimeCalls.at(-1).args.rate,rate);}
- h.api.setTargetPanel(true);h.get('targetMinutes').value='0';h.get('targetSeconds').value='30';h.api.updateTargetFromInputs();assert.equal(h.api.state().currentSpeed,2);
+ h.api.setTargetPanel(true);h.get('targetTime').value='30';h.api.applyTargetTime();assert.equal(h.api.state().currentSpeed,2);
 });
 
 test('invalid direct rate does not call runtime; blur restores valid rate',async()=>{
@@ -121,8 +120,8 @@ test('failed reconversion preserves previous result automatic export filename',a
 
 test('invalid zero/out-of-range target retains previous valid speed',async()=>{
  const h=harness();await h.load();h.api.setSpeed(2);h.api.setTargetPanel(true);
- h.get('targetMinutes').value='0';h.get('targetSeconds').value='0';h.api.updateTargetFromInputs();assert.equal(h.api.state().currentSpeed,2);assert.match(h.get('targetResult').textContent,/longer than 0/);
- h.get('targetSeconds').value='1';h.api.updateTargetFromInputs();assert.equal(h.api.state().currentSpeed,2);assert.match(h.get('targetResult').textContent,/0.25/);
+ h.get('targetTime').value='0';h.api.applyTargetTime();assert.equal(h.api.state().currentSpeed,2);assert.match(h.get('targetResult').textContent,/longer than 0/);
+ h.get('targetTime').value='1';h.api.applyTargetTime();assert.equal(h.api.state().currentSpeed,2);assert.match(h.get('targetResult').textContent,/0.25/);
 });
 
 const output = bytes => ({ files: [{ name: '/output.mp4', data: new Uint8Array(bytes) }] });
@@ -444,17 +443,17 @@ for (const language of ['en', 'ja']) {
   });
   test(`${language}: deliberate target edits retain existing validation and speed rounding`, async () => {
     const h = harness(language); await h.load('target.mp4', 60); h.api.setSpeed(1.33); await h.api.convertCurrentVideo();
-    h.api.setTargetPanel(true); h.get('targetMinutes').value = '0'; h.get('targetSeconds').value = '45';
-    await h.get('targetSeconds').emit('input'); assert.equal(h.api.state().currentSpeed, 1.333);
+    h.api.setTargetPanel(true); h.get('targetTime').value = '45';
+    await h.get('applyTargetButton').emit('click'); assert.equal(h.api.state().currentSpeed, 1.333);
     assert.equal(h.get('resultStaleNotice').hidden, false);
     assert.match(h.get('targetResult').textContent, /1\.33/);
-    h.get('targetSeconds').value = '0'; await h.get('targetSeconds').emit('input');
+    h.get('targetTime').value = '0'; await h.get('applyTargetButton').emit('click');
     assert.match(h.get('targetResult').textContent, language === 'en' ? /longer than 0/ : /0秒より/);
     assert.equal(h.api.state().currentSpeed, 1.333);
-    h.get('targetSeconds').value = '1'; await h.get('targetSeconds').emit('input');
+    h.get('targetTime').value = '1'; await h.get('applyTargetButton').emit('click');
     assert.match(h.get('targetResult').textContent, language === 'en' ? /outside/ : /範囲では/);
     assert.equal(h.api.state().currentSpeed, 1.333);
-    h.get('targetSeconds').value = '30'; await h.get('targetSeconds').emit('input');
+    h.get('targetTime').value = '30'; await h.get('applyTargetButton').emit('click');
     assert.equal(h.api.state().currentSpeed, 2);
     h.api.setSpeed(4);
     assert.doesNotMatch(h.get('targetResult').textContent, /Required speed|必要な速度/);
@@ -485,7 +484,7 @@ test('language changes render target guidance and validation without applying su
   await h.get('languageButton').emit('click');
   assert.match(h.get('targetRangeHint').textContent, /1秒単位/);
   assert.equal(h.api.state().currentSpeed, 1.33);
-  h.get('targetSeconds').value = '0'; await h.get('targetSeconds').emit('input');
+  h.get('targetTime').value = '0'; await h.get('applyTargetButton').emit('click');
   await h.get('languageButton').emit('click');
   assert.match(h.get('targetResult').textContent, /longer than 0/);
   assert.equal(h.api.state().currentSpeed, 1.33);
@@ -520,11 +519,53 @@ test('fallback inspection supplies guidance and late inspection cannot replace a
   assert.match(h.get('targetRangeHint').textContent, /0:15.*4:00/);
 });
 
-test('target helper descriptions are attached to all target fields', () => {
-  for (const id of ['targetHours', 'targetMinutes', 'targetSeconds']) {
-    const markup = html.match(new RegExp(`<input[^>]*id="${id}"[^>]*>`))?.[0];
-    assert.match(markup, /aria-describedby="targetRangeHint targetResult"/);
+test('one target field references format, range and result feedback', () => {
+  const markup = html.match(/<input[^>]*id="targetTime"[^>]*>/)?.[0];
+  assert.match(markup, /aria-describedby="targetFormatHint targetRangeHint targetResult"/);
+  assert.doesNotMatch(html, /id="target(?:Hours|Minutes|Seconds)"/);
+});
+
+test('target takes seconds, full-width input and hours; Enter applies only outside IME composition', async () => {
+  const h = harness();
+  await h.load('length.mp4', 240);
+  h.api.setTargetPanel(true);
+  const input = h.get('targetTime');
+  input.value = ' １：３０ ';
+  await input.emit('input');
+  await input.emit('keydown', {key:'Enter', isComposing:true});
+  assert.equal(h.api.state().currentSpeed, 1);
+  assert.equal(input.value, ' １：３０ ');
+  await input.emit('keydown', {key:'Enter'});
+  assert.equal(h.api.state().currentSpeed, 2.667);
+  assert.equal(input.value, '1:30');
+  input.value = '120'; await h.get('applyTargetButton').emit('click');
+  assert.equal(h.api.state().currentSpeed, 2);
+  assert.equal(input.value, '2:00');
+  await h.load('long.mp4', 7440); h.api.setTargetPanel(true);
+  input.value = '1:02:00'; await h.get('applyTargetButton').emit('click');
+  assert.equal(h.api.state().currentSpeed, 2);
+});
+
+test('invalid target input is not clamped or applied, and typing does not prematurely apply', async () => {
+  const h = harness();
+  await h.load('length.mp4', 60);
+  h.api.setTargetPanel(true);
+  const input = h.get('targetTime');
+  for (const value of ['','0:','0:60','1:70:00','1.5','-15','1000:00:00','3600000']) {
+    input.value = value;
+    await input.emit('input');
+    assert.equal(input.attributes['aria-invalid'], 'false');
+    await h.get('applyTargetButton').emit('click');
+    assert.equal(input.attributes['aria-invalid'], 'true', value);
+    assert.equal(h.api.state().currentSpeed, 1, value);
+    assert.equal(input.value, value);
   }
+  input.value = '0:30';
+  await input.emit('input');
+  assert.equal(h.api.state().currentSpeed, 1);
+  await h.get('applyTargetButton').emit('click');
+  assert.equal(input.attributes['aria-invalid'], 'false');
+  assert.equal(h.api.state().currentSpeed, 2);
 });
 
 
