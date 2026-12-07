@@ -1650,7 +1650,11 @@ SOFTWARE.</pre>
       const helpDialog = $('#helpDialog');
       $('#helpButton').addEventListener('click', () => helpDialog.showModal());
       $('#closeHelpButton').addEventListener('click', () => helpDialog.close());
-      helpDialog.addEventListener('click', event => { const rect = helpDialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) helpDialog.close(); });
+      helpDialog.addEventListener('click', event => {
+        if (event.target !== helpDialog) return;
+        const rect = helpDialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) helpDialog.close();
+      });
       $('#chooseVideoButton').addEventListener('click', event => { event.stopPropagation(); openPicker(); });
       $('#chooseFileButton').addEventListener('click', event => { event.stopPropagation(); openPicker('file'); });
       $('#replaceVideoButton').addEventListener('click', async () => { if (await confirmReplaceIfNeeded()) openPicker('video', true); });

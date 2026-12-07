@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Remove the header version badge. Add a collapsible About section for build and license information, and align the desktop footer with Large Print Tiler.
+- Remove the header version badge. Add a collapsible About section for build and license information, and align the desktop footer with Large Print Tiler. Keep Help open when its sections are toggled by keyboard.
 
 ## 1.1.2 - 2026-11-12
 

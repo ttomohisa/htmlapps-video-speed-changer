@@ -1,3 +1,8 @@
+## Header, app information and footer follow-up
+- `scripts/check-repository.ps1` passed on the cloud computer with Node 24 and PowerShell 7.5.4: 146/146 tests in the complete Node suite, plus the per-artifact checks for both variants and exact self-extract restoration.
+- Chromium 149 checked JA/EN at 1366, 760 and 320 CSS px in the readable and self-extract ST files via `file://` and MT files over locally isolated HTTP. Verified header without a version, mobile footer hidden, About/UTC date/licenses, keyboard disclosure, modal focus and Escape, no horizontal overflow, and no page errors or unexpected network requests.
+- Real ST/MT readable builds converted the same synthetic 2-second clip at 2× and downloaded a custom-named MP4. ffprobe verified H.264/AAC and about 1.002 seconds. Physical devices and Safari/Firefox were not checked.
+
 # 2026-11-13 — v1.1.2 mobile Files picker and badge adjustment
 
 - The original video-restricted picker remains available. A separate unfiltered system-file input is shown on narrow screens in empty, error and loaded-source states; both inputs use the same filename/MIME validation and local preview/FFmpeg fallback.
