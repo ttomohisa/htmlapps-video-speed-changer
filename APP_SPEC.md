@@ -20,7 +20,7 @@ The app is a focused speed-changing utility, not a general-purpose video editor.
 
 Core user flow:
 
-1. Select or drop one video. On mobile, offer separate video/photo and unfiltered device-file pickers to work around photo-provider selection problems. Both use the same local validation and loading path; the browser/OS ultimately chooses the file provider. Show a short drag-and-drop instruction on desktop only, with no photo-picker explanation in the app.
+1. Select or drop one video. On mobile, offer separate video/photo and unfiltered device-file pickers to work around photo-provider selection problems. Both use the same local validation and loading path; the browser/OS ultimately chooses the file provider. Use a downward arrow in the drop area and show a short drag-and-drop instruction on desktop only, with no photo-picker explanation in the app.
 2. Preview the video or inspect it with FFmpeg when browser-native metadata fails.
 3. Choose a speed from 0.25x to 4.00x, or enter a target duration.
 4. See the resulting duration and time difference immediately.
@@ -58,7 +58,7 @@ Core user flow:
 - H.264 video.
 - AAC audio when retained.
 - Source dimensions/orientation preserved unless FFmpeg must normalize rotation metadata to keep the visual orientation correct.
-- Quality presets: High quality / Standard / Smaller file.
+- Quality presets: High quality / Standard / Smaller file (高画質 / 標準 / 軽量). Keep the three options in a single row at desktop and mobile widths, with native radio behavior, visible selection and keyboard focus.
 - Editable base filename with `.mp4` kept outside user input.
 - Converted-video preview before saving.
 - Original → converted duration and file-size comparison.

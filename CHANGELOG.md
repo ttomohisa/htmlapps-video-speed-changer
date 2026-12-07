@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Place the three quality presets in one row on mobile and desktop, and point the drop-area arrow downward.
+
 - Keep the drop hint short on desktop and hide it on mobile; retain both mobile file pickers.
 
 - Simplify the duration row, group optional output settings, and put Save MP4 next to the result title. Add a shortcut back to the current or previous result, and keep compact desktop settings beside it while scrolling.

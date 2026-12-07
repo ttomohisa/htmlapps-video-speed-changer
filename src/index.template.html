@@ -319,17 +319,20 @@
     .advanced-settings { margin-top: 12px; }
     .advanced-settings summary { color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer; }
     .quality-heading { margin-top:10px; }
-    .quality-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 9px; }
+    .quality-options {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; margin-top: 9px; padding: 3px;
+      border: 1px solid var(--line); border-radius: 10px; background: var(--surface-muted);
+    }
     .quality-option { position: relative; min-width: 0; }
     .quality-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
     .quality-option span {
-      display: grid; place-items: center; min-height: 40px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 9px;
-      background: var(--surface); color: var(--muted); font-size: 11px; font-weight: 750; text-align: center; cursor: pointer;
+      display: grid; place-items: center; min-height: 44px; padding: 5px 3px; border: 1px solid transparent; border-radius: 7px;
+      background: transparent; color: var(--muted); font-size: 11px; font-weight: 750; text-align: center; cursor: pointer;
       transition: border-color .16s ease, background .16s ease, color .16s ease;
     }
     .quality-option span:hover { border-color: var(--line-strong); background: var(--surface-hover); }
     .quality-option input:checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-    .quality-option input:focus-visible + span { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+    .quality-option input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -4px; }
     .quality-option input:disabled + span { cursor: not-allowed; opacity: .58; }
     .quality-help { margin: 8px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
     .convert-result { grid-area: result; align-self: start; min-width: 0; margin: 0 18px 18px; padding: 16px; scroll-margin-top: calc(var(--header-height) + 12px); border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line)); border-radius: 12px; background: var(--surface); }
@@ -519,7 +522,6 @@
       .drop-actions { width: 100%; }
       .drop-actions .button { width: 100%; }
       .meta-row { grid-template-columns: minmax(72px, .75fr) minmax(0, 1.25fr); }
-      .quality-options { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -568,7 +570,7 @@
         <div class="drop-zone" id="dropZone" role="button" tabindex="0" data-i18n-aria-label="dropZoneAria">
           <div>
             <div class="drop-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h4l2 2h5A2.5 2.5 0 0 1 20 9.5v7A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><path d="M12 11v5m0-5-2 2m2-2 2 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h4l2 2h5A2.5 2.5 0 0 1 20 9.5v7A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><path d="M12 10v6m-2.5-2.5 2.5 2.5 2.5-2.5"/></svg>
             </div>
             <h2 data-i18n="dropTitle">動画を追加</h2>
             <p class="drop-instruction" data-i18n="dropBody">動画をここにドロップ</p>
@@ -734,7 +736,7 @@
                 <div class="quality-options" role="radiogroup" data-i18n-aria-label="qualityTitle" aria-label="画質">
                   <label class="quality-option"><input type="radio" name="quality" value="high"><span data-i18n="qualityHigh">高画質</span></label>
                   <label class="quality-option"><input type="radio" name="quality" value="standard" checked><span data-i18n="qualityStandard">標準</span></label>
-                  <label class="quality-option"><input type="radio" name="quality" value="small"><span data-i18n="qualitySmall">ファイルを小さく</span></label>
+                  <label class="quality-option"><input type="radio" name="quality" value="small"><span data-i18n="qualitySmall">軽量</span></label>
                 </div>
                 <p class="quality-help" data-i18n="qualityBody">画質を上げるとファイルが大きく、ファイルを小さくすると画質が下がる場合があります。</p>
               </div>
@@ -985,7 +987,7 @@ SOFTWARE.</pre>
           targetRange: '入力できる目標時間（1秒単位）: {min}〜{max}（0.25〜4.00倍）', targetRangeUnavailable: 'この動画には入力できる1秒単位の目標時間がありません。速度を直接指定してください。', targetSuggestion: '表示は1秒単位の目安です。',
           targetNeedSpeed: '必要な速度: {speed}×', targetInvalidZero: '0秒より長い目標時間を入力してください。', targetOutOfRange: 'この長さは0.25〜4.00倍の範囲では指定できません。',
           audioSettingsTitle: '音声', audioSettingsHint: '書き出しにも反映', preservePitchLabel: '音程を保つ', preservePitchBody: '速度を変えても声の高さをできるだけ保ちます。', preservePitchUnsupported: 'このブラウザーでは音程維持の切り替えを確認できない場合があります。', noAudioLabel: '音声を削除', noAudioBody: '出力動画から音声を削除します。プレビューも消音します。', sourceNoAudioNote: '元動画に音声がないため、音声設定は必要ありません。',
-          outputSettingsTitle: '出力', outputSettingsHint: 'MP4で保存', outputNameLabel: 'ファイル名', qualityTitle: '画質', qualityHigh: '高画質', qualityStandard: '標準', qualitySmall: 'ファイルを小さく', qualityBody: '画質を上げるとファイルが大きく、ファイルを小さくすると画質が下がる場合があります。',
+          outputSettingsTitle: '出力', outputSettingsHint: 'MP4で保存', outputNameLabel: 'ファイル名', qualityTitle: '画質', qualityHigh: '高画質', qualityStandard: '標準', qualitySmall: '軽量', qualityBody: '画質を上げるとファイルが大きく、ファイルを小さくすると画質が下がる場合があります。',
           convertButton: 'MP4に変換', reconvertButton: '新しい設定で再変換', repeatConvertButton: '同じ設定でもう一度変換', convertingLabel: '動画を変換しています', progressTimeLabel: '処理位置の目安', cancelConvertButton: '変換をキャンセル', cancellingLabel: 'キャンセルしています…', cancelledToast: '変換をキャンセルしました。設定はそのままです。', technicalDetails: '詳細情報', showResult: '変換結果を見る', showPreviousResult: '前回の結果を見る', outputOptionsTitle: '音声・画質・ファイル名', downloadResultButton: 'MP4を保存', editSettingsButton: '設定を変更', resultPreviewLabel: '変換後動画のプレビュー', resultDurationLabel: '動画の長さ', resultSizeLabel: 'ファイルサイズ', resultStaleNotice: '設定を変更しました。保存できるのは前回の変換結果です。', convertSummary: '{speed}× · {audio} · {quality}', audioSummaryPreserve: '音程を保つ', audioSummaryShift: '音程も変える', audioSummaryNone: '音声なし', convertErrorMessage: '動画を変換できませんでした。もう一度試してください。', convertErrorMemory: '端末のメモリが不足した可能性があります。他のタブを閉じるか、短い動画でお試しください。', convertErrorUnsupported: 'この動画の形式を変換できませんでした。別の動画でお試しください。', convertErrorRuntime: '動画変換の処理を開始できませんでした。ブラウザーを再読み込みしてお試しください。', wasmCspErrorMessage: '動画変換の実行がブラウザーのセキュリティ設定でブロックされました。配布用HTMLを再ビルドしてください。', saveStartedToast: 'MP4の保存を開始しました', unsavedResultTitle: '変換結果を破棄しますか？', unsavedResultMessage: '別の動画を選ぶと現在の変換結果は消えます。保存が済んでいない場合は、先にMP4を保存してください。', discardAndChoose: '破棄して選ぶ',
           sourceDetailsSummary: '元動画の情報', durationLabel: '長さ', resolutionLabel: '解像度', sizeLabel: '容量', formatLabel: '形式',
           developmentNote: 'v1.0.0 正式版です。動画の読み込みから速度変更、変換、保存までブラウザー内で完結します。',

@@ -94,3 +94,19 @@ test('Mobile hides the privacy badge and provides an unfiltered file picker in e
  assert.match(html, /dropBody: 'Drop a video here'/);
  assert.doesNotMatch(html, /filePickerHint|file-picker-hint|写真アプリで開けない場合|if the photo picker cannot open/i);
 });
+
+test('Quality presets remain one row of native radios with a visible keyboard focus', () => {
+ const qualityRules = [...css.matchAll(/\.quality-options\s*\{([^}]+)\}/g)];
+ assert.equal(qualityRules.length, 1);
+ assert.match(qualityRules[0][1], /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
+ assert.match(css, /\.quality-option input:focus-visible \+ span\s*\{\s*outline:/);
+ assert.match(workspace, /class="quality-options" role="radiogroup"/);
+ assert.deepEqual([...workspace.matchAll(/type="radio" name="quality" value="(\w+)"[^>]*>/g)].map(m => m[1]), ['high', 'standard', 'small']);
+ assert.match(workspace, /name="quality" value="standard" checked/);
+ assert.match(workspace, /data-i18n="qualitySmall">軽量</);
+ assert.match(html, /qualitySmall: '軽量'/);
+});
+
+test('The drop-area folder uses a downward arrow', () => {
+ assert.match(html, /<div class="drop-icon" aria-hidden="true">\s*<svg[^>]*>.*<path d="M12 10v6m-2\.5-2\.5 2\.5 2\.5 2\.5-2\.5"\/><\/svg>/);
+});
