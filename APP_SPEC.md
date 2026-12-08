@@ -6,7 +6,7 @@
 - **Japanese name:** 動画速度変更
 - **Slug:** `video-speed-changer`
 - **Repository:** `ttomohisa/htmlapps-video-speed-changer`
-- **Current package version:** `1.1.2`
+- **Current package version:** `1.1.3`
 - **Release artifacts:** ST `dist/index.html` / `dist/index.self-extract.html`; MT `dist/index.mt.html` / `dist/index.mt.self-extract.html`; root aliases `video-speed-changer.html` / `video-speed-changer.mt.html`
 - **Builder dependency:** `ttomohisa/htmlapps-ffmpeg-wasm-builder` v1.10.7 / `video-speed-changer`
 
@@ -85,7 +85,7 @@ If browser-native metadata/preview loading fails, FFmpeg media inspection may re
 
 When inspection succeeds, the UI explicitly says preview is unavailable but conversion can be attempted. Preview failure must not be presented as proof that conversion will fail.
 
-## 4. v1.1.2 pinned ST / MT dependency contract
+## 4. Pinned ST / MT dependency contract
 
 `ffmpeg.release.json` and `ffmpeg.release.lock.json` use schemaVersion 2 and select exactly:
 
@@ -176,7 +176,7 @@ Cancellation returns from `processing` to `ready` while preserving source/settin
 - Long filenames wrap safely.
 - Dialogs remain inside the viewport and scroll internally when needed.
 - Keyboard focus is visible.
-- Drag & Drop area is keyboard operable.
+- Enter and Space activate the focused file picker. The drop-area shortcut only runs when the drop area itself has focus.
 - Status changes use `aria-live`.
 - Motion respects `prefers-reduced-motion`.
 - Japanese and English are supported without reload.
@@ -242,13 +242,13 @@ Dedicated `video-speed-changer` Builder profile:
 - ST without SharedArrayBuffer; MT with required SharedArrayBuffer and cross-origin isolation,
 - no arbitrary command-string interface.
 
-Both runtime variants are pinned to Builder v1.10.6 for v1.1.1.
+Both runtime variants use the Builder release pinned in section 4.
 
-## 13. v1.1.1 acceptance criteria
+## 13. Release acceptance criteria
 
 ### Dependency pin / build
 
-- `app.config.json` version is `1.1.1`.
+- `app.config.json` version is `1.1.3`.
 - `ffmpeg.release.json` selects Builder v1.10.7 and both explicit video-speed-changer ST/MT assets.
 - Each variant in `ffmpeg.release.lock.json` contains a real 64-hex SHA-256, positive release/asset IDs and byte count, and matching config fields.
 - Normal `build-standalone.bat` obtains FFmpeg only through the committed release lock.
@@ -290,7 +290,7 @@ Both runtime variants are pinned to Builder v1.10.6 for v1.1.1.
 
 ## 14. Release verification
 
-ST and MT retain the same speed/audio, source/result ownership, cancellation, fallback inspection and export-name behavior. Synthetic lifecycle and deployment tests are distinct from real browser/media verification. Record actual commands, tested URLs/artifacts and limitations in `REGRESSION.md`; do not treat historical v1.0 results as fresh v1.1.1 browser evidence.
+ST and MT retain the same speed/audio, source/result ownership, cancellation, fallback inspection and export-name behavior. Synthetic lifecycle and deployment tests are distinct from real browser/media verification. Record actual commands, tested URLs/artifacts and limitations in `REGRESSION.md`; do not treat historical v1.0 results as fresh release browser evidence.
 
 ## Header normalization (1.0.1)
 

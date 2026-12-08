@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.1.3
 
+- Fix keyboard activation of the separate device-file picker on mobile.
+- Refresh the Japanese and English screenshots and reconcile the documented Builder pin.
 - Place the three quality presets in one row on mobile and desktop, and point the drop-area arrow downward.
 
 - Keep the drop hint short on desktop and hide it on mobile; retain both mobile file pickers.
@@ -65,7 +67,7 @@
 - Normalize the header language switch to EN / JA with localized destination tooltips and accessible names.
 - Keep Help labels localized and synchronize the three-part app version without changing local-processing behavior.
 
-## Unreleased
+## 1.1.3
 
 - Show localized, read-only whole-second target-duration ranges derived from source duration, including input-limit and no-feasible-target guidance.
 - Keep canonical speed, preview playback, filenames, and completed-result freshness unchanged when target-duration settings are opened or closed; apply a target only after a deliberate field edit.

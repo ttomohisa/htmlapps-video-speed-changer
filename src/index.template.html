@@ -1745,7 +1745,12 @@ SOFTWARE.</pre>
 
       const dropZone = $('#dropZone');
       dropZone.addEventListener('click', event => { if (event.target.closest('button')) return; openPicker(); });
-      dropZone.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openPicker(); } });
+      dropZone.addEventListener('keydown', event => {
+        // The nested buttons already handle Enter and Space natively.
+        if (event.target !== dropZone || (event.key !== 'Enter' && event.key !== ' ')) return;
+        event.preventDefault();
+        openPicker();
+      });
       ['dragenter', 'dragover'].forEach(type => dropZone.addEventListener(type, event => { event.preventDefault(); event.stopPropagation(); dropZone.classList.add('is-dragover'); if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy'; }));
       ['dragleave', 'drop'].forEach(type => dropZone.addEventListener(type, event => { event.preventDefault(); event.stopPropagation(); dropZone.classList.remove('is-dragover'); }));
       dropZone.addEventListener('drop', event => { const [file] = event.dataTransfer?.files || []; if (file) loadVideo(file); });

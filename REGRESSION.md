@@ -1,3 +1,9 @@
+## v1.1.3 release preparation
+
+- The drop-zone keyboard regression failed before the fix. After the fix, `scripts/check-repository.ps1` passed 154/154 tests, the four ST/MT artifacts passed validation, and each self-extract payload restored its matching HTML byte-for-byte. The release preflight tests include a missing v1.1.3 tag and Release; no publication was triggered in testing.
+- Chromium 149 at a 320px viewport routed Enter and Space to the correct picker in all four artifacts. Clicking the separate Files button still reached the unfiltered picker. The About panel shows v1.1.3. The readable ST and isolated MT builds saved a synthetic 4-second clip at 2× as a 2.002-second H.264/AAC MP4. No uncaught page errors or unexpected outbound HTTP requests were observed. Physical devices and Safari/Firefox were not checked.
+- Refreshed the README screenshots from the running app with synthetic footage: Japanese and English desktop at 1360 × 900, plus Japanese mobile at 390 × 844.
+
 ## Compact conversion and save flow follow-up
 - `scripts/check-repository.ps1` passed: 151/151 tests in the complete Node suite, plus per-artifact validation and exact self-extract restoration.
 - Chromium 149 verified JA/EN at 320/390/1024/1366px in all four variants. With the same fixture, the first Convert button was 69px higher at 320px width and 72px higher at 1366px. Optional settings were reachable by keyboard and initially closed. At 1366×740, settings stayed beside the scrolled result, without overlap. Expanded options, 600px height and the phone layout scrolled normally.

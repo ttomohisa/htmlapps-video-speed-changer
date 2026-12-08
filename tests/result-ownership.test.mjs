@@ -768,3 +768,21 @@ test('View result appears only with an output, labels stale results, and focuses
   await h.load('replacement.mp4',5);
   assert.equal(jump.hidden,true);
 });
+
+test('Drop-zone keyboard shortcuts leave the nested picker buttons to native activation', async () => {
+  for (const key of ['Enter', ' ']) {
+    const h = harness();
+    const drop = h.get('dropZone');
+    for (const button of ['chooseVideoButton', 'chooseFileButton']) {
+      let cancelled = false;
+      await drop.emit('keydown', { key, target: h.get(button), preventDefault() { cancelled = true; } });
+      assert.equal(cancelled, false, key + ' on ' + button);
+      assert.equal(h.get('videoInput').clicked, undefined);
+      assert.equal(h.get('fileInput').clicked, undefined);
+    }
+    let cancelled = false;
+    await drop.emit('keydown', { key, preventDefault() { cancelled = true; } });
+    assert.equal(cancelled, true);
+    assert.equal(h.get('videoInput').clicked, true);
+  }
+});

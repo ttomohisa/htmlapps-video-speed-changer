@@ -5,7 +5,7 @@
 
 [日本語版 README](README.ja.md)
 
-Change a video's speed from 0.25× to 4.00×, check its resulting duration, and save an MP4 entirely in your browser. Version 1.1.2 provides separate single-thread (ST) and multi-thread (MT) builds.
+Change a video's speed from 0.25× to 4.00×, check its resulting duration, and save an MP4 entirely in your browser. Version 1.1.3 provides separate single-thread (ST) and multi-thread (MT) builds.
 
 [Open the standard ST app](https://ttomohisa.github.io/htmlapps-video-speed-changer/) · [Open the hosted MT app](https://ttomohisa.github.io/htmlapps-video-speed-changer/mt/)
 
@@ -24,7 +24,7 @@ Change a video's speed from 0.25× to 4.00×, check its resulting duration, and 
 ## How to use
 
 1. Open the ST app, or use MT on a compatible isolated host.
-2. Choose or drop one video. On mobile, if the photo picker (including Google Photos) does not open a video, save it to your device and use **Browse files**. The available file providers depend on your browser and OS.
+2. Select **Choose video** to open one video. On desktop you can also drag it into the app. On mobile, use **Browse files** to find a file stored on your device.
 3. Set speed from 0.25× to 4.00×. Alternatively, open **Set by target duration**, enter a time like `0:30` (or `30` seconds), and select **Apply**. On phones, the speed controls sit directly below the video. The initial value is only a rounded suggestion.
 4. Open **Audio, quality and file name** if you need to change the defaults.
 5. Select **Convert to MP4**. Progress and cancellation stay next to the button.
