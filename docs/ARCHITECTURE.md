@@ -5,10 +5,10 @@
 One editable app template produces independent ST and MT distributions. Both share the speed-changing UI, local media handling, source/result lifecycle and output formats.
 
 ```text
-app.config.json                     Product version (1.1.2)
+app.config.json                     Product version (1.1.3)
 APP_SPEC.md                         Product and acceptance contract
 src/index.template.html             Shared editable application
-ffmpeg.release.json                 Builder v1.10.6 profile/variant selection
+ffmpeg.release.json                 Builder v1.10.7 profile/variant selection
 ffmpeg.release.lock.json            Verified exact ST/MT release identities/hashes
 build-standalone.ps1                 Pinned import, variant generation and verification
 scripts/check-repository.ps1         Canonical complete build/regression gate
@@ -26,7 +26,7 @@ Normal builds refresh both root downloads; custom output builds leave them uncha
 ## Pinned variant build
 
 1. Read app configuration, dependency configuration/lock and the schemaVersion 2 FFmpeg release config/lock.
-2. Resolve only the two locked Builder v1.10.6 `video-speed-changer` assets; verify each downloaded/cached ZIP size and SHA-256 before extraction.
+2. Resolve only the two locked Builder v1.10.7 `video-speed-changer` assets; verify each downloaded/cached ZIP size and SHA-256 before extraction.
 3. Validate profile, version, ST/MT capabilities, browser runtime APIs, inflated JS/WASM and MT pthread Worker. Do not allow one variant to substitute for the other.
 4. Import reviewed payloads with `github-release` provenance. Development-only `local-builder` provenance is rejected by the stable artifact check.
 5. Embed UI, favicon, runtime and all processing bytes into each raw readable HTML. Preserve direct embedded JSON rather than wrapping the complete asset bundle in another Base64 layer.

@@ -6,7 +6,7 @@
 - **Japanese name:** 動画速度変更
 - **Slug:** `video-speed-changer`
 - **Repository:** `ttomohisa/htmlapps-video-speed-changer`
-- **Current package version:** `1.1.2`
+- **Current package version:** `1.1.3`
 - **Release artifacts:** ST `dist/index.html` / `dist/index.self-extract.html`; MT `dist/index.mt.html` / `dist/index.mt.self-extract.html`; root aliases `video-speed-changer.html` / `video-speed-changer.mt.html`
 - **Builder dependency:** `ttomohisa/htmlapps-ffmpeg-wasm-builder` v1.10.7 / `video-speed-changer`
 
@@ -20,7 +20,7 @@ The app is a focused speed-changing utility, not a general-purpose video editor.
 
 Core user flow:
 
-1. Select or drop one video. On mobile, offer separate video/photo and unfiltered device-file pickers to work around photo-provider selection problems. Both use the same local validation and loading path; the browser/OS ultimately chooses the file provider.
+1. Select or drop one video. On mobile, offer separate video/photo and unfiltered device-file pickers to work around photo-provider selection problems. Both use the same local validation and loading path; the browser/OS ultimately chooses the file provider. Use a downward arrow in the drop area and show a short drag-and-drop instruction on desktop only, with no photo-picker explanation in the app.
 2. Preview the video or inspect it with FFmpeg when browser-native metadata fails.
 3. Choose a speed from 0.25x to 4.00x, or enter a target duration.
 4. See the resulting duration and time difference immediately.
@@ -39,10 +39,10 @@ Core user flow:
 - `result duration = source duration / speed`.
 - `speed = source duration / target duration`.
 - The selected speed is the canonical internal value.
-- Opening/closing target-duration settings never applies its rounded suggestion or changes selected speed, preview playback rate, automatic/edited filename, or result freshness. Only deliberately editing a target field invokes the existing calculation, range validation, and three-decimal speed rounding.
+- Opening/closing target-duration settings never applies its rounded suggestion or changes selected speed, preview playback rate, automatic/edited filename, or result freshness. Only **Apply** or Enter commits the target, validates it, and rounds speed to three decimals. The single field accepts whole seconds, M:SS, and H:MM:SS, including full-width digits/colon; malformed text is not silently normalized.
 - With finite positive source duration `D`, show a read-only Japanese/English whole-second input range: `max(1, ceil(D / 4))` through `min(3599999, floor(D / 0.25))`. The upper input limit is 999:59:59. Do not round endpoints outward.
 - If no whole-second target fits both the speed range and input limits, explain that users can set speed directly. Without valid metadata, hide the range rather than guessing. Refresh guidance after source replacement, native/fallback metadata, and language changes.
-- Auto-filled target fields are suggestions rounded to whole seconds and bounded by the existing input limits; opening them must not create zero/out-of-range validation errors. Deliberate zero/out-of-range edits keep the existing messages and do not apply a new speed.
+- The auto-filled target is a suggestion rounded to whole seconds and bounded by the existing input limits; opening the disclosure must not create zero/out-of-range validation errors. Applying zero or an out-of-range duration shows the corresponding validation message and leaves the speed unchanged.
 - Browser preview uses `playbackRate` without re-encoding.
 
 ### Audio
@@ -58,7 +58,7 @@ Core user flow:
 - H.264 video.
 - AAC audio when retained.
 - Source dimensions/orientation preserved unless FFmpeg must normalize rotation metadata to keep the visual orientation correct.
-- Quality presets: High quality / Standard / Smaller file.
+- Quality presets: High quality / Standard / Smaller file (高画質 / 標準 / 軽量). Keep the three options in a single row at desktop and mobile widths, with native radio behavior, visible selection and keyboard focus.
 - Editable base filename with `.mp4` kept outside user input.
 - Converted-video preview before saving.
 - Original → converted duration and file-size comparison.
@@ -85,7 +85,7 @@ If browser-native metadata/preview loading fails, FFmpeg media inspection may re
 
 When inspection succeeds, the UI explicitly says preview is unavailable but conversion can be attempted. Preview failure must not be presented as proof that conversion will fail.
 
-## 4. v1.1.2 pinned ST / MT dependency contract
+## 4. Pinned ST / MT dependency contract
 
 `ffmpeg.release.json` and `ffmpeg.release.lock.json` use schemaVersion 2 and select exactly:
 
@@ -162,11 +162,12 @@ Cancellation returns from `processing` to `ready` while preserving source/settin
 
 - Light-only UI matching htmlapps-template tokens, using flat backgrounds without gradients.
 - The source preview is top-aligned and sized to its video rather than stretched to the settings column. Source/result videos keep their intrinsic ratio with contained, uncropped playback and viewport height limits.
-- Distinct “元動画” / “Original video” and “変換後の動画” / “Converted video” regions identify the source speed preview and encoded result. On desktop the result, metrics and Save action sit below the source, outside the settings column; source information/replacement stays with the source.
-- Narrow layouts retain source → settings → result order so speed controls stay near the source. Successful conversion focuses/reveals the result, respecting reduced motion; late frames after source replacement and open modal dialogs must not steal focus.
+- Distinct “元動画” / “Original video” and “変換後の動画” / “Converted video” regions identify the source speed preview and encoded result. On desktop the result and metrics sit below the source, outside the settings column; source information/replacement stays with the source. The single Save action sits next to the result title at both widths. Once an output exists, a shortcut under Convert goes to the result, and labels it as previous when settings change.
+- Narrow layouts retain source → settings → result order. Relocate the same speed controls directly below the source video and above source details at 760px and below, preserving the value and keyboard focus when resizing. The app name is the only top-level heading; the intro is a single sentence. Successful conversion focuses/reveals the result, respecting reduced motion; late frames after source replacement and open modal dialogs must not steal focus.
 - Keep the settings column compact: retain the live-preview explanation once inside the current-speed card, not below the section heading; align fine-tuning label/input in one row and avoid empty error spacing.
-- Place one conversion action, progress, cancellation and errors immediately after speed/target-duration controls, before the secondary Audio and Output settings, on desktop and narrow screens. Preserve editable filenames, older-result retention and the separate result/Save region.
-- Hide the app-name/license/local-processing footer at the existing smartphone breakpoint (760px and below); desktop retains it.
+- Keep the original duration, expected duration and target-time button together. Put audio, quality and filename in one initially closed disclosure before the single conversion action, progress, cancellation and errors. On roomy desktops the compact settings column stays beside the result while scrolling. Expanded settings, active progress/errors and shorter viewports scroll normally. Preserve editable filenames, older-result retention and the separate result/Save region.
+- Do not show the version in the header. The desktop footer shows the version, MIT License and a GitHub link; it stays hidden at 760px and below.
+- The final Help disclosure shows the version, UTC build time, MIT license text and third-party notices in both languages. Distinguish the GPL-2.0-or-later FFmpeg/x264 core from the MIT app, and identify the MIT isolation helper only on MT.
 - Help privacy copy describes browser-local processing without catalog branding.
 - Browser Kitty accent `#16624F`.
 - SVG icons, no emoji UI icons.
@@ -175,7 +176,7 @@ Cancellation returns from `processing` to `ready` while preserving source/settin
 - Long filenames wrap safely.
 - Dialogs remain inside the viewport and scroll internally when needed.
 - Keyboard focus is visible.
-- Drag & Drop area is keyboard operable.
+- Enter and Space activate the focused file picker. The drop-area shortcut only runs when the drop area itself has focus.
 - Status changes use `aria-live`.
 - Motion respects `prefers-reduced-motion`.
 - Japanese and English are supported without reload.
@@ -241,13 +242,13 @@ Dedicated `video-speed-changer` Builder profile:
 - ST without SharedArrayBuffer; MT with required SharedArrayBuffer and cross-origin isolation,
 - no arbitrary command-string interface.
 
-Both runtime variants are pinned to Builder v1.10.6 for v1.1.1.
+Both runtime variants use the Builder release pinned in section 4.
 
-## 13. v1.1.1 acceptance criteria
+## 13. Release acceptance criteria
 
 ### Dependency pin / build
 
-- `app.config.json` version is `1.1.1`.
+- `app.config.json` version is `1.1.3`.
 - `ffmpeg.release.json` selects Builder v1.10.7 and both explicit video-speed-changer ST/MT assets.
 - Each variant in `ffmpeg.release.lock.json` contains a real 64-hex SHA-256, positive release/asset IDs and byte count, and matching config fields.
 - Normal `build-standalone.bat` obtains FFmpeg only through the committed release lock.
@@ -289,12 +290,12 @@ Both runtime variants are pinned to Builder v1.10.6 for v1.1.1.
 
 ## 14. Release verification
 
-ST and MT retain the same speed/audio, source/result ownership, cancellation, fallback inspection and export-name behavior. Synthetic lifecycle and deployment tests are distinct from real browser/media verification. Record actual commands, tested URLs/artifacts and limitations in `REGRESSION.md`; do not treat historical v1.0 results as fresh v1.1.1 browser evidence.
+ST and MT retain the same speed/audio, source/result ownership, cancellation, fallback inspection and export-name behavior. Synthetic lifecycle and deployment tests are distinct from real browser/media verification. Record actual commands, tested URLs/artifacts and limitations in `REGRESSION.md`; do not treat historical v1.0 results as fresh release browser evidence.
 
 ## Header normalization (1.0.1)
 
 - The language button shows EN in Japanese and JA in English. Its title and accessible name describe the destination in the current UI language.
-- Help retains its localized title and accessible name; the header version matches the current app package.
+- Help retains its localized title and accessible name. The version is shown in Help and the desktop footer instead of the header.
 
 ## Icon refresh (1.0.2)
 
@@ -305,7 +306,7 @@ ST and MT retain the same speed/audio, source/result ownership, cancellation, fa
 
 - Lock root/body background scrolling only while a native modal dialog is open; restore ordinary scrolling on close.
 - Preserve the existing fixed Help header, inner scrolling body and decorative local-processing shield.
-- At widths up to 420 px, allow the title and version to wrap without clipping the version or shrinking the language/Help actions; preserve desktop header layout.
+- At widths up to 420 px, allow the app name to wrap without shrinking the language/Help actions; preserve the desktop header layout.
 
 - Change settings focuses and scrolls the existing speed input into view together, without changing its value; reduced-motion preferences disable smooth scrolling.
 

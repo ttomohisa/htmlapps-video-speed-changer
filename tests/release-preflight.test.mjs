@@ -62,7 +62,7 @@ for (const [name, tag, release, publish, tagExists] of [
     const {result, values} = runCase(tag, release);
     assert.equal(result.status, 0, result.stderr || result.error?.message || result.stdout);
     assert.equal(values.publish, publish);
-    if (publish === 'true') { assert.equal(values.tag, 'v1.1.2'); assert.equal(values.tag_exists, tagExists); }
+    if (publish === 'true') { assert.equal(values.tag, 'v1.1.3'); assert.equal(values.tag_exists, tagExists); }
   });
 }
 

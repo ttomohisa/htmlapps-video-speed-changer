@@ -1,3 +1,24 @@
+## v1.1.3 release preparation
+
+- The drop-zone keyboard regression failed before the fix. After the fix, `scripts/check-repository.ps1` passed 154/154 tests, the four ST/MT artifacts passed validation, and each self-extract payload restored its matching HTML byte-for-byte. The release preflight tests include a missing v1.1.3 tag and Release; no publication was triggered in testing.
+- Chromium 149 at a 320px viewport routed Enter and Space to the correct picker in all four artifacts. Clicking the separate Files button still reached the unfiltered picker. The About panel shows v1.1.3. The readable ST and isolated MT builds saved a synthetic 4-second clip at 2× as a 2.002-second H.264/AAC MP4. No uncaught page errors or unexpected outbound HTTP requests were observed. Physical devices and Safari/Firefox were not checked.
+- Refreshed the README screenshots from the running app with synthetic footage: Japanese and English desktop at 1360 × 900, plus Japanese mobile at 390 × 844.
+
+## Compact conversion and save flow follow-up
+- `scripts/check-repository.ps1` passed: 151/151 tests in the complete Node suite, plus per-artifact validation and exact self-extract restoration.
+- Chromium 149 verified JA/EN at 320/390/1024/1366px in all four variants. With the same fixture, the first Convert button was 69px higher at 320px width and 72px higher at 1366px. Optional settings were reachable by keyboard and initially closed. At 1366×740, settings stayed beside the scrolled result, without overlap. Expanded options, 600px height and the phone layout scrolled normally.
+- ST exported a custom-named silent H.264 MP4 using the smaller-file preset; MT exported H.264/AAC with default output settings. Both saved the previous ~4s result after the current speed was changed. Save and the result shortcut did not start a new conversion. No page exceptions or unexpected network requests. Physical devices and Safari/Firefox were not checked.
+
+## Mobile playback controls and single target field follow-up
+- `scripts/check-repository.ps1`: 148/148 tests in the full Node suite plus variant and standalone checks. Regressions cover committing with Apply/Enter, skipping IME composition, rejecting malformed or out-of-range values, and preserving the current result when the panel is only opened.
+- Chromium 149: ST/MT readable and self-extract builds, JA/EN, widths 320/760/761/1366px. The mobile slider is below the video and above metadata, and both the slider's value and focus survive the breakpoint. A portrait fixture also kept the slider within the tested 320 × 740 viewport.
+- Entering `0:30` on a synthetic 60-second clip left playback unchanged until application. ST and MT then both exported the custom-named H.264/AAC MP4 measured at 30.001 s. No page exceptions or unexpected network requests. Physical phones and Safari/Firefox were not tested.
+
+## Header, app information and footer follow-up
+- `scripts/check-repository.ps1` passed on the cloud computer with Node 24 and PowerShell 7.5.4: 146/146 tests in the complete Node suite, plus the per-artifact checks for both variants and exact self-extract restoration.
+- Chromium 149 checked JA/EN at 1366, 760 and 320 CSS px in the readable and self-extract ST files via `file://` and MT files over locally isolated HTTP. Verified header without a version, mobile footer hidden, About/UTC date/licenses, keyboard disclosure, modal focus and Escape, no horizontal overflow, and no page errors or unexpected network requests.
+- Real ST/MT readable builds converted the same synthetic 2-second clip at 2× and downloaded a custom-named MP4. ffprobe verified H.264/AAC and about 1.002 seconds. Physical devices and Safari/Firefox were not checked.
+
 # 2026-11-13 — v1.1.2 mobile Files picker and badge adjustment
 
 - The original video-restricted picker remains available. A separate unfiltered system-file input is shown on narrow screens in empty, error and loaded-source states; both inputs use the same filename/MIME validation and local preview/FFmpeg fallback.

@@ -1,6 +1,20 @@
 # Changelog
 
-## 1.1.2 - Unreleased
+## 1.1.3
+
+- Fix keyboard activation of the separate device-file picker on mobile.
+- Refresh the Japanese and English screenshots and reconcile the documented Builder pin.
+- Place the three quality presets in one row on mobile and desktop, and point the drop-area arrow downward.
+
+- Keep the drop hint short on desktop and hide it on mobile; retain both mobile file pickers.
+
+- Simplify the duration row, group optional output settings, and put Save MP4 next to the result title. Add a shortcut back to the current or previous result, and keep compact desktop settings beside it while scrolling.
+
+- Place the speed controls right below the video on mobile, accept target duration in one field, and replace the intro heading with a short description.
+
+- Remove the header version badge. Add a collapsible About section for build and license information, and align the desktop footer with Large Print Tiler. Keep Help open when its sections are toggled by keyboard.
+
+## 1.1.2 - 2026-11-12
 
 - Hide the local-processing badge at mobile widths while keeping desktop disclosure and the Help privacy description.
 - Offer a second, unrestricted system-file picker on mobile for videos that cannot be opened through the video/photo picker. Both selectors share file validation, change/cancel, and unsaved-result confirmation; retain drag-and-drop and the original video picker.
@@ -53,7 +67,7 @@
 - Normalize the header language switch to EN / JA with localized destination tooltips and accessible names.
 - Keep Help labels localized and synchronize the three-part app version without changing local-processing behavior.
 
-## Unreleased
+## 1.1.3
 
 - Show localized, read-only whole-second target-duration ranges derived from source duration, including input-limit and no-feasible-target guidance.
 - Keep canonical speed, preview playback, filenames, and completed-result freshness unchanged when target-duration settings are opened or closed; apply a target only after a deliberate field edit.

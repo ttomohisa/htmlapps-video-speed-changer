@@ -15,16 +15,29 @@ test('Existing Help shell retains its fixed header and shrinkable inner scroll b
   assert.match(rule('#helpDialog[open]'),/display\s*:\s*flex/);assert.match(rule('#helpDialog[open]'),/flex-direction\s*:\s*column/);
   assert.match(rule('.dialog-header'),/flex\s*:\s*0 0 auto/);assert.match(rule('.dialog-body'),/min-height\s*:\s*0/);assert.match(rule('.dialog-body'),/overflow-y\s*:\s*auto/);
 });
+test('Keyboard activations inside Help do not close it as backdrop clicks',()=>{
+  const binding=html.match(/      helpDialog\.addEventListener\('click', event => \{[\s\S]*?^      \}\);/m)?.[0];
+  assert.ok(binding);
+  let closeCount=0, callback;
+  const helpDialog={addEventListener:(_event,handler)=>{callback=handler;},close:()=>{closeCount++;},getBoundingClientRect:()=>({left:50,top:50,right:500,bottom:500})};
+  vm.runInNewContext(binding,{helpDialog});
+  callback({target:{},clientX:0,clientY:0});
+  callback({target:helpDialog,clientX:100,clientY:100});
+  assert.equal(closeCount,0);
+  callback({target:helpDialog,clientX:20,clientY:20});
+  assert.equal(closeCount,1);
+});
 test('Existing decorative shield precedes truthful local-processing labels',()=>{
   const badge=html.match(/<div class="local-badge">([\s\S]*?)<\/div>/)[1];assert.match(badge,/<svg[^>]*aria-hidden="true"/);assert.match(badge,/M12 3 5 6v5/);assert.ok(badge.indexOf('<svg')<badge.indexOf('data-i18n="localBadge"'));assert.ok(html.includes('Fully local processing'));assert.ok(html.includes('完全ローカル処理'));
 });
-test('Narrow English header keeps its title and version visible without shrinking actions',()=>{
+test('Narrow English header can wrap its title without shrinking language and Help actions',()=>{
   const narrow=css.slice(css.indexOf('@media (max-width: 420px)'));
   const brand=narrow.match(/\.brand-name\s*\{([^}]+)\}/)?.[1]||'';
-  const version=narrow.match(/\.version-badge\s*\{([^}]+)\}/)?.[1]||'';
   const actions=narrow.match(/\.header-actions\s*\{([^}]+)\}/)?.[1]||'';
-  assert.match(brand,/display\s*:\s*flex/);assert.match(brand,/flex-wrap\s*:\s*wrap/);assert.match(brand,/white-space\s*:\s*normal/);assert.match(brand,/overflow\s*:\s*visible/);
-  assert.match(version,/flex\s*:\s*0 0 auto/);assert.match(version,/margin-left\s*:\s*0/);assert.match(actions,/flex-shrink\s*:\s*0/);
+  assert.match(brand,/white-space\s*:\s*normal/);
+  assert.match(brand,/overflow-wrap\s*:\s*anywhere/);
+  assert.doesNotMatch(css,/\.version-badge/);
+  assert.match(actions,/flex-shrink\s*:\s*0/);
 });
 for(const reducedMotion of [false,true])test(`Change settings reveals its focused input without changing values; reduced motion ${reducedMotion}`,()=>{
   const callbacks=new Map(),calls=[],frames=[];const input={value:'2.00',focus:options=>calls.push(['focus','input',options]),scrollIntoView:options=>calls.push(['scroll','input',options])};

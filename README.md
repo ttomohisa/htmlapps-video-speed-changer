@@ -5,7 +5,7 @@
 
 [日本語版 README](README.ja.md)
 
-Change a video's speed from 0.25× to 4.00×, check its resulting duration, and save an MP4 entirely in your browser. Version 1.1.2 provides separate single-thread (ST) and multi-thread (MT) builds.
+Change a video's speed from 0.25× to 4.00×, check its resulting duration, and save an MP4 entirely in your browser. Version 1.1.3 provides separate single-thread (ST) and multi-thread (MT) builds.
 
 [Open the standard ST app](https://ttomohisa.github.io/htmlapps-video-speed-changer/) · [Open the hosted MT app](https://ttomohisa.github.io/htmlapps-video-speed-changer/mt/)
 
@@ -24,11 +24,11 @@ Change a video's speed from 0.25× to 4.00×, check its resulting duration, and 
 ## How to use
 
 1. Open the ST app, or use MT on a compatible isolated host.
-2. Choose or drop one video. On mobile, if the photo picker (including Google Photos) does not open a video, save it to your device and use **Browse files**. The available file providers depend on your browser and OS.
-3. Set speed from 0.25× to 4.00×. Alternatively, open **Set by target duration**, check the available range, and deliberately edit the desired time. The initial value is only a rounded suggestion.
-4. Choose audio behavior and, if needed, output quality in **Advanced settings**.
-5. Check the filename, then choose **Convert with these settings** directly below the speed/target-duration controls. Progress and cancellation appear in the same place.
-6. Preview the result, compare duration/file size, and choose **Save MP4**.
+2. Select **Choose video** to open one video. On desktop you can also drag it into the app. On mobile, use **Browse files** to find a file stored on your device.
+3. Set speed from 0.25× to 4.00×. Alternatively, open **Set by target duration**, enter a time like `0:30` (or `30` seconds), and select **Apply**. On phones, the speed controls sit directly below the video. The initial value is only a rounded suggestion.
+4. Open **Audio, quality and file name** if you need to change the defaults.
+5. Select **Convert to MP4**. Progress and cancellation stay next to the button.
+6. Review **Converted video** and select **Save MP4** next to the title.
 
 If native video preview fails, embedded FFmpeg can inspect some files and allow conversion without a native preview. Support for every codec or damaged file is not guaranteed.
 
@@ -101,6 +101,8 @@ Build validation, GitHub Pages and Cloudflare PR previews all run the canonical 
 The Node lifecycle tests execute the actual app script with synthetic DOM/media/runtime boundaries. They cover cancellation, source/result ownership, stale results and target-duration rules across release variants. Deployment tests execute the real staging script and CDP verifier with controlled fixtures. These do not replace real-video, browser/device or network checks; see [REGRESSION.md](REGRESSION.md).
 
 ## License and dependencies
+
+Open **How to use & notes → About this app** for the version, UTC build time and license notices. The desktop footer also links to this repository.
 
 Application source: [MIT](LICENSE). Embedded FFmpeg/x264 ST and MT binaries: GPL-2.0-or-later, with corresponding Builder v1.10.7 source obligations. Hosted Pages helper: coi-serviceworker 0.1.7, MIT, pinned by commit and SHA-256. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

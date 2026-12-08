@@ -1,4 +1,4 @@
-Video Speed Changer v1.1.2
+Video Speed Changer v1.1.3
 =========================
 
 1. Read README.ja.md or README.md.

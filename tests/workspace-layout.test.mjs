@@ -28,9 +28,18 @@ test('Desktop places the converted result under the source and keeps settings se
  assert.match(css,/grid-template-areas:\s*"source settings"\s*"result settings"/);
  for(const [selector,area]of [['preview-pane','source'],['info-pane','settings'],['convert-result','result']])assert.match(css,new RegExp('\\.'+selector+'\\s*\\{[^}]*grid-area:\\s*'+area));
 });
+test('A roomy desktop keeps compact settings beside the result without fixing expanded controls',()=>{
+ assert.match(css,/@media \(min-width: 900px\) and \(min-height: 720px\)[\s\S]*?\.ready-grid:has\(\.convert-result:not\(\[hidden\]\)\)[\s\S]*?#outputOptions\[open\][\s\S]*?position: sticky/);
+ assert.doesNotMatch(css,/\.info-pane[^{}]*\{[^{}]*position:\s*fixed/);
+});
 test('Narrow workflow keeps speed controls immediately after the source, followed by the result',()=>{
  const mobile=css.slice(css.indexOf('@media (max-width: 760px)'));
  assert.match(mobile,/grid-template-areas:\s*"source"\s*"settings"\s*"result"/);
+ assert.match(workspace, /<\/div>\s*<div id="mobileSpeedSlot"><\/div>\s*<details class="source-details">/);
+ assert.ok(ancestors('mobileSpeedSlot').includes('sourcePreviewSection'));
+ assert.ok(ancestors('speedPresetRange').includes('desktopSpeedSlot'));
+ assert.match(html, /mobileSpeedLayout.matches \? '#mobileSpeedSlot' : '#desktopSpeedSlot'/);
+ for (const id of ['speedPresetRange','speedInput']) assert.equal([...workspace.matchAll(new RegExp('id="'+id+'"','g'))].length,1);
 });
 test('Source and result have distinct visible bilingual titles and source replacement lives with the source',()=>{
  assert.match(html,/<h2[^>]*id="sourcePreviewTitle"[^>]*data-i18n="sourcePreviewTitle">元動画<\/h2>/);
@@ -39,22 +48,33 @@ test('Source and result have distinct visible bilingual titles and source replac
  assert.ok(ancestors('replaceVideoButton').includes('sourcePreviewSection'));
  assert.equal(ancestors('speedInput').includes('sourcePreviewSection'),false);
 });
-test('Marked introduction sentence stays removed in both languages',()=>{
+test('The introduction is one short sentence with no promotional heading',()=>{
+ assert.doesNotMatch(html,/introTitle|動画の速度と仕上がり時間を調整/);
+ assert.match(html,/<h1[^>]*class="brand-name"/);
+ assert.match(html,/data-i18n="lead">動画の再生速度を0.25〜4倍に変えて、MP4で保存できます。/);
+ assert.match(html,/Change video speed from 0.25× to 4× and save it as an MP4/);
  for(const text of ['目標時間から倍率を逆算することもできます。','You can also calculate the required speed from a target duration.'])assert.equal(html.includes(text),false,text);
 });
 test('Live-preview explanation appears once inside the current-speed card, not below its section heading',()=>{
  const start=workspace.indexOf('<div class="speed-selector">'),end=workspace.indexOf('<div class="speed-input-row">');
- assert.match(workspace.slice(start,end),/<p class="speed-selector-copy" data-i18n="speedSettingsBody">変更した速度は左のプレビューへすぐ反映されます。<\/p>/);
+ assert.match(workspace.slice(start,end),/<p class="speed-selector-copy" data-i18n="speedSettingsBody">倍率を変えると、プレビューにも反映されます。<\/p>/);
  assert.equal([...workspace.matchAll(/data-i18n="speedSettingsBody"/g)].length,1);
  assert.equal(workspace.slice(workspace.indexOf('id="speedSettingsTitle"'),start).includes('data-i18n="speedSettingsBody"'),false);
  assert.match(html,/speedSettingsBody: 'Speed changes are applied to the preview immediately.'/);
 });
-test('One conversion action with progress and cancellation follows speed settings before audio and output options',()=>{
- const speedEnd=workspace.indexOf('id="targetResult"'),convert=workspace.indexOf('id="convertButton"'),progress=workspace.indexOf('id="convertProgress"'),cancel=workspace.indexOf('id="cancelConvertButton"'),audio=workspace.indexOf('data-i18n="audioSettingsTitle"'),output=workspace.indexOf('data-i18n="outputSettingsTitle"');
- assert.ok(speedEnd<convert&&convert<progress&&progress<cancel&&cancel<audio&&audio<output,'conversion must be reachable immediately after choosing speed');
- assert.equal([...workspace.matchAll(/id="convertButton"/g)].length,1,'one primary conversion action');
- assert.ok(ancestors('convertButton').includes('settingsPane'));
- assert.ok(ancestors('cancelConvertButton').includes('settingsPane'));
+test('Duration, optional settings and the single conversion action follow their natural order',()=>{
+ const speedEnd=workspace.indexOf('id="targetResult"'),options=workspace.indexOf('id="outputOptions"'),convert=workspace.indexOf('id="convertButton"'),progress=workspace.indexOf('id="convertProgress"'),cancel=workspace.indexOf('id="cancelConvertButton"');
+ assert.ok(speedEnd<options&&options<convert&&convert<progress&&progress<cancel);
+ assert.match(workspace,/<details class="output-options" id="outputOptions">/);
+ for (const id of ['outputNameInput','preservePitchInput','noAudioInput']) assert.ok(ancestors(id).includes('outputOptions'));
+ assert.ok(!ancestors('convertButton').includes('outputOptions'));
+ assert.equal([...workspace.matchAll(/id="convertButton"/g)].length,1);
+ assert.match(workspace,/<div class="duration-toolbar">[\s\S]*?id="originalDurationValue"[\s\S]*?id="afterDurationValue"[\s\S]*?id="targetDurationButton"/);
+});
+test('Save stays at the top of the result rather than below the video',()=>{
+ assert.match(workspace,/<div class="result-heading">[\s\S]*?id="downloadResultButton"[\s\S]*?<div class="result-preview">/);
+ assert.equal([...workspace.matchAll(/id="downloadResultButton"/g)].length,1);
+ assert.ok(ancestors('showResultButton').includes('settingsPane'));
 });
 
 test('Mobile hides the privacy badge and provides an unfiltered file picker in each input state', () => {
@@ -69,5 +89,24 @@ test('Mobile hides the privacy badge and provides an unfiltered file picker in e
  }
  assert.match(html, /chooseFile: 'ファイルから選ぶ'/);
  assert.match(html, /chooseFile: 'Browse files'/);
- assert.match(html, /filePickerHint: '写真アプリで開けない場合/);
+ assert.match(mobile, /\.drop-instruction\s*\{\s*display:\s*none;/);
+ assert.match(html, /<p class="drop-instruction" data-i18n="dropBody">動画をここにドロップ<\/p>/);
+ assert.match(html, /dropBody: 'Drop a video here'/);
+ assert.doesNotMatch(html, /filePickerHint|file-picker-hint|写真アプリで開けない場合|if the photo picker cannot open/i);
+});
+
+test('Quality presets remain one row of native radios with a visible keyboard focus', () => {
+ const qualityRules = [...css.matchAll(/\.quality-options\s*\{([^}]+)\}/g)];
+ assert.equal(qualityRules.length, 1);
+ assert.match(qualityRules[0][1], /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
+ assert.match(css, /\.quality-option input:focus-visible \+ span\s*\{\s*outline:/);
+ assert.match(workspace, /class="quality-options" role="radiogroup"/);
+ assert.deepEqual([...workspace.matchAll(/type="radio" name="quality" value="(\w+)"[^>]*>/g)].map(m => m[1]), ['high', 'standard', 'small']);
+ assert.match(workspace, /name="quality" value="standard" checked/);
+ assert.match(workspace, /data-i18n="qualitySmall">軽量</);
+ assert.match(html, /qualitySmall: '軽量'/);
+});
+
+test('The drop-area folder uses a downward arrow', () => {
+ assert.match(html, /<div class="drop-icon" aria-hidden="true">\s*<svg[^>]*>.*<path d="M12 10v6m-2\.5-2\.5 2\.5 2\.5 2\.5-2\.5"\/><\/svg>/);
 });

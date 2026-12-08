@@ -4,7 +4,7 @@ Generated binaries are not committed separately. Both distributable HTML edition
 
 ## Official release / CI
 
-`ffmpeg.release.json` schema 2 selects Builder v1.10.6 and the dedicated `video-speed-changer-single-thread` and `video-speed-changer-multi-thread` assets. `ffmpeg.release.lock.json` records the shared release ID and the exact asset ID, byte count, SHA-256 and official URL for each edition.
+`ffmpeg.release.json` schema 2 selects Builder v1.10.7 and the dedicated `video-speed-changer-single-thread` and `video-speed-changer-multi-thread` assets. `ffmpeg.release.lock.json` records the shared release ID and the exact asset ID, byte count, SHA-256 and official URL for each edition.
 
 `pin-ffmpeg-release.bat` rejects drafts and prereleases, verifies both archives and schema-8 raw/gzip payloads, and updates the lock only after both pass. `build-standalone.bat` validates the committed lock and imports the archive contents under `vendor/ffmpeg/single-thread/` and `vendor/ffmpeg/multi-thread/`.
 

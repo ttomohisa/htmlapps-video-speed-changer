@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Video Speed Changer v1.1.2 embeds separate single-thread and multi-thread `video-speed-changer` builds from the pinned [FFmpeg WASM Builder v1.10.7 release](https://github.com/ttomohisa/htmlapps-ffmpeg-wasm-builder/releases/tag/v1.10.7).
+Video Speed Changer v1.1.3 embeds separate single-thread and multi-thread `video-speed-changer` builds from the pinned [FFmpeg WASM Builder v1.10.7 release](https://github.com/ttomohisa/htmlapps-ffmpeg-wasm-builder/releases/tag/v1.10.7).
 
 ## FFmpeg / x264 core
 
