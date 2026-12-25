@@ -1,14 +1,14 @@
-# v1.1.3 release, offline and isolation verification
+# v1.1.4 release, offline and isolation verification
 
-ST and MT use separate Builder v1.10.7 assets and separate raw/self-extract artifacts. ST is the direct-file/offline requirement. MT needs isolated hosting; an embedded runtime does not remove that requirement. Record what was actually executed in `REGRESSION.md`.
+ST and MT use separate Builder v1.10.9 assets and separate raw/self-extract artifacts. ST is the direct-file/offline requirement. MT needs isolated hosting; an embedded runtime does not remove that requirement. Record what was actually executed in `REGRESSION.md`.
 
 ## 1. Pin and complete build
 
 Confirm schemaVersion 2 `ffmpeg.release.json` / `ffmpeg.release.lock.json` agree on:
 
-- `ttomohisa/htmlapps-ffmpeg-wasm-builder`, tag `v1.10.7`, profile `video-speed-changer`.
-- ST: `ffmpeg-wasm-video-speed-changer-single-thread-v1.10.7.zip`.
-- MT: `ffmpeg-wasm-video-speed-changer-multi-thread-v1.10.7.zip`.
+- `ttomohisa/htmlapps-ffmpeg-wasm-builder`, tag `v1.10.9`, profile `video-speed-changer`.
+- ST: `ffmpeg-wasm-video-speed-changer-single-thread-v1.10.9.zip`.
+- MT: `ffmpeg-wasm-video-speed-changer-multi-thread-v1.10.9.zip`.
 - Each variant's real SHA-256, positive release/asset identity and byte count.
 
 For an intentional upgrade only, run `pin-ffmpeg-release.bat`, review the downloaded assets and metadata, and commit the verified lock. Never hand-edit hashes or resolve `latest` in a normal build.
@@ -92,3 +92,9 @@ The helper is not an offline cache. Do not promise hosted MT works disconnected 
 Check Japanese/English and desktop/320/360/390px layouts: no overflow, readable variant/blocked notices, usable speed/target fields, visible progress/cancel/result/save, long filenames, keyboard focus and reduced motion, and viewport-safe dialogs. Cover empty/loading/ready/preview-unavailable/processing/cancel/result/stale-result/error states. Verify portrait/rotation input and explicit export filename.
 
 Review console and network logs throughout. Record unavailable browser/device/media cases honestly; deterministic DOM/runtime/CDP doubles are not substitutes for these checks.
+
+## Video timing in all four deliveries
+
+After a release build, run `node tests/verify-speed-export.cjs` with Playwright 1.58.2, Chrome, FFmpeg and ffprobe on the test host. The optional first argument selects a different distribution directory. Browser operation remains local. The test opens ST via file URLs and MT with a loopback server that supplies cross-origin isolation. It converts a silent 2-second clip at 2× and a 0.605-second variable-rate clip at 1.5× in both normal and compressed editions.
+
+Expect 30 decoded frames in 1.000 s and six in approximately 0.403 s respectively. Check the PTS of all decoded images and the result preview duration. Do not disable edit lists. Also check one-frame inputs, portrait orientation, 0.25× and 4×, and the three audio options when changing the engine.

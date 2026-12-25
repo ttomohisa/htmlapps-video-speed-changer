@@ -1,3 +1,9 @@
+## v1.1.4 MP4 final-frame regression
+
+- Reproduced in both Builder 1.10.7 variants. A synthetic silent 160×90 clip with 30 frames at 15 fps was exported at 2×. It had 30 encoded samples, but the edit ended at 0.966667 s and normal decoding showed only 29 frames.
+- The first candidate preserved 30 frames at 1.000 s, but the app's fast preset still shortened the final interval of a six-frame variable-rate clip. Test presentation times 0, 83, 207, 249, 491, 532 ms and a distinct 73 ms final interval. At 1.5× the result must end near 0.403 s.
+- [Builder regression](https://github.com/ttomohisa/htmlapps-ffmpeg-wasm-builder/pull/21) covers both cores. The app gate exercises four HTMLs and checks the browser preview and the normally decoded download. See [verification steps](VERIFY_OFFLINE.md#video-timing-in-all-four-deliveries).
+
 ## v1.1.3 release preparation
 
 - The drop-zone keyboard regression failed before the fix. After the fix, `scripts/check-repository.ps1` passed 154/154 tests, the four ST/MT artifacts passed validation, and each self-extract payload restored its matching HTML byte-for-byte. The release preflight tests include a missing v1.1.3 tag and Release; no publication was triggered in testing.

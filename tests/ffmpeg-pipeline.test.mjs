@@ -20,15 +20,29 @@ function fixture(variant) {
   const files = {};
   for (const [name, bytes] of Object.entries(raw)) { fs.writeFileSync(path.join(dir,name),bytes); files[name]={bytes:bytes.length,sha256:hash(bytes)}; const gz=gzipSync(bytes); fs.writeFileSync(path.join(dir,name+'.gz'),gz); files[name+'.gz']={bytes:gz.length}; }
   fs.writeFileSync(path.join(dir,'browser-ffmpeg.js'),'options.preservePitch === false; options.signal; videoSpeedChangerInspectArgs');
-  const manifest = {schemaVersion:8,builderVersion:'1.10.7',profile:'video-speed-changer',runtime:{threading:variant,fileProtocolSingleHtml:!mt,requiresSharedArrayBuffer:mt,requiresCrossOriginIsolation:mt},files};
+  const manifest = {schemaVersion:8,builderVersion:'1.10.9',profile:'video-speed-changer',runtime:{threading:variant,fileProtocolSingleHtml:!mt,requiresSharedArrayBuffer:mt,requiresCrossOriginIsolation:mt},files};
   fs.writeFileSync(path.join(dir,'manifest.json'),JSON.stringify(manifest));
   return {dir,manifest};
 }
 function validate(dir,variant) {return invoke(`$c=Get-Content -Raw ${q(path.join(root,'ffmpeg.release.json'))}|ConvertFrom-Json; Assert-ReleasePayload ${q(dir)} $c ${q(variant)} | Out-Null`);}
+test('About inventories both locked engines and offers matching source for redistribution', () => {
+  const lock = JSON.parse(fs.readFileSync(path.join(root, 'ffmpeg.release.lock.json')));
+  const about = JSON.parse(fs.readFileSync(path.join(root, 'src/app-info.json')));
+  const template = fs.readFileSync(path.join(root, 'src/index.template.html'), 'utf8');
+  const source = 'https://github.com/' + lock.repository + '/releases/download/' + lock.tag +
+    '/ffmpeg-wasm-sources-' + lock.tag + '.tar.gz';
+  assert.ok(template.includes('href="' + source + '"'));
+  assert.ok(fs.readFileSync(path.join(root, 'THIRD_PARTY_NOTICES.md'), 'utf8').includes(source));
+  for (const [variant, label] of [['single-thread', 'ST'], ['multi-thread', 'MT']]) {
+    const entry = about.sources.filter(x => x.component === 'FFmpeg WASM Builder ' + label);
+    assert.equal(entry.length, 1);
+    assert.equal(entry[0].sha256, lock.variants[variant].sha256);
+  }
+});
 test('dedicated ST and MT release configuration uses the shared schema 2 pin',()=>{
   const config=JSON.parse(fs.readFileSync(path.join(root,'ffmpeg.release.json')));
-  assert.equal(config.schemaVersion,2); assert.equal(config.tag,'v1.10.7');
-  for(const variant of ['single-thread','multi-thread']) assert.equal(config.variants[variant].asset,`ffmpeg-wasm-video-speed-changer-${variant}-v1.10.7.zip`);
+  assert.equal(config.schemaVersion,2); assert.equal(config.tag,'v1.10.9');
+  for(const variant of ['single-thread','multi-thread']) assert.equal(config.variants[variant].asset,`ffmpeg-wasm-video-speed-changer-${variant}-v1.10.9.zip`);
 });
 test('release payload validation is shared by pinning, import, and builds',()=>{
   assert.ok(fs.existsSync(toolsPath),'shared release verifier must exist');

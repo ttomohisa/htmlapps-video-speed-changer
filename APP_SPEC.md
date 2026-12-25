@@ -6,9 +6,9 @@
 - **Japanese name:** 動画速度変更
 - **Slug:** `video-speed-changer`
 - **Repository:** `ttomohisa/htmlapps-video-speed-changer`
-- **Current package version:** `1.1.3`
+- **Current package version:** `1.1.4`
 - **Release artifacts:** ST `dist/index.html` / `dist/index.self-extract.html`; MT `dist/index.mt.html` / `dist/index.mt.self-extract.html`; root aliases `video-speed-changer.html` / `video-speed-changer.mt.html`
-- **Builder dependency:** `ttomohisa/htmlapps-ffmpeg-wasm-builder` v1.10.7 / `video-speed-changer`
+- **Builder dependency:** `ttomohisa/htmlapps-ffmpeg-wasm-builder` v1.10.9 / `video-speed-changer`
 
 ### One-sentence purpose
 
@@ -37,6 +37,8 @@ Core user flow:
 - 0.25x through 4.00x.
 - Direct numeric input supports values such as 1.33x and 1.67x.
 - `result duration = source duration / speed`.
+- Scale the presentation time and duration of each video frame, including the last sample. Do not infer the final interval from the preceding gap. Preserve every normally decodable image in the standard no-frame-rate-override path, subject to the output clock resolution. Validate the MP4 edit in a browser and with normal ffprobe decoding.
+- From App information provide a versioned link to the matching Builder source archive. Require each ST and MT ZIP to supply the same license texts included in Help.
 - `speed = source duration / target duration`.
 - The selected speed is the canonical internal value.
 - Opening/closing target-duration settings never applies its rounded suggestion or changes selected speed, preview playback rate, automatic/edited filename, or result freshness. Only **Apply** or Enter commits the target, validates it, and rounds speed to three decimals. The single field accepts whole seconds, M:SS, and H:MM:SS, including full-width digits/colon; malformed text is not silently normalized.
@@ -90,10 +92,10 @@ When inspection succeeds, the UI explicitly says preview is unavailable but conv
 `ffmpeg.release.json` and `ffmpeg.release.lock.json` use schemaVersion 2 and select exactly:
 
 - repository: `ttomohisa/htmlapps-ffmpeg-wasm-builder`
-- tag / Builder version: `v1.10.7` / `1.10.7`
+- tag / Builder version: `v1.10.9` / `1.10.9`
 - profile: `video-speed-changer`
-- ST asset: `ffmpeg-wasm-video-speed-changer-single-thread-v1.10.7.zip`
-- MT asset: `ffmpeg-wasm-video-speed-changer-multi-thread-v1.10.7.zip`
+- ST asset: `ffmpeg-wasm-video-speed-changer-single-thread-v1.10.9.zip`
+- MT asset: `ffmpeg-wasm-video-speed-changer-multi-thread-v1.10.9.zip`
 
 Pinning verifies each GitHub Release asset digest, actual SHA-256 and byte count, matching profile/version/threading capabilities, inflated JS/WASM bytes, browser runtime cancellation/inspection APIs, and MT pthread Worker payload. The lock records exact release/asset identities, sizes and hashes. It must be reviewed and committed; never invent a hash or resolve `latest` during a normal build.
 
@@ -248,8 +250,8 @@ Both runtime variants use the Builder release pinned in section 4.
 
 ### Dependency pin / build
 
-- `app.config.json` version is `1.1.3`.
-- `ffmpeg.release.json` selects Builder v1.10.7 and both explicit video-speed-changer ST/MT assets.
+- `app.config.json` version is `1.1.4`.
+- `ffmpeg.release.json` selects Builder v1.10.9 and both explicit video-speed-changer ST/MT assets.
 - Each variant in `ffmpeg.release.lock.json` contains a real 64-hex SHA-256, positive release/asset IDs and byte count, and matching config fields.
 - Normal `build-standalone.bat` obtains FFmpeg only through the committed release lock.
 - Downloaded release ZIP must match the committed SHA-256 before extraction.
