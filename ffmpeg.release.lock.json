@@ -1,25 +1,25 @@
 {
   "schemaVersion": 2,
   "repository": "ttomohisa/htmlapps-ffmpeg-wasm-builder",
-  "tag": "v1.10.7",
+  "tag": "v1.10.9",
   "profile": "video-speed-changer",
-  "builderVersion": "1.10.7",
-  "releaseId": 442476512,
+  "builderVersion": "1.10.9",
+  "releaseId": 497395683,
   "variants": {
     "single-thread": {
-      "asset": "ffmpeg-wasm-video-speed-changer-single-thread-v1.10.7.zip",
-      "assetId": 737971948,
-      "assetBytes": 3211340,
-      "sha256": "a841a801ce7509988fdb1c15fcb8074dd65f62036b7a40a88a9e9b2d0019e3ef",
-      "browserDownloadUrl": "https://github.com/ttomohisa/htmlapps-ffmpeg-wasm-builder/releases/download/v1.10.7/ffmpeg-wasm-video-speed-changer-single-thread-v1.10.7.zip"
+      "asset": "ffmpeg-wasm-video-speed-changer-single-thread-v1.10.9.zip",
+      "assetId": 941001590,
+      "assetBytes": 3211969,
+      "sha256": "7ebd2068cc1ce2f91069e9974548b72cac4d8706ba1460d33bd138b044ee7711",
+      "browserDownloadUrl": "https://github.com/ttomohisa/htmlapps-ffmpeg-wasm-builder/releases/download/v1.10.9/ffmpeg-wasm-video-speed-changer-single-thread-v1.10.9.zip"
     },
     "multi-thread": {
-      "asset": "ffmpeg-wasm-video-speed-changer-multi-thread-v1.10.7.zip",
-      "assetId": 737971977,
-      "assetBytes": 3262653,
-      "sha256": "37726a58c854c1ebe51b6243b802170cb5fa693eb0a343640d2b81a6c9032974",
-      "browserDownloadUrl": "https://github.com/ttomohisa/htmlapps-ffmpeg-wasm-builder/releases/download/v1.10.7/ffmpeg-wasm-video-speed-changer-multi-thread-v1.10.7.zip"
+      "asset": "ffmpeg-wasm-video-speed-changer-multi-thread-v1.10.9.zip",
+      "assetId": 941001643,
+      "assetBytes": 3263045,
+      "sha256": "5def04cf064e6127820e19d828a3ff23cf6f43c1590b71086f7c55ebc2d23d89",
+      "browserDownloadUrl": "https://github.com/ttomohisa/htmlapps-ffmpeg-wasm-builder/releases/download/v1.10.9/ffmpeg-wasm-video-speed-changer-multi-thread-v1.10.9.zip"
     }
   },
-  "pinnedAtUtc": "2026-11-12T04:10:45.5186282Z"
+  "pinnedAtUtc": "2026-12-25T14:20:32.9125105Z"
 }

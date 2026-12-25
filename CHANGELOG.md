@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.1.4
 
+- Preserve the final video frame and its duration in MP4 exports, including irregular frame intervals. Builder 1.10.9 scales video frame durations and avoids B-frame reordering when a regular cadence cannot be confirmed.
+- Exercise real Chrome downloads of all four builds in CI and check decoded frame counts, presentation times and playback duration with ffprobe.
+- Verify the license files from each pinned ST/MT ZIP against the offline notices and link directly to this build's matching FFmpeg/x264 source package.
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
 - Add a version-only copy action with a manual fallback when clipboard access is denied.
 - Embed the license texts and notices from the pinned FFmpeg distribution alongside the existing source information.

@@ -5,7 +5,9 @@
 
 [English README](README.md)
 
-動画の速度を0.25〜4.00倍で変更し、変換後の長さを確認してMP4として保存する、ブラウザー内で処理するアプリです。v1.1.3では標準のシングルスレッド（ST）版とマルチスレッド（MT）版を別々に配布します。
+動画の速度を0.25〜4.00倍で変更し、変換後の長さを確認してMP4として保存する、ブラウザー内で処理するアプリです。v1.1.4では標準のシングルスレッド（ST）版とマルチスレッド（MT）版を別々に配布します。
+
+速度を変えても最後のフレームとその表示時間を保ちます。たとえば、2秒間に30枚ある無音の動画を2倍速にすると、1秒間に30枚すべてが残ります。フレーム間隔が一定と確認できない動画は、末尾が欠けないよう並べ替えを抑えるため、出力が大きくなることがあります。
 
 [標準ST版を開く](https://ttomohisa.github.io/htmlapps-video-speed-changer/) · [ホストされたMT版を開く](https://ttomohisa.github.io/htmlapps-video-speed-changer/mt/)
 
@@ -76,7 +78,7 @@ Windowsで `build-standalone.bat` を実行します。通常ビルドにはPowe
 ./scripts/check-repository.ps1
 ```
 
-ST／MTともにFFmpeg WASM Builder **v1.10.7** の `video-speed-changer` profileを使用します。`ffmpeg.release.json` と `ffmpeg.release.lock.json` でReleaseを固定し、Assetのbyte数・SHA-256と両variantを検証してから内包します。通常ビルドはルートの両配布HTMLも更新します。出力先を指定したビルドでは更新しません。
+ST／MTともにFFmpeg WASM Builder **v1.10.9** の `video-speed-changer` profileを使用します。`ffmpeg.release.json` と `ffmpeg.release.lock.json` でReleaseを固定し、Assetのbyte数・SHA-256と両variantを検証してから内包します。通常ビルドはルートの両配布HTMLも更新します。出力先を指定したビルドでは更新しません。
 
 ```text
 src/index.template.html               編集するアプリソース
@@ -104,7 +106,7 @@ Node状態テストは実際のアプリスクリプトを合成DOM・動画情�
 
 バージョン、生成日時（UTC）、ライセンスは「使い方と注意事項」の末尾にある「アプリ情報」で確認できます。PCのフッターからは、このリポジトリを開けます。
 
-アプリソースは [MIT](LICENSE)、内包するFFmpeg/x264のST／MTバイナリはGPL-2.0-or-laterです。Builder v1.10.7の対応ソースに関する条件を維持します。Pages補助スクリプトはcoi-serviceworker 0.1.7（MIT）をcommitとSHA-256で固定しています。詳しくは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。
+アプリソースは [MIT](LICENSE)、内包するFFmpeg/x264のST／MTバイナリはGPL-2.0-or-laterです。Builder v1.10.9の対応ソースに関する条件を維持します。Pages補助スクリプトはcoi-serviceworker 0.1.7（MIT）をcommitとSHA-256で固定しています。詳しくは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。
 
 Copyright © 2026 ttomohisa。バグ報告・提案はGitHub Issuesへ。[CONTRIBUTING.md](CONTRIBUTING.md) も参照してください。
 

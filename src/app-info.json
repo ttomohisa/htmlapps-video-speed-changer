@@ -12,53 +12,53 @@
     },
     {
       "name": "Builder-MIT.txt",
-      "file": "licenses/bundled/ffmpeg-MT-Builder-MIT.txt",
+      "file": "licenses/bundled/ffmpeg-Builder-MIT.txt",
       "sha256": "6aae9298146211ae3215c6b240b1b07b093dd28e31b5f5e4a6cbb1ee81e60e68"
     },
     {
       "name": "Emscripten-LICENSE",
-      "file": "licenses/bundled/ffmpeg-MT-Emscripten-LICENSE",
+      "file": "licenses/bundled/ffmpeg-Emscripten-LICENSE",
       "sha256": "ade0cde45d85897f0264b37e651256428b77b45ef0363d5b97be8fecb4b6805a"
     },
     {
       "name": "Emscripten-compiler-rt-LICENSE.txt",
-      "file": "licenses/bundled/ffmpeg-MT-Emscripten-compiler-rt-LICENSE.txt",
+      "file": "licenses/bundled/ffmpeg-Emscripten-compiler-rt-LICENSE.txt",
       "sha256": "84da0b2632d45749f68ac28bdb29a1ee1af85d9d0e9d94a0ffbc867f6bc0f0c4"
     },
     {
       "name": "Emscripten-musl-COPYRIGHT",
-      "file": "licenses/bundled/ffmpeg-MT-Emscripten-musl-COPYRIGHT",
+      "file": "licenses/bundled/ffmpeg-Emscripten-musl-COPYRIGHT",
       "sha256": "0bde53fa8463607dabc042781006df1f3dc8e0f738ccef65e66619559aec6c97"
     },
     {
       "name": "FFmpeg-COPYING.GPLv2",
-      "file": "licenses/bundled/ffmpeg-MT-FFmpeg-COPYING.GPLv2",
+      "file": "licenses/bundled/ffmpeg-FFmpeg-COPYING.GPLv2",
       "sha256": "1be990a929b50ca91d815cea1cd3cebb5c49e86076ade82b1103f2b9cd71a3af"
     },
     {
       "name": "FFmpeg-LICENSE.md",
-      "file": "licenses/bundled/ffmpeg-MT-FFmpeg-LICENSE.md",
+      "file": "licenses/bundled/ffmpeg-FFmpeg-LICENSE.md",
       "sha256": "e708b271eead3b09dc67076baf05ce30a8856f48ba5065cc8cdeafe97b41b21e"
     },
     {
       "name": "x264-COPYING",
-      "file": "licenses/bundled/ffmpeg-MT-x264-COPYING",
+      "file": "licenses/bundled/ffmpeg-x264-COPYING",
       "sha256": "9c613d3aedc4f0c47693d2b0a679cb421fd65cfc7f36ff14c452523954c4e123"
     },
     {
-      "name": "FFmpeg WASM Builder MT · THIRD_PARTY_NOTICES.md",
-      "file": "licenses/bundled/ffmpeg-MT-THIRD_PARTY_NOTICES.md",
+      "name": "FFmpeg WASM Builder ST / MT · THIRD_PARTY_NOTICES.md",
+      "file": "licenses/bundled/ffmpeg-THIRD_PARTY_NOTICES.md",
       "sha256": "d834f55ebf65564cfeef73dfa6747185d347524733c52bc13d130fd77c1d525d"
     }
   ],
   "sources": [
     {
-      "component": "FFmpeg WASM Builder MT",
-      "sha256": "37726a58c854c1ebe51b6243b802170cb5fa693eb0a343640d2b81a6c9032974"
+      "component": "FFmpeg WASM Builder ST",
+      "sha256": "7ebd2068cc1ce2f91069e9974548b72cac4d8706ba1460d33bd138b044ee7711"
     },
     {
       "component": "FFmpeg WASM Builder MT",
-      "sha256": "a841a801ce7509988fdb1c15fcb8074dd65f62036b7a40a88a9e9b2d0019e3ef"
+      "sha256": "5def04cf064e6127820e19d828a3ff23cf6f43c1590b71086f7c55ebc2d23d89"
     }
   ]
 }

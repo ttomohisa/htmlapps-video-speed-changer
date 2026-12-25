@@ -5,7 +5,9 @@
 
 [日本語版 README](README.ja.md)
 
-Change a video's speed from 0.25× to 4.00×, check its resulting duration, and save an MP4 entirely in your browser. Version 1.1.3 provides separate single-thread (ST) and multi-thread (MT) builds.
+Change a video's speed from 0.25× to 4.00×, check its resulting duration, and save an MP4 entirely in your browser. Version 1.1.4 provides separate single-thread (ST) and multi-thread (MT) builds.
+
+Speed changes preserve the final video frame. For example, a silent 2-second, 30-frame clip at 2× produces a 1-second video with all 30 frames. For irregular frame timing, the encoder avoids frame reordering to preserve the last interval. Some files may be larger.
 
 [Open the standard ST app](https://ttomohisa.github.io/htmlapps-video-speed-changer/) · [Open the hosted MT app](https://ttomohisa.github.io/htmlapps-video-speed-changer/mt/)
 
@@ -76,7 +78,7 @@ On Windows, run `build-standalone.bat`. Normal builds need PowerShell; Node.js 2
 ./scripts/check-repository.ps1
 ```
 
-Both variants use FFmpeg WASM Builder **v1.10.7**, profile `video-speed-changer`, pinned by `ffmpeg.release.json` and `ffmpeg.release.lock.json`. Normal builds verify the exact release asset byte count/SHA-256 and both runtime variants before embedding them. They refresh both root download files. Custom output builds leave those checked-in downloads unchanged.
+Both variants use FFmpeg WASM Builder **v1.10.9**, profile `video-speed-changer`, pinned by `ffmpeg.release.json` and `ffmpeg.release.lock.json`. Normal builds verify the exact release asset byte count/SHA-256 and both runtime variants before embedding them. They refresh both root download files. Custom output builds leave those checked-in downloads unchanged.
 
 ```text
 src/index.template.html               Editable app source
@@ -104,7 +106,7 @@ The Node lifecycle tests execute the actual app script with synthetic DOM/media/
 
 Open **How to use & notes → About this app** for the version, UTC build time and license notices. The desktop footer also links to this repository.
 
-Application source: [MIT](LICENSE). Embedded FFmpeg/x264 ST and MT binaries: GPL-2.0-or-later, with corresponding Builder v1.10.7 source obligations. Hosted Pages helper: coi-serviceworker 0.1.7, MIT, pinned by commit and SHA-256. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Application source: [MIT](LICENSE). Embedded FFmpeg/x264 ST and MT binaries: GPL-2.0-or-later, with corresponding Builder v1.10.9 source obligations. Hosted Pages helper: coi-serviceworker 0.1.7, MIT, pinned by commit and SHA-256. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Copyright © 2026 ttomohisa. Contributions and bug reports are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 

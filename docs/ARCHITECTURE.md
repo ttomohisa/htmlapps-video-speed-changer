@@ -5,10 +5,10 @@
 One editable app template produces independent ST and MT distributions. Both share the speed-changing UI, local media handling, source/result lifecycle and output formats.
 
 ```text
-app.config.json                     Product version (1.1.3)
+app.config.json                     Product version (1.1.4)
 APP_SPEC.md                         Product and acceptance contract
 src/index.template.html             Shared editable application
-ffmpeg.release.json                 Builder v1.10.7 profile/variant selection
+ffmpeg.release.json                 Builder v1.10.9 profile/variant selection
 ffmpeg.release.lock.json            Verified exact ST/MT release identities/hashes
 build-standalone.ps1                 Pinned import, variant generation and verification
 scripts/check-repository.ps1         Canonical complete build/regression gate
@@ -26,7 +26,7 @@ Normal builds refresh both root downloads; custom output builds leave them uncha
 ## Pinned variant build
 
 1. Read app configuration, dependency configuration/lock and the schemaVersion 2 FFmpeg release config/lock.
-2. Resolve only the two locked Builder v1.10.7 `video-speed-changer` assets; verify each downloaded/cached ZIP size and SHA-256 before extraction.
+2. Resolve only the two locked Builder v1.10.9 `video-speed-changer` assets; verify each downloaded/cached ZIP size and SHA-256 before extraction.
 3. Validate profile, version, ST/MT capabilities, browser runtime APIs, inflated JS/WASM and MT pthread Worker. Do not allow one variant to substitute for the other.
 4. Import reviewed payloads with `github-release` provenance. Development-only `local-builder` provenance is rejected by the stable artifact check.
 5. Embed UI, favicon, runtime and all processing bytes into each raw readable HTML. Preserve direct embedded JSON rather than wrapping the complete asset bundle in another Base64 layer.
@@ -78,3 +78,9 @@ Build/Pages/preview use the same `scripts/check-repository.ps1` gate with Node 2
 `components/` contains source snippets copied/adapted into the one-file app, not runtime downloads. Preserve accessibility, state ownership, cleanup and relevant component contracts. See `COMPONENTS.md` and `LLM_WORKFLOW.md`.
 
 `window.StandaloneAssets` is the documented embedded-asset API. Compressed assets use asynchronous bytes/text/Blob loaders and native `DecompressionStream`; revoke Blob URLs when no longer needed. Module loading does not rewrite relative imports, so third-party modules must be self-contained or bundled before embedding. Never replace the complete embedded asset JSON with a second Base64 wrapper.
+
+### Final MP4 interval
+
+Builder 1.10.9 rescales both PTS and frame duration for speed changes. It enables FFmpeg's frame-duration flag and uses B-frame reordering only for known regular cadence or an explicit FPS filter. A variable-rate track may be larger. The previous behavior could leave a coded sample outside the MP4 edit, so inspecting only the number of packets was insufficient. `tests/verify-speed-export.cjs` drives the app, downloads MP4, checks normal decoding with edit lists and compares the final interval and each timestamp.
+
+The pinned archive import verifies both original license inventories against the text displayed in Help. The ST and MT asset IDs and hashes differ. The source download is pinned to the same release as the binaries.

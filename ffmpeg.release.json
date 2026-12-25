@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
   "repository": "ttomohisa/htmlapps-ffmpeg-wasm-builder",
-  "tag": "v1.10.7",
+  "tag": "v1.10.9",
   "profile": "video-speed-changer",
-  "builderVersion": "1.10.7",
+  "builderVersion": "1.10.9",
   "variants": {
     "single-thread": {
-      "asset": "ffmpeg-wasm-video-speed-changer-single-thread-v1.10.7.zip"
+      "asset": "ffmpeg-wasm-video-speed-changer-single-thread-v1.10.9.zip"
     },
     "multi-thread": {
-      "asset": "ffmpeg-wasm-video-speed-changer-multi-thread-v1.10.7.zip"
+      "asset": "ffmpeg-wasm-video-speed-changer-multi-thread-v1.10.9.zip"
     }
   }
 }
