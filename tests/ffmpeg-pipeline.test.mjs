@@ -108,7 +108,8 @@ test('local Builder import builds both development editions but cannot pass rele
   const fixtures=['single-thread','multi-thread'].map(fixture);
   try{
     fs.mkdirSync(path.join(builder,'runtime'),{recursive:true});fs.mkdirSync(path.join(app,'src'),{recursive:true});fs.mkdirSync(path.join(app,'scripts'));
-    for(const name of ['app.config.json','dependencies.json','dependencies.lock.json','ffmpeg.release.json','ffmpeg.release.lock.json','build-standalone.ps1'])fs.copyFileSync(path.join(root,name),path.join(app,name));
+    fs.cpSync(path.join(root,'licenses'),path.join(app,'licenses'),{recursive:true});
+    for(const name of ['LICENSE','THIRD_PARTY_NOTICES.md','src/app-info.json','app.config.json','dependencies.json','dependencies.lock.json','ffmpeg.release.json','ffmpeg.release.lock.json','build-standalone.ps1'])fs.copyFileSync(path.join(root,name),path.join(app,name));
     fs.copyFileSync(path.join(root,'src/index.template.html'),path.join(app,'src/index.template.html'));
     for(const name of fs.readdirSync(path.join(root,'scripts')).filter(name=>name.endsWith('.ps1')))fs.copyFileSync(path.join(root,'scripts',name),path.join(app,'scripts',name));
     for(let i=0;i<fixtures.length;i++){

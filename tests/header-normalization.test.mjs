@@ -33,9 +33,9 @@ for (const file of files) {
   test(`${file}: version stays out of the header and appears in app information and the desktop footer`, () => {
     assert.match(config.version, /^\d+\.\d+\.\d+$/);
     assert.doesNotMatch(html, /versionBadge|version-badge|footerName/);
-    assert.match(html, /<footer>.*id="footerVersion".*MIT License.*htmlapps-video-speed-changer/);
+    assert.match(html, /<footer data-bk-footer>.*id="footerVersion".*MIT License.*htmlapps-video-speed-changer/);
     assert.match(html, /@media \(max-width: 760px\) \{[\s\S]*?footer \{ display: none; \}/);
-    assert.match(html, /id="helpOfflineNote"[^>]*>[^<]*<\/p>\s*<details class="build-details">[\s\S]*?id="buildVersion"[\s\S]*?MIT License[\s\S]*?id="builtAt"[\s\S]*?GPL-2\.0-or-later[\s\S]*?GitHub PagesのMT版のみ[\s\S]*?<!-- APP:HELP:END -->/);
+    assert.match(html, /id="helpOfflineNote"[^>]*>[^<]*<\/p>\s*<details data-bk-about class="build-details">[\s\S]*?id="buildVersion"[\s\S]*?MIT License[\s\S]*?id="builtAt"[\s\S]*?GPL-2\.0-or-later[\s\S]*?GitHub PagesのMT版のみ[\s\S]*?<!-- APP:HELP:END -->/);
     const init = html.match(/(^      \$\('#footerVersion'\)[\s\S]*?)^      applyLanguage\(\);/m)?.[1];
     assert.ok(init, 'runtime initializes build information');
     for (const variant of ['single-thread', 'multi-thread']) {
@@ -100,7 +100,7 @@ for (const file of files) {
       const expectedHelp = face ? (language === 'ja' ? '使い方と注意事項' : 'Help & notes') : t(cutter ? 'help' : 'helpTitle');
       assert.equal(helpButton.title, expectedHelp);
       assert.equal(helpButton.getAttribute('aria-label'), expectedHelp);
-      for (const [id, expected] of Object.entries(language === 'ja' ? { aboutTitle: 'アプリ情報', appVersionLabel: 'バージョン', appLicenseLabel: 'ライセンス', builtAtLabel: '生成日時' } : { aboutTitle: 'About this app', appVersionLabel: 'Version', appLicenseLabel: 'License', builtAtLabel: 'Built at' })) {
+      for (const [id, expected] of Object.entries(language === 'ja' ? { aboutTitle: 'アプリ情報', appVersionLabel: 'バージョン', appLicenseLabel: '本体ライセンス', builtAtLabel: '生成日時' } : { aboutTitle: 'About this app', appVersionLabel: 'Version', appLicenseLabel: 'App license', builtAtLabel: 'Built at' })) {
         assert.equal(get(id).textContent, expected);
       }
       const privacy = face ? get('localProcessingText').textContent : t(cutter ? 'privacy' : 'localBadge');

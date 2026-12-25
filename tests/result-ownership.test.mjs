@@ -10,7 +10,7 @@ const testPath = new URL(process.env.VIDEO_SPEED_TEST_HTML || 'src/index.templat
 let html = fs.readFileSync(testPath, 'utf8');
 const payload = html.match(/<script id="self-extract-payload"[^>]*>([\s\S]*?)<\/script>/)?.[1];
 if (payload) html = gunzipSync(Buffer.from(payload.trim(), 'base64')).toString('utf8');
-const originalScript = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
+const originalScript = html.slice(html.lastIndexOf('<script>') + 8, html.indexOf('</script>', html.lastIndexOf('<script>')));
 
 class Element {
   constructor(id = '') {

@@ -166,7 +166,7 @@ Cancellation returns from `processing` to `ready` while preserving source/settin
 - Narrow layouts retain source → settings → result order. Relocate the same speed controls directly below the source video and above source details at 760px and below, preserving the value and keyboard focus when resizing. The app name is the only top-level heading; the intro is a single sentence. Successful conversion focuses/reveals the result, respecting reduced motion; late frames after source replacement and open modal dialogs must not steal focus.
 - Keep the settings column compact: retain the live-preview explanation once inside the current-speed card, not below the section heading; align fine-tuning label/input in one row and avoid empty error spacing.
 - Keep the original duration, expected duration and target-time button together. Put audio, quality and filename in one initially closed disclosure before the single conversion action, progress, cancellation and errors. On roomy desktops the compact settings column stays beside the result while scrolling. Expanded settings, active progress/errors and shorter viewports scroll normally. Preserve editable filenames, older-result retention and the separate result/Save region.
-- Do not show the version in the header. The desktop footer shows the version, MIT License and a GitHub link; it stays hidden at 760px and below.
+- Do not show the version in the header. The desktop footer shows the version, MIT License and a GitHub link; it stays hidden at 820px and below.
 - The final Help disclosure shows the version, UTC build time, MIT license text and third-party notices in both languages. Distinguish the GPL-2.0-or-later FFmpeg/x264 core from the MIT app, and identify the MIT isolation helper only on MT.
 - Help privacy copy describes browser-local processing without catalog branding.
 - Browser Kitty accent `#16624F`.
@@ -316,3 +316,11 @@ ST and MT retain the same speed/audio, source/result ownership, cancellation, fa
 - Normalize result freshness after invalid speed input is restored to the last valid value.
 - Detect audio-less sources using browser track APIs when trustworthy; otherwise inspect locally with the embedded FFmpeg runner and serialize inspection with conversion.
 - Always confirm before discarding an existing result; a requested MP4 download is not a confirmed completed save.
+
+## Offline application information
+
+- Keep the app title, language switch and Help in the header. Use the desktop footer for the version, the app license and the configured GitHub link. At 820 CSS pixels or less hide the informational footer, preserving controls and operational notices.
+- Finish Help with a collapsed **アプリ情報 / About this app** section. Show the same release version, a UTC build timestamp and the original license. Keep the source address readable offline. A repository link opens only at the user's request.
+- Copy only the public app name, version, build time, variant and source revision when available. If clipboard access fails, offer the same text for manual copying. Never read the clipboard or include file paths or user input in this operation.
+- Test both languages with a keyboard, a narrow viewport and a clean offline browser. Verify the last line of the license is reachable, Escape closes Help and keyboard focus returns to the trigger.
+- Keep `src/app-info.json` aligned with `LICENSE`, the repository configuration and the actual distributed components. The builder reads these files locally through `scripts/expand-app-info.ps1`. Review the original attribution, license, notice, applicable source and distribution terms before changing a component or its recorded digest. Bundled text hashes use UTF-8 without BOM, trimmed and with LF line endings.

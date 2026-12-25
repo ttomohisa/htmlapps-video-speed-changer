@@ -353,6 +353,7 @@ $manifest = [ordered]@{
 
 Write-Step "Generating standalone HTML"
 $template = [System.IO.File]::ReadAllText($TemplatePath, [System.Text.Encoding]::UTF8)
+$template = & (Join-Path $Root 'scripts/expand-app-info.ps1') -Template $template -Timestamp $manifest.generatedAtUtc -Variant $Variant
 $assetBundleJson = ConvertTo-SafeJson $assetBundle 50
 $FfmpegVendorRoot = Join-Path $Root "vendor/ffmpeg/$Variant"
 $FfmpegJsGzipPath = Join-Path $FfmpegVendorRoot "ffmpeg.js.gz"
