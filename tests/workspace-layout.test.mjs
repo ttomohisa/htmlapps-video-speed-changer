@@ -82,8 +82,8 @@ test('Mobile hides the privacy badge and provides an unfiltered file picker in e
  assert.match(mobile, /\.local-badge\s*\{\s*display:\s*none;/);
  assert.match(css, /\.mobile-file-action\s*\{\s*display:\s*none;/);
  assert.match(mobile, /\.mobile-file-action\s*\{\s*display:\s*inline-flex;/);
- assert.match(html, /<input class="sr-only" id="videoInput" type="file" accept="video\/\*/);
- assert.match(html, /<input class="sr-only" id="fileInput" type="file">/);
+ assert.match(html, /<input class="sr-only" id="videoInput" type="file" accept="video\/\*[^"]*" hidden>/);
+ assert.match(html, /<input class="sr-only" id="fileInput" type="file" hidden>/);
  for (const id of ['chooseFileButton', 'retryFileButton', 'replaceFileButton']) {
    assert.match(html, new RegExp('id="' + id + '"[^>]*data-i18n="chooseFile"'));
  }

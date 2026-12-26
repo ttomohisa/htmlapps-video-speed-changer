@@ -769,7 +769,7 @@ test('View result appears only with an output, labels stale results, and focuses
   assert.equal(jump.hidden,true);
 });
 
-test('Drop-zone keyboard shortcuts leave the nested picker buttons to native activation', async () => {
+test('Drop zone has no competing keyboard control and pickers keep native activation', async () => {
   for (const key of ['Enter', ' ']) {
     const h = harness();
     const drop = h.get('dropZone');
@@ -782,7 +782,14 @@ test('Drop-zone keyboard shortcuts leave the nested picker buttons to native act
     }
     let cancelled = false;
     await drop.emit('keydown', { key, preventDefault() { cancelled = true; } });
-    assert.equal(cancelled, true);
+    assert.equal(cancelled, false);
+    assert.equal(h.get('videoInput').clicked, undefined);
+    assert.equal(h.get('fileInput').clicked, undefined);
+    // Native Enter and Space dispatch click on the focused button.
+    await h.get('chooseVideoButton').emit('click');
     assert.equal(h.get('videoInput').clicked, true);
+    assert.equal(h.get('fileInput').clicked, undefined);
+    await h.get('chooseFileButton').emit('click');
+    assert.equal(h.get('fileInput').clicked, true);
   }
 });
