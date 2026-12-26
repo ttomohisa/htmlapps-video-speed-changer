@@ -5,7 +5,7 @@
 
 [日本語版 README](README.ja.md)
 
-Change a video's speed from 0.25× to 4.00×, check its resulting duration, and save an MP4 entirely in your browser. Version 1.1.4 provides separate single-thread (ST) and multi-thread (MT) builds.
+Change a video's speed from 0.25× to 4.00×, check its resulting duration, and save an MP4 entirely in your browser. Version 1.1.5 provides separate single-thread (ST) and multi-thread (MT) builds.
 
 Speed changes preserve the final video frame. For example, a silent 2-second, 30-frame clip at 2× produces a 1-second video with all 30 frames. For irregular frame timing, the encoder avoids frame reordering to preserve the last interval. Some files may be larger.
 
@@ -113,3 +113,7 @@ Copyright © 2026 ttomohisa. Contributions and bug reports are welcome; see [CON
 ## Version and licensing
 
 In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard. Review the separate credits and licenses for bundled software or assets.
+
+## v1.1.5
+
+Tab reaches the visible file picker once per action. Status messages stay clear of controls and allow clicks and taps through the message text.

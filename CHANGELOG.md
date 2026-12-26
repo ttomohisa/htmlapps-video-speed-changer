@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.5 - 2026-12-26
+
+- Tab reaches the visible file picker once per action. Status messages stay clear of controls and allow clicks and taps through the message text.
+
 ## 1.1.4
 
 - Preserve the final video frame and its duration in MP4 exports, including irregular frame intervals. Builder 1.10.9 scales video frame durations and avoids B-frame reordering when a regular cadence cannot be confirmed.
