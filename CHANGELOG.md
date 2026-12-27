@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.6 - 2026-12-27
+
+- Conversion settings now have distinct names for assistive technology.
+
 ## 1.1.5 - 2026-12-26
 
 - Tab reaches the visible file picker once per action. Status messages stay clear of controls and allow clicks and taps through the message text.

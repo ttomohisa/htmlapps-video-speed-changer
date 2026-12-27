@@ -6,7 +6,7 @@
 - **Japanese name:** 動画速度変更
 - **Slug:** `video-speed-changer`
 - **Repository:** `ttomohisa/htmlapps-video-speed-changer`
-- **Current package version:** `1.1.5`
+- **Current package version:** `1.1.6`
 - **Release artifacts:** ST `dist/index.html` / `dist/index.self-extract.html`; MT `dist/index.mt.html` / `dist/index.mt.self-extract.html`; root aliases `video-speed-changer.html` / `video-speed-changer.mt.html`
 - **Builder dependency:** `ttomohisa/htmlapps-ffmpeg-wasm-builder` v1.10.9 / `video-speed-changer`
 
@@ -330,3 +330,7 @@ ST and MT retain the same speed/audio, source/result ownership, cancellation, fa
 ## v1.1.5 — Interaction requirements
 
 Tab reaches the visible file picker once per action. Status messages stay clear of controls and allow clicks and taps through the message text.
+
+## v1.1.6 — Interaction requirements
+
+Conversion settings now have distinct names for assistive technology.

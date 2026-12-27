@@ -721,7 +721,7 @@
             </dl>
           </details>
         </section>
-        <aside class="info-pane" id="settingsPane" data-i18n-aria-label="conversionSettings" aria-label="変換設定">
+        <div role="group" class="info-pane" id="settingsPane" data-i18n-aria-label="conversionSettings" aria-label="変換設定">
           <div id="desktopSpeedSlot">
             <section id="speedControls" aria-labelledby="speedSettingsTitle">
               <div class="info-head">
@@ -848,7 +848,7 @@
               <pre id="convertErrorDetailText"></pre>
             </details>
           </div>
-        </aside>
+        </div>
         <section class="convert-result" id="convertResult" hidden aria-live="polite" aria-labelledby="resultPreviewTitle">
           <div class="result-heading">
             <h2 id="resultPreviewTitle" tabindex="-1" data-i18n="resultPreviewTitle">変換後の動画</h2>
@@ -971,11 +971,11 @@ SOFTWARE.</pre>
             <dl class="about-list">
               <div class="about-row"><dt>FFmpeg / x264 (WebAssembly)</dt><dd>GPL-2.0-or-later</dd></div>
               <div class="about-row" id="mtHelperNotice" hidden><dt>coi-serviceworker <span data-i18n="hostedMtOnly">（GitHub PagesのMT版のみ）</span></dt><dd>0.1.7 · MIT License</dd></div>
-              <div class="about-row"><dt data-i18n="thirdPartySources">ライセンス詳細と入手先</dt><dd><a href="https://github.com/ttomohisa/htmlapps-video-speed-changer/blob/v1.1.5/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">Third-Party Notices</a></dd></div>
+              <div class="about-row"><dt data-i18n="thirdPartySources">ライセンス詳細と入手先</dt><dd><a href="https://github.com/ttomohisa/htmlapps-video-speed-changer/blob/v1.1.6/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">Third-Party Notices</a></dd></div>
               <div class="about-row"><dt><span data-bk-ja>FFmpeg / x264 対応ソース</span><span data-bk-en>FFmpeg / x264 source</span></dt><dd><a href="https://github.com/ttomohisa/htmlapps-ffmpeg-wasm-builder/releases/download/v1.10.9/ffmpeg-wasm-sources-v1.10.9.tar.gz" target="_blank" rel="noopener noreferrer">Builder v1.10.9 (.tar.gz)</a></dd></div>
             </dl>
           </details>
-        <div data-bk-info data-name="Video Speed Changer" data-version="1.1.5" data-built="2026-12-26 02:09 UTC" data-revision="" data-variant="single-thread">
+        <div data-bk-info data-name="Video Speed Changer" data-version="1.1.6" data-built="2026-12-27 14:01 UTC" data-revision="" data-variant="single-thread">
           <p class="bk-credit">Copyright (c) 2026 ttomohisa</p>
           <p class="bk-credit"><span data-bk-ja>処理方式</span><span data-bk-en>Runtime</span>　single-thread</p>
           <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-video-speed-changer" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-video-speed-changer</a></div>
@@ -3174,8 +3174,8 @@ The generated `ffmpeg.wasm` for `video-speed-changer` links FFmpeg with x264 and
     (() => {
       'use strict';
 
-      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Video Speed Changer","nameJa":"動画速度変更","slug":"video-speed-changer","version":"1.1.5","description":"Change video speed locally from 0.25× to 4.00×, preview the result, choose audio behavior and quality, and save an MP4 with an editable file name.","descriptionJa":"動画を0.25〜4.00倍で速度変更し、変換結果をプレビューしながら音声・画質・ファイル名を確認してMP4として保存できるブラウザーツールです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-video-speed-changer"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html","multiThreadOutput":"dist/index.mt.self-extract.html"},"sizeBudget":{"readableWarningMb":8,"selfExtractWarningMb":5},"multiThreadOutput":"dist/index.mt.html"},"runtimeVariant":"single-thread"};
-      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.2","generatedAtUtc":"2026-12-26T02:09:32.3841666Z","app":{"name":"Video Speed Changer","slug":"video-speed-changer","version":"1.1.5"},"dependencies":[],"embeddedRuntime":{"ffmpeg":{"threading":"single-thread","profile":"video-speed-changer","builderVersion":"1.10.9","fileProtocolSingleHtml":true,"requiresSharedArrayBuffer":false,"requiresCrossOriginIsolation":false,"source":{"type":"github-release","repository":"ttomohisa/htmlapps-ffmpeg-wasm-builder","tag":"v1.10.9","asset":"ffmpeg-wasm-video-speed-changer-single-thread-v1.10.9.zip","releaseId":497395683,"assetId":941001590,"assetBytes":3211969,"assetSha256":"7ebd2068cc1ce2f91069e9974548b72cac4d8706ba1460d33bd138b044ee7711"},"files":{"ffmpeg.js.gz":{"bytes":18969,"sha256":"c962a531a54a315a2d0f7e86454b448c67ca5192a6e5e165658ea57c9646baf2"},"ffmpeg.wasm.gz":{"bytes":1567523,"sha256":"698663f42306ae43a37246c3e55fed3d89fb68b7f2e4d04f5f1f49d80c37c5fa"},"browser-ffmpeg.js":{"bytes":29868,"sha256":"33a818fbe6aba183f3fd521a911845bbbc22ae694313d9641bc779c4743e650c"}}}}};
+      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Video Speed Changer","nameJa":"動画速度変更","slug":"video-speed-changer","version":"1.1.6","description":"Change video speed locally from 0.25× to 4.00×, preview the result, choose audio behavior and quality, and save an MP4 with an editable file name.","descriptionJa":"動画を0.25〜4.00倍で速度変更し、変換結果をプレビューしながら音声・画質・ファイル名を確認してMP4として保存できるブラウザーツールです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-video-speed-changer"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html","multiThreadOutput":"dist/index.mt.self-extract.html"},"sizeBudget":{"readableWarningMb":8,"selfExtractWarningMb":5},"multiThreadOutput":"dist/index.mt.html"},"runtimeVariant":"single-thread"};
+      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.2","generatedAtUtc":"2026-12-27T14:01:03.3375146Z","app":{"name":"Video Speed Changer","slug":"video-speed-changer","version":"1.1.6"},"dependencies":[],"embeddedRuntime":{"ffmpeg":{"threading":"single-thread","profile":"video-speed-changer","builderVersion":"1.10.9","fileProtocolSingleHtml":true,"requiresSharedArrayBuffer":false,"requiresCrossOriginIsolation":false,"source":{"type":"github-release","repository":"ttomohisa/htmlapps-ffmpeg-wasm-builder","tag":"v1.10.9","asset":"ffmpeg-wasm-video-speed-changer-single-thread-v1.10.9.zip","releaseId":497395683,"assetId":941001590,"assetBytes":3211969,"assetSha256":"7ebd2068cc1ce2f91069e9974548b72cac4d8706ba1460d33bd138b044ee7711"},"files":{"ffmpeg.js.gz":{"bytes":18969,"sha256":"c962a531a54a315a2d0f7e86454b448c67ca5192a6e5e165658ea57c9646baf2"},"ffmpeg.wasm.gz":{"bytes":1567523,"sha256":"698663f42306ae43a37246c3e55fed3d89fb68b7f2e4d04f5f1f49d80c37c5fa"},"browser-ffmpeg.js":{"bytes":29868,"sha256":"33a818fbe6aba183f3fd521a911845bbbc22ae694313d9641bc779c4743e650c"}}}}};
       const RUNTIME_THREADING = BUILD_MANIFEST.embeddedRuntime?.ffmpeg?.threading || 'single-thread';
       const assetBundle = {"schemaVersion":2,"dependencies":{}};
       const blobUrls = new Set();
