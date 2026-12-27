@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.7 - 2026-12-28
+
+- Fixed a problem that could prevent the saved standard HTML from converting a video even after the user selected it again. Inspection and conversion can now use a bounded read on the page. Cancelling or replacing the source also stops a pending read.
+
 ## 1.1.6 - 2026-12-27
 
 - Conversion settings now have distinct names for assistive technology.

@@ -52,6 +52,12 @@ function harness(language = 'en', options = {}){
   const sandbox={document,console:{error(){}},navigator:{language:'en'},localStorage:{getItem(key){return key.endsWith(':language') ? language : null;},setItem(){}},
     URL:{createObjectURL(){return `blob:synthetic-${++nextUrl}`;},revokeObjectURL(url){revoked.push(url);}},
     BrowserFFmpeg,Blob,Uint8Array,AbortController,DOMException,WebAssembly,TextDecoder,Intl,HTMLElement:Element,
+    FileReader: options.FileReader || class {
+      readAsArrayBuffer(file) {
+        this.result = new ArrayBuffer(file.size);
+        queueMicrotask(() => this.onload());
+      }
+    },
     location:{protocol:options.protocol || 'https:'},crossOriginIsolated:options.isolated ?? true,SharedArrayBuffer:options.sharedMemory === false ? undefined : SharedArrayBuffer,
     DecompressionStream,Response,atob,matchMedia:()=>({matches:options.reducedMotion ?? false,addEventListener(){}}),
     clearTimeout(){},setTimeout(){return 1;},requestAnimationFrame:fn=>options.frames?options.frames.push(fn):fn(),addEventListener(type,fn){(windowListeners[type]??=[]).push(fn);}};
@@ -67,7 +73,7 @@ function harness(language = 'en', options = {}){
     };})();`);
   vm.runInNewContext(source,sandbox,{filename:'upstream-index-script.js'});
   const api=sandbox.assessment;api.setRunner(runner);
-  async function load(name='sample.mp4',duration=60){api.loadVideo({name,type:'video/mp4',size:8});const probe=api.state().activeProbe;Object.assign(probe,{duration,videoWidth:16,videoHeight:9});if(options.nativeAudio!==null)probe.mozHasAudio=options.nativeAudio??true;await probe.emit('loadedmetadata');}
+  async function load(name='sample.mp4',duration=60){api.loadVideo({name,type:'video/mp4',size:options.fileSize??8});const probe=api.state().activeProbe;Object.assign(probe,{duration,videoWidth:16,videoHeight:9});if(options.nativeAudio!==null)probe.mozHasAudio=options.nativeAudio??true;await probe.emit('loadedmetadata');}
   return {api,get,load,revoked,runtimeCalls,loaderCalls,created,emitWindow:async(type,event={})=>{for(const fn of windowListeners[type]??[]) await fn(event);},setRun:fn=>{run=fn;}};
 }
 const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return {promise,resolve,reject};};
@@ -139,6 +145,108 @@ async function completedResult(h, speed = 2) {
   await h.api.convertCurrentVideo();
   return h.api.state();
 }
+
+const offline = { threading: 'single-thread', protocol: 'file:', isolated: false, sharedMemory: false };
+const unreadable = () => new DOMException('The I/O read operation failed.', 'NotReadableError');
+
+test('offline input uses page bytes for small files in both inspection and conversion', async () => {
+  const h = harness('en', { ...offline, nativeAudio: null });
+  h.setRun(args => args.outputs[0] === '/inspect.json'
+    ? { report: { duration: 60, video: { width: 16, height: 9 }, audio: true } }
+    : output([8, 9]));
+  await h.load();
+  await h.api.convertCurrentVideo();
+  assert.equal(h.runtimeCalls.length, 2);
+  for (const { files, args } of h.runtimeCalls) {
+    assert.equal(files[0].workerfs, false);
+    assert.equal(files[0].name, args.input);
+    assert.equal(files[0].data.byteLength, 8);
+  }
+  assert.deepEqual([...new Uint8Array(await h.api.state().resultBlob.arrayBuffer())], [8, 9]);
+});
+
+test('offline input retries a worker read error once with the same settings', async () => {
+  const h = harness('en', { ...offline, fileSize: 32 * 1024 * 1024 + 1 });
+  await h.load();
+  h.api.setSpeed(1.5);
+  h.setRun(args => { if (args.files[0].workerfs) throw unreadable(); return output([1]); });
+  await h.api.convertCurrentVideo();
+  assert.deepEqual(h.runtimeCalls.map(x => x.files[0].workerfs), [true, false]);
+  const [first, retry] = h.runtimeCalls;
+  assert.equal(first.args.rate, 1.5);
+  assert.deepEqual(first.args, retry.args);
+  assert.equal(first.signal, retry.signal);
+  assert.equal(retry.files[0].data.byteLength, h.api.state().currentFile.size);
+  assert.ok(h.api.state().resultBlob);
+  assert.deepEqual(errorState(h), noError);
+});
+
+test('offline input does not copy large files or retry unrelated failures', async () => {
+  for (const [fileSize, error] of [[65 * 1024 * 1024, unreadable()], [40 * 1024 * 1024, Error('Unsupported codec')]]) {
+    const h = harness('en', { ...offline, fileSize });
+    const old = await completedResult(h);
+    h.setRun(() => { throw error; });
+    await h.api.convertCurrentVideo();
+    assert.deepEqual(h.runtimeCalls.map(x => x.files[0].workerfs), [true, true]);
+    assert.equal(h.api.state().resultBlob, old.resultBlob);
+    if (error.name === 'NotReadableError') assert.match(errorState(h).message, /read.*video/i);
+  }
+});
+
+test('offline input stops a pending read on cancel or source replacement', async () => {
+  for (const replace of [false, true]) {
+    let aborted = false;
+    class Reader { readAsArrayBuffer() {} abort() { aborted = true; this.onabort?.(); } }
+    const h = harness('en', { ...offline, FileReader: Reader });
+    await h.load();
+    const pending = h.api.convertCurrentVideo();
+    await tick();
+    if (replace) await h.load('second.mp4');
+    else h.api.cancelCurrentConversion();
+    await pending;
+    assert.ok(aborted);
+    assert.equal(h.runtimeCalls.length, 0);
+    assert.equal(h.api.state().currentFile.name, replace ? 'second.mp4' : 'sample.mp4');
+    assert.equal(h.api.state().converting, false);
+    assert.deepEqual(errorState(h), noError);
+  }
+});
+
+test('offline input rejects incomplete bytes and retains the previous named result', async () => {
+  let truncated = false;
+  class Reader {
+    readAsArrayBuffer(file) {
+      this.result = new ArrayBuffer(truncated ? 1 : file.size);
+      queueMicrotask(() => this.onload());
+    }
+  }
+  const h = harness('en', { ...offline, FileReader: Reader });
+  const old = await completedResult(h);
+  const priorName = h.api.resultFileName();
+  truncated = true;
+  h.api.setSpeed(.5);
+  await h.api.convertCurrentVideo();
+  assert.equal(h.runtimeCalls.length, 1);
+  assert.ok(old.resultBlob);
+  assert.equal(h.api.state().resultBlob, old.resultBlob);
+  assert.equal(h.api.resultFileName(), priorName);
+  assert.match(errorState(h).message, /read.*video/i);
+  truncated = false;
+  await h.api.convertCurrentVideo();
+  assert.notEqual(h.api.state().resultBlob, old.resultBlob);
+  assert.deepEqual(errorState(h), noError);
+});
+
+test('offline input handling does not alter hosted ST and isolated MT input', async () => {
+  for (const threading of ['single-thread', 'multi-thread']) {
+    const h = harness('en', { threading });
+    await h.load();
+    h.setRun(() => { throw unreadable(); });
+    await h.api.convertCurrentVideo();
+    assert.equal(h.runtimeCalls.length, 1);
+    assert.equal(h.runtimeCalls[0].files[0].workerfs, true);
+  }
+});
 
 test('pending reconversion keeps the prior result name until successful replacement', async () => {
   const h = harness();

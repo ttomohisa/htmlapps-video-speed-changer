@@ -12,6 +12,8 @@ Both ST and MT releases embed the FFmpeg browser runtime and JS/WASM core; MT em
 
 For source videos whose audio tracks cannot be determined through native browser metadata, the embedded FFmpeg runtime may inspect audio in the background. The selected video stays on-device. When the browser keeps a page in its back-forward cache, in-memory source/result Blob URLs remain valid so returning does not lose the work; on ordinary unload the URLs are revoked.
 
+For a directly opened standard HTML file, the page may read the selected video into memory for local processing. These reads are limited to 64 MiB per video. They need no additional file permissions and create no persistent copy.
+
 ST supports direct-file/offline operation. MT requires a secure isolated host, `crossOriginIsolated === true` and SharedArrayBuffer. Direct-file or unsupported MT contexts must block runtime loading, conversion and fallback inspection; they must not silently fetch or switch runtimes. Moving to ST does not transfer a selected video.
 
 ## Hosted MT helper boundary
