@@ -322,3 +322,7 @@ Manual browser/device, real-media conversion, keyboard, responsive-layout, and o
 - A 34 MiB padded version of the same sample exercised the fallback in WebKit and saved an identical named MP4. At 129 MiB, WebKit could not read the video in the worker. The page kept the selection, allowed another attempt, explained the read failure and did not offer an invalid download. Chromium handled that file without the fallback.
 - On Chromium, cancellation during a second conversion preserved the previous named output byte for byte. Retrying at the new speed produced a different file.
 - The repository tests cover the read thresholds, cancellation, failed and partial reads, output retention and worker behavior. These checks use synthetic files or simulated readers and do not establish physical mobile device support.
+
+## v1.1.8 — Runtime notice
+
+Open the multi-thread HTML from disk. Check that the status explains why conversion is unavailable and that the keyboard can reach the standard build link. Switch languages and check the message again. Open the standalone standard build and check that the same notice stays hidden.

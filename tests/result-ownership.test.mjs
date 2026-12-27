@@ -901,3 +901,11 @@ test('Drop zone has no competing keyboard control and pickers keep native activa
     assert.equal(h.get('fileInput').clicked, true);
   }
 });
+
+test('the unavailable-runtime message uses a live status with its standard-build link', () => {
+  const panel = html.match(/<div class="runtime-notice" id="runtimeNotice" role="status" hidden>([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(panel, 'the fallback notice needs a container that permits the status role');
+  assert.match(panel, /<p id="runtimeNoticeMessage">/);
+  assert.match(panel, /<a id="singleThreadLink" href="https:\/\/ttomohisa\.github\.io\/htmlapps-video-speed-changer\/"/);
+  assert.equal((html.match(/\bid="runtimeNotice"/g) || []).length, 1);
+});
