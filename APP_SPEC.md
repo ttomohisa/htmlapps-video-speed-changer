@@ -6,7 +6,7 @@
 - **Japanese name:** 動画速度変更
 - **Slug:** `video-speed-changer`
 - **Repository:** `ttomohisa/htmlapps-video-speed-changer`
-- **Current package version:** `1.1.7`
+- **Current package version:** `1.1.8`
 - **Release artifacts:** ST `dist/index.html` / `dist/index.self-extract.html`; MT `dist/index.mt.html` / `dist/index.mt.self-extract.html`; root aliases `video-speed-changer.html` / `video-speed-changer.mt.html`
 - **Builder dependency:** `ttomohisa/htmlapps-ffmpeg-wasm-builder` v1.10.9 / `video-speed-changer`
 
@@ -250,7 +250,7 @@ Both runtime variants use the Builder release pinned in section 4.
 
 ### Dependency pin / build
 
-- `app.config.json` version is `1.1.7`.
+- `app.config.json` version is `1.1.8`.
 - `ffmpeg.release.json` selects Builder v1.10.9 and both explicit video-speed-changer ST/MT assets.
 - Each variant in `ffmpeg.release.lock.json` contains a real 64-hex SHA-256, positive release/asset IDs and byte count, and matching config fields.
 - Normal `build-standalone.bat` obtains FFmpeg only through the committed release lock.
@@ -340,3 +340,7 @@ Conversion settings now have distinct names for assistive technology.
 When opened directly, the standard build reads videos up to 32 MiB on the page. For videos over 32 MiB and up to 64 MiB, it tries the worker first and retries once on the page only if the worker reports a file read error. Larger files keep the streaming file input. If your browser cannot read a file, try a copy stored on your device or open the HTML in another supported browser.
 
 Both inspection and conversion use this policy. Reject incomplete buffers. Cancellation and source changes stop a pending read. Keep any prior output available if a new read fails. Hosted ST and MT retain their existing file and isolation requirements.
+
+## v1.1.8 — Status messages
+
+The runtime notice must keep its status role on a compatible container. If the multi-thread build runs from a local file or lacks the required browser features, show the translated guidance and the link to the standard build. When the runtime is available, keep the notice hidden.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.8 - 2026-12-28
+
+- When the multi-thread build is unavailable, the explanation and link to the standard build now appear in a status message that assistive technology can identify.
+
 ## 1.1.7 - 2026-12-28
 
 - Fixed a problem that could prevent the saved standard HTML from converting a video even after the user selected it again. Inspection and conversion can now use a bounded read on the page. Cancelling or replacing the source also stops a pending read.

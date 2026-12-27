@@ -5,7 +5,7 @@
 
 [日本語版 README](README.ja.md)
 
-Change a video's speed from 0.25× to 4.00×, check its resulting duration, and save an MP4 entirely in your browser. Version 1.1.7 provides separate single-thread (ST) and multi-thread (MT) builds.
+Change a video's speed from 0.25× to 4.00×, check its resulting duration, and save an MP4 entirely in your browser. Version 1.1.8 provides separate single-thread (ST) and multi-thread (MT) builds.
 
 Speed changes preserve the final video frame. For example, a silent 2-second, 30-frame clip at 2× produces a 1-second video with all 30 frames. For irregular frame timing, the encoder avoids frame reordering to preserve the last interval. Some files may be larger.
 
@@ -127,3 +127,7 @@ Conversion settings now have distinct names for assistive technology.
 Fixed a problem that could prevent the saved standard HTML from converting a video even after the user selected it again.
 
 When opened directly, the standard build reads videos up to 32 MiB on the page. For videos over 32 MiB and up to 64 MiB, it tries the worker first and retries once on the page only if the worker reports a file read error. Larger files keep the streaming file input. If your browser cannot read a file, try a copy stored on your device or open the HTML in another supported browser.
+
+## v1.1.8
+
+When the multi-thread build is unavailable, the explanation and link to the standard build now appear in a status message that assistive technology can identify.
