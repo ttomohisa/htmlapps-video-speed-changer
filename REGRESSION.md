@@ -315,3 +315,10 @@ Automated checks use synthetic metadata and a runtime double, not browser decodi
 - Language changes refresh range and validation text without applying a rounded target.
 
 Manual browser/device, real-media conversion, keyboard, responsive-layout, and offline-network checks remain separate and were not performed for this change.
+
+## v1.1.7 — Selected files in the offline standard build
+
+- Linux WebKit, direct file, synthetic 2-second 96 × 160 MP4 with audio: v1.1.6 failed twice with a read error. The updated version saved a 1.5× MP4 on the first attempt. Decoding the result confirmed video and audio. The self-extracting standard build also exported the sample.
+- A 34 MiB padded version of the same sample exercised the fallback in WebKit and saved an identical named MP4. At 129 MiB, WebKit could not read the video in the worker. The page kept the selection, allowed another attempt, explained the read failure and did not offer an invalid download. Chromium handled that file without the fallback.
+- On Chromium, cancellation during a second conversion preserved the previous named output byte for byte. Retrying at the new speed produced a different file.
+- The repository tests cover the read thresholds, cancellation, failed and partial reads, output retention and worker behavior. These checks use synthetic files or simulated readers and do not establish physical mobile device support.

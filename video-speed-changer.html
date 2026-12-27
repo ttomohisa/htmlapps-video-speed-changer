@@ -927,6 +927,7 @@
         <li data-i18n="helpNoteMemory">大きな動画では、端末性能やブラウザーのメモリ制限の影響を受ける場合があります。</li>
         <li data-i18n="helpNoteCancel">変換中はキャンセルできます。再変換をキャンセルした場合や失敗した場合、前の結果とその自動ファイル名は残ります。編集したファイル名も維持します。</li>
         <li data-i18n="helpNoteReplacement">別の動画を選ぶと前の変換結果とエラーは消去されます。保存操作後も、破棄する前には確認が表示されます。</li>
+        <li data-i18n="helpNoteLocalRead">標準版HTMLを直接開いて動画を読み取れない場合は、動画を端末に保存して選び直すか、別の対応ブラウザーでお試しください。</li>
         <li data-i18n="helpNoteFallback">ブラウザーでプレビューできない動画でも、動画情報を読み取れた場合は変換を試せます。</li>
         <li data-i18n="helpNoteDevelopment">変換に必要な処理は配布HTMLに含まれており、動画を外部サーバーへ送信せずブラウザー内で実行します。</li>
       </ul>
@@ -975,7 +976,7 @@ SOFTWARE.</pre>
               <div class="about-row"><dt><span data-bk-ja>FFmpeg / x264 対応ソース</span><span data-bk-en>FFmpeg / x264 source</span></dt><dd><a href="https://github.com/ttomohisa/htmlapps-ffmpeg-wasm-builder/releases/download/v1.10.9/ffmpeg-wasm-sources-v1.10.9.tar.gz" target="_blank" rel="noopener noreferrer">Builder v1.10.9 (.tar.gz)</a></dd></div>
             </dl>
           </details>
-        <div data-bk-info data-name="Video Speed Changer" data-version="1.1.6" data-built="2026-12-27 14:01 UTC" data-revision="" data-variant="single-thread">
+        <div data-bk-info data-name="Video Speed Changer" data-version="1.1.7" data-built="2026-12-27 19:20 UTC" data-revision="" data-variant="single-thread">
           <p class="bk-credit">Copyright (c) 2026 ttomohisa</p>
           <p class="bk-credit"><span data-bk-ja>処理方式</span><span data-bk-en>Runtime</span>　single-thread</p>
           <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-video-speed-changer" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-video-speed-changer</a></div>
@@ -3174,8 +3175,8 @@ The generated `ffmpeg.wasm` for `video-speed-changer` links FFmpeg with x264 and
     (() => {
       'use strict';
 
-      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Video Speed Changer","nameJa":"動画速度変更","slug":"video-speed-changer","version":"1.1.6","description":"Change video speed locally from 0.25× to 4.00×, preview the result, choose audio behavior and quality, and save an MP4 with an editable file name.","descriptionJa":"動画を0.25〜4.00倍で速度変更し、変換結果をプレビューしながら音声・画質・ファイル名を確認してMP4として保存できるブラウザーツールです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-video-speed-changer"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html","multiThreadOutput":"dist/index.mt.self-extract.html"},"sizeBudget":{"readableWarningMb":8,"selfExtractWarningMb":5},"multiThreadOutput":"dist/index.mt.html"},"runtimeVariant":"single-thread"};
-      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.2","generatedAtUtc":"2026-12-27T14:01:03.3375146Z","app":{"name":"Video Speed Changer","slug":"video-speed-changer","version":"1.1.6"},"dependencies":[],"embeddedRuntime":{"ffmpeg":{"threading":"single-thread","profile":"video-speed-changer","builderVersion":"1.10.9","fileProtocolSingleHtml":true,"requiresSharedArrayBuffer":false,"requiresCrossOriginIsolation":false,"source":{"type":"github-release","repository":"ttomohisa/htmlapps-ffmpeg-wasm-builder","tag":"v1.10.9","asset":"ffmpeg-wasm-video-speed-changer-single-thread-v1.10.9.zip","releaseId":497395683,"assetId":941001590,"assetBytes":3211969,"assetSha256":"7ebd2068cc1ce2f91069e9974548b72cac4d8706ba1460d33bd138b044ee7711"},"files":{"ffmpeg.js.gz":{"bytes":18969,"sha256":"c962a531a54a315a2d0f7e86454b448c67ca5192a6e5e165658ea57c9646baf2"},"ffmpeg.wasm.gz":{"bytes":1567523,"sha256":"698663f42306ae43a37246c3e55fed3d89fb68b7f2e4d04f5f1f49d80c37c5fa"},"browser-ffmpeg.js":{"bytes":29868,"sha256":"33a818fbe6aba183f3fd521a911845bbbc22ae694313d9641bc779c4743e650c"}}}}};
+      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Video Speed Changer","nameJa":"動画速度変更","slug":"video-speed-changer","version":"1.1.7","description":"Change video speed locally from 0.25× to 4.00×, preview the result, choose audio behavior and quality, and save an MP4 with an editable file name.","descriptionJa":"動画を0.25〜4.00倍で速度変更し、変換結果をプレビューしながら音声・画質・ファイル名を確認してMP4として保存できるブラウザーツールです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-video-speed-changer"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html","multiThreadOutput":"dist/index.mt.self-extract.html"},"sizeBudget":{"readableWarningMb":8,"selfExtractWarningMb":5},"multiThreadOutput":"dist/index.mt.html"},"runtimeVariant":"single-thread"};
+      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.2","generatedAtUtc":"2026-12-27T19:20:11.9884887Z","app":{"name":"Video Speed Changer","slug":"video-speed-changer","version":"1.1.7"},"dependencies":[],"embeddedRuntime":{"ffmpeg":{"threading":"single-thread","profile":"video-speed-changer","builderVersion":"1.10.9","fileProtocolSingleHtml":true,"requiresSharedArrayBuffer":false,"requiresCrossOriginIsolation":false,"source":{"type":"github-release","repository":"ttomohisa/htmlapps-ffmpeg-wasm-builder","tag":"v1.10.9","asset":"ffmpeg-wasm-video-speed-changer-single-thread-v1.10.9.zip","releaseId":497395683,"assetId":941001590,"assetBytes":3211969,"assetSha256":"7ebd2068cc1ce2f91069e9974548b72cac4d8706ba1460d33bd138b044ee7711"},"files":{"ffmpeg.js.gz":{"bytes":18969,"sha256":"c962a531a54a315a2d0f7e86454b448c67ca5192a6e5e165658ea57c9646baf2"},"ffmpeg.wasm.gz":{"bytes":1567523,"sha256":"698663f42306ae43a37246c3e55fed3d89fb68b7f2e4d04f5f1f49d80c37c5fa"},"browser-ffmpeg.js":{"bytes":29868,"sha256":"33a818fbe6aba183f3fd521a911845bbbc22ae694313d9641bc779c4743e650c"}}}}};
       const RUNTIME_THREADING = BUILD_MANIFEST.embeddedRuntime?.ffmpeg?.threading || 'single-thread';
       const assetBundle = {"schemaVersion":2,"dependencies":{}};
       const blobUrls = new Set();
@@ -3265,14 +3266,14 @@ The generated `ffmpeg.wasm` for `video-speed-changer` links FFmpeg with x264 and
           targetNeedSpeed: '必要な速度: {speed}×', targetInvalidZero: '0秒より長い目標時間を入力してください。', targetOutOfRange: 'この長さは0.25〜4.00倍の範囲では指定できません。',
           audioSettingsTitle: '音声', audioSettingsHint: '書き出しにも反映', preservePitchLabel: '音程を保つ', preservePitchBody: '速度を変えても声の高さをできるだけ保ちます。', preservePitchUnsupported: 'このブラウザーでは音程維持の切り替えを確認できない場合があります。', noAudioLabel: '音声を削除', noAudioBody: '出力動画から音声を削除します。プレビューも消音します。', sourceNoAudioNote: '元動画に音声がないため、音声設定は必要ありません。',
           outputSettingsTitle: '出力', outputSettingsHint: 'MP4で保存', outputNameLabel: 'ファイル名', qualityTitle: '画質', qualityHigh: '高画質', qualityStandard: '標準', qualitySmall: '軽量', qualityBody: '画質を上げるとファイルが大きく、ファイルを小さくすると画質が下がる場合があります。',
-          convertButton: 'MP4に変換', reconvertButton: '新しい設定で再変換', repeatConvertButton: '同じ設定でもう一度変換', convertingLabel: '動画を変換しています', progressTimeLabel: '処理位置の目安', cancelConvertButton: '変換をキャンセル', cancellingLabel: 'キャンセルしています…', cancelledToast: '変換をキャンセルしました。設定はそのままです。', technicalDetails: '詳細情報', showResult: '変換結果を見る', showPreviousResult: '前回の結果を見る', outputOptionsTitle: '音声・画質・ファイル名', downloadResultButton: 'MP4を保存', editSettingsButton: '設定を変更', resultPreviewLabel: '変換後動画のプレビュー', resultDurationLabel: '動画の長さ', resultSizeLabel: 'ファイルサイズ', resultStaleNotice: '設定を変更しました。保存できるのは前回の変換結果です。', convertSummary: '{speed}× · {audio} · {quality}', audioSummaryPreserve: '音程を保つ', audioSummaryShift: '音程も変える', audioSummaryNone: '音声なし', convertErrorMessage: '動画を変換できませんでした。もう一度試してください。', convertErrorMemory: '端末のメモリが不足した可能性があります。他のタブを閉じるか、短い動画でお試しください。', convertErrorUnsupported: 'この動画の形式を変換できませんでした。別の動画でお試しください。', convertErrorRuntime: '動画変換の処理を開始できませんでした。ブラウザーを再読み込みしてお試しください。', wasmCspErrorMessage: '動画変換の実行がブラウザーのセキュリティ設定でブロックされました。配布用HTMLを再ビルドしてください。', saveStartedToast: 'MP4の保存を開始しました', unsavedResultTitle: '変換結果を破棄しますか？', unsavedResultMessage: '別の動画を選ぶと現在の変換結果は消えます。保存が済んでいない場合は、先にMP4を保存してください。', discardAndChoose: '破棄して選ぶ',
+          convertButton: 'MP4に変換', reconvertButton: '新しい設定で再変換', repeatConvertButton: '同じ設定でもう一度変換', convertingLabel: '動画を変換しています', progressTimeLabel: '処理位置の目安', cancelConvertButton: '変換をキャンセル', cancellingLabel: 'キャンセルしています…', cancelledToast: '変換をキャンセルしました。設定はそのままです。', technicalDetails: '詳細情報', showResult: '変換結果を見る', showPreviousResult: '前回の結果を見る', outputOptionsTitle: '音声・画質・ファイル名', downloadResultButton: 'MP4を保存', editSettingsButton: '設定を変更', resultPreviewLabel: '変換後動画のプレビュー', resultDurationLabel: '動画の長さ', resultSizeLabel: 'ファイルサイズ', resultStaleNotice: '設定を変更しました。保存できるのは前回の変換結果です。', convertSummary: '{speed}× · {audio} · {quality}', audioSummaryPreserve: '音程を保つ', audioSummaryShift: '音程も変える', audioSummaryNone: '音声なし', convertErrorRead: '元の動画を読み取れませんでした。動画を端末に保存して選び直すか、別のブラウザーでお試しください。', convertErrorMessage: '動画を変換できませんでした。もう一度試してください。', convertErrorMemory: '端末のメモリが不足した可能性があります。他のタブを閉じるか、短い動画でお試しください。', convertErrorUnsupported: 'この動画の形式を変換できませんでした。別の動画でお試しください。', convertErrorRuntime: '動画変換の処理を開始できませんでした。ブラウザーを再読み込みしてお試しください。', wasmCspErrorMessage: '動画変換の実行がブラウザーのセキュリティ設定でブロックされました。配布用HTMLを再ビルドしてください。', saveStartedToast: 'MP4の保存を開始しました', unsavedResultTitle: '変換結果を破棄しますか？', unsavedResultMessage: '別の動画を選ぶと現在の変換結果は消えます。保存が済んでいない場合は、先にMP4を保存してください。', discardAndChoose: '破棄して選ぶ',
           sourceDetailsSummary: '元動画の情報', durationLabel: '長さ', resolutionLabel: '解像度', sizeLabel: '容量', formatLabel: '形式',
           developmentNote: 'v1.0.0 正式版です。動画の読み込みから速度変更、変換、保存までブラウザー内で完結します。',
           helpBasicsTitle: '使い方', helpStep1: '「動画を選択」で動画を開きます。', helpStep2: 'スライダーまたは倍率入力で速度を決めます。「元動画」のプレビューで速度感を確認できます。', helpStep3: '仕上がりの長さから決めるなら「目標時間から決める」を開きます。30秒なら「0:30」と入力し、「適用」を押します。', helpStep4: '必要なら「音声・画質・ファイル名」を開きます。「MP4に変換」を押し、結果を確認してMP4を保存します。',
            helpFormatsTitle: '対応形式', helpFormatsBody: 'プレビューはブラウザー標準の動画再生機能を使います。再生できない動画でも、動画情報を読み取れた場合は変換を試せます。',
           helpPrivacyTitle: 'プライバシー', helpPrivacyBody: '選択した動画はブラウザー内だけで扱います。このアプリから外部サーバーへアップロードしません。',
           buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: '本体ライセンス', builtAt: '生成日時', licenseTextTitle: 'ライセンス全文', thirdPartyTitle: '使用ライブラリ・ライセンス', hostedMtOnly: '（GitHub PagesのMT版のみ）', thirdPartySources: 'ライセンス詳細と入手先',
-          helpNotesTitle: '注意事項', helpNotePreview: 'プレビューで確認した速度でMP4へ変換できます。', helpNotePitch: '「音程を保つ」をOFFにすると、速度に合わせて声の高さも変わります。ブラウザーのプレビューと書き出し結果にはわずかな差が出る場合があります。', helpNoteMemory: '大きな動画では、端末性能やブラウザーのメモリ制限の影響を受ける場合があります。', helpNoteCancel: '変換中はキャンセルできます。再変換をキャンセルした場合や失敗した場合、前の結果とその自動ファイル名は残ります。編集したファイル名も維持します。', helpNoteReplacement: '別の動画を選ぶと前の変換結果とエラーは消去されます。保存操作後も、破棄する前には確認が表示されます。', helpNoteFallback: 'ブラウザーでプレビューできない動画でも、動画情報を読み取れた場合は変換を試せます。', helpNoteDevelopment: '変換に必要な処理は配布HTMLに含まれており、動画を外部サーバーへ送信せずブラウザー内で実行します。', helpOffline: '配布用HTMLは実行時通信を必要とせず、ローカルで直接開ける構成です。',
+          helpNotesTitle: '注意事項', helpNotePreview: 'プレビューで確認した速度でMP4へ変換できます。', helpNotePitch: '「音程を保つ」をOFFにすると、速度に合わせて声の高さも変わります。ブラウザーのプレビューと書き出し結果にはわずかな差が出る場合があります。', helpNoteMemory: '大きな動画では、端末性能やブラウザーのメモリ制限の影響を受ける場合があります。', helpNoteCancel: '変換中はキャンセルできます。再変換をキャンセルした場合や失敗した場合、前の結果とその自動ファイル名は残ります。編集したファイル名も維持します。', helpNoteReplacement: '別の動画を選ぶと前の変換結果とエラーは消去されます。保存操作後も、破棄する前には確認が表示されます。', helpNoteFallback: 'ブラウザーでプレビューできない動画でも、動画情報を読み取れた場合は変換を試せます。', helpNoteLocalRead: '標準版HTMLを直接開いて動画を読み取れない場合は、動画を端末に保存して選び直すか、別の対応ブラウザーでお試しください。', helpNoteDevelopment: '変換に必要な処理は配布HTMLに含まれており、動画を外部サーバーへ送信せずブラウザー内で実行します。', helpOffline: '配布用HTMLは実行時通信を必要とせず、ローカルで直接開ける構成です。',
           confirmTitle: '確認', confirmAction: '実行する', cancel: 'キャンセル', loadedToast: '動画を読み込みました'
         },
         en: {
@@ -3294,14 +3295,14 @@ The generated `ffmpeg.wasm` for `video-speed-changer` links FFmpeg with x264 and
           targetNeedSpeed: 'Required speed: {speed}×', targetInvalidZero: 'Enter a target duration longer than 0 seconds.', targetOutOfRange: 'This duration requires a speed outside the 0.25× to 4.00× range.',
           audioSettingsTitle: 'Audio', audioSettingsHint: 'Applied to export', preservePitchLabel: 'Preserve pitch', preservePitchBody: 'Keeps voices closer to their original pitch when speed changes.', preservePitchUnsupported: 'Pitch preservation may not be switchable in this browser.', noAudioLabel: 'Remove audio', noAudioBody: 'Removes audio from the exported video and mutes the preview.', sourceNoAudioNote: 'The source video has no audio, so audio settings are not needed.',
           outputSettingsTitle: 'Output', outputSettingsHint: 'Save as MP4', outputNameLabel: 'File name', qualityTitle: 'Quality', qualityHigh: 'High quality', qualityStandard: 'Standard', qualitySmall: 'Smaller file', qualityBody: 'Higher quality can create a larger file. Smaller file can reduce image quality.',
-          convertButton: 'Convert to MP4', reconvertButton: 'Convert with new settings', repeatConvertButton: 'Convert again with same settings', convertingLabel: 'Converting video', progressTimeLabel: 'Approx. media position', cancelConvertButton: 'Cancel conversion', cancellingLabel: 'Cancelling…', cancelledToast: 'Conversion cancelled. Your settings are unchanged.', technicalDetails: 'Technical details', showResult: 'View result', showPreviousResult: 'View previous result', outputOptionsTitle: 'Audio, quality and file name', downloadResultButton: 'Save MP4', editSettingsButton: 'Change settings', resultPreviewLabel: 'Preview of the converted video', resultDurationLabel: 'Video duration', resultSizeLabel: 'File size', resultStaleNotice: 'Settings changed. Save MP4 downloads the previous result.', convertSummary: '{speed}× · {audio} · {quality}', audioSummaryPreserve: 'Preserve pitch', audioSummaryShift: 'Shift pitch', audioSummaryNone: 'No audio', convertErrorMessage: 'Could not convert the video. Try again.', convertErrorMemory: 'The device may be low on memory. Close other tabs or try a shorter video.', convertErrorUnsupported: 'This video format could not be converted. Try another video.', convertErrorRuntime: 'Video conversion could not start. Reload the browser and try again.', wasmCspErrorMessage: 'Video conversion was blocked by the page security policy. Rebuild the distributable HTML.', saveStartedToast: 'Started saving the MP4', unsavedResultTitle: 'Discard the converted video?', unsavedResultMessage: 'Choosing another video will discard this result. If you have not saved the MP4 yet, save it first.', discardAndChoose: 'Discard and choose',
+          convertButton: 'Convert to MP4', reconvertButton: 'Convert with new settings', repeatConvertButton: 'Convert again with same settings', convertingLabel: 'Converting video', progressTimeLabel: 'Approx. media position', cancelConvertButton: 'Cancel conversion', cancellingLabel: 'Cancelling…', cancelledToast: 'Conversion cancelled. Your settings are unchanged.', technicalDetails: 'Technical details', showResult: 'View result', showPreviousResult: 'View previous result', outputOptionsTitle: 'Audio, quality and file name', downloadResultButton: 'Save MP4', editSettingsButton: 'Change settings', resultPreviewLabel: 'Preview of the converted video', resultDurationLabel: 'Video duration', resultSizeLabel: 'File size', resultStaleNotice: 'Settings changed. Save MP4 downloads the previous result.', convertSummary: '{speed}× · {audio} · {quality}', audioSummaryPreserve: 'Preserve pitch', audioSummaryShift: 'Shift pitch', audioSummaryNone: 'No audio', convertErrorRead: 'Could not read the source video. Save a copy to this device and select it again, or try another browser.', convertErrorMessage: 'Could not convert the video. Try again.', convertErrorMemory: 'The device may be low on memory. Close other tabs or try a shorter video.', convertErrorUnsupported: 'This video format could not be converted. Try another video.', convertErrorRuntime: 'Video conversion could not start. Reload the browser and try again.', wasmCspErrorMessage: 'Video conversion was blocked by the page security policy. Rebuild the distributable HTML.', saveStartedToast: 'Started saving the MP4', unsavedResultTitle: 'Discard the converted video?', unsavedResultMessage: 'Choosing another video will discard this result. If you have not saved the MP4 yet, save it first.', discardAndChoose: 'Discard and choose',
           sourceDetailsSummary: 'Source video information', durationLabel: 'Duration', resolutionLabel: 'Resolution', sizeLabel: 'File size', formatLabel: 'Format',
           developmentNote: 'v1.0.0 is the stable release. Loading, speed adjustment, conversion, and saving run in the browser.',
           helpBasicsTitle: 'How to use', helpStep1: 'Select Choose video to open a video.', helpStep2: 'Use the slider or enter a speed directly. Original video previews the selected speed.', helpStep3: 'To set the speed by duration, open Set by target duration. For 30 seconds, enter 0:30 and select Apply.', helpStep4: 'Open Audio, quality and file name if you need to make changes. Select Convert to MP4, review the result, then save it.',
            helpFormatsTitle: 'Formats', helpFormatsBody: 'Preview uses the browser’s native video playback support. If preview is unavailable but media information can be read, conversion can still be attempted.',
           helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'The selected video is handled only inside your browser. This app does not upload it to any server.',
           buildInfo: 'About this app', appVersion: 'Version', appLicense: 'App license', builtAt: 'Built at', licenseTextTitle: 'Full license text', thirdPartyTitle: 'Third-party libraries & licenses', hostedMtOnly: '(GitHub Pages MT only)', thirdPartySources: 'Licenses and source code',
-          helpNotesTitle: 'Notes', helpNotePreview: 'The selected preview speed can be converted and saved as MP4.', helpNotePitch: 'Turning Preserve pitch off changes voice pitch together with speed. Browser preview and export may differ slightly.', helpNoteMemory: 'Large videos can be affected by device performance and browser memory limits.', helpNoteCancel: 'You can cancel while converting. Cancelling or failing a reconversion keeps the previous result and its automatic filename. Your edited filename is preserved.', helpNoteReplacement: 'Choosing another video clears the previous result and errors. You will be asked to confirm even after requesting a download.', helpNoteFallback: 'If media information can be read, you can still try converting a video that the browser cannot preview.', helpNoteDevelopment: 'The conversion runtime is included in the distributable HTML, so selected videos are processed in the browser without being uploaded to an external server.', helpOffline: 'The distributable HTML needs no runtime network access and can be opened directly as a local file.',
+          helpNotesTitle: 'Notes', helpNotePreview: 'The selected preview speed can be converted and saved as MP4.', helpNotePitch: 'Turning Preserve pitch off changes voice pitch together with speed. Browser preview and export may differ slightly.', helpNoteMemory: 'Large videos can be affected by device performance and browser memory limits.', helpNoteCancel: 'You can cancel while converting. Cancelling or failing a reconversion keeps the previous result and its automatic filename. Your edited filename is preserved.', helpNoteReplacement: 'Choosing another video clears the previous result and errors. You will be asked to confirm even after requesting a download.', helpNoteFallback: 'If media information can be read, you can still try converting a video that the browser cannot preview.', helpNoteLocalRead: 'If the saved standard HTML cannot read a video, save a copy to this device and select it again, or try another supported browser.', helpNoteDevelopment: 'The conversion runtime is included in the distributable HTML, so selected videos are processed in the browser without being uploaded to an external server.', helpOffline: 'The distributable HTML needs no runtime network access and can be opened directly as a local file.',
           confirmTitle: 'Confirm', confirmAction: 'Continue', cancel: 'Cancel', loadedToast: 'Video loaded'
         }
       };
@@ -3677,6 +3678,7 @@ The generated `ffmpeg.wasm` for `video-speed-changer` links FFmpeg with x264 and
       function classifyConversionError(error) {
         const detail = String(error?.message || error || '');
         if (isAbortError(error)) return 'cancelled';
+        if (error?.name === 'NotReadableError') return 'read';
         if (error instanceof WebAssembly.CompileError || /wasm-unsafe-eval|unsafe-eval|Content Security Policy/i.test(detail)) return 'csp';
         if (/out of memory|memory access out of bounds|cannot enlarge memory|allocation failed|bad_alloc|ENOMEM|OOM/i.test(detail)) return 'memory';
         if (/invalid data|unsupported|decoder|demux|codec|could not open input|stream not found|moov atom not found/i.test(detail)) return 'unsupported';
@@ -3685,7 +3687,7 @@ The generated `ffmpeg.wasm` for `video-speed-changer` links FFmpeg with x264 and
       }
       function setConversionError(error) {
         const kind = classifyConversionError(error);
-        const key = kind === 'csp' ? 'wasmCspErrorMessage' : kind === 'memory' ? 'convertErrorMemory' : kind === 'unsupported' ? 'convertErrorUnsupported' : kind === 'runtime' ? 'convertErrorRuntime' : 'convertErrorMessage';
+        const key = kind === 'read' ? 'convertErrorRead' : kind === 'csp' ? 'wasmCspErrorMessage' : kind === 'memory' ? 'convertErrorMemory' : kind === 'unsupported' ? 'convertErrorUnsupported' : kind === 'runtime' ? 'convertErrorRuntime' : 'convertErrorMessage';
         $('#convertError').textContent = kind === 'cancelled' ? '' : translate(key);
         const detail = String(error?.stack || error?.message || error || '').trim();
         $('#convertErrorDetailText').textContent = detail;
@@ -3702,6 +3704,44 @@ The generated `ffmpeg.wasm` for `video-speed-changer` links FFmpeg with x264 and
         preview.hidden = !nativePreviewAvailable;
         $('#previewUnavailable').hidden = nativePreviewAvailable;
       }
+      // A local file may play on the page but fail to read inside a WebKit Worker.
+      // Keep bulk reads bounded and cancel them at the same source boundary as FFmpeg.
+      const DIRECT_READ_LIMIT = 32 * 1024 * 1024;
+      const READ_RETRY_LIMIT = 64 * 1024 * 1024;
+      function readSelectedVideo(file, signal) {
+        return new Promise((resolve, reject) => {
+          if (signal.aborted) { reject(new DOMException('Cancelled', 'AbortError')); return; }
+          const reader = new FileReader();
+          const stop = () => reader.abort();
+          const detach = () => signal.removeEventListener('abort', stop);
+          reader.onabort = () => { detach(); reject(new DOMException('Cancelled', 'AbortError')); };
+          reader.onerror = () => { detach(); reject(reader.error || new DOMException('Unreadable video', 'NotReadableError')); };
+          reader.onload = () => {
+            detach();
+            if (reader.result?.byteLength !== file.size) reject(new DOMException('Incomplete video', 'NotReadableError'));
+            else resolve(reader.result);
+          };
+          signal.addEventListener('abort', stop, { once: true });
+          try { reader.readAsArrayBuffer(file); }
+          catch (error) { detach(); reject(error); }
+        });
+      }
+      async function runVideoJob(runner, file, options) {
+        const local = RUNTIME_THREADING === 'single-thread' && location.protocol === 'file:';
+        const { signal } = options;
+        const run = (data, workerfs) => {
+          if (signal.aborted) throw new DOMException('Cancelled', 'AbortError');
+          return runner.run({ ...options, files: [{ name: '/workerfs/input.bin', data, workerfs }] });
+        };
+        if (!local || file.size > DIRECT_READ_LIMIT) {
+          try { return await run(file, true); }
+          catch (error) {
+            if (!local || signal.aborted || error?.name !== 'NotReadableError' || file.size > READ_RETRY_LIMIT) throw error;
+          }
+        }
+        const bytes = await readSelectedVideo(file, signal);
+        return run(bytes, false);
+      }
       async function inspectSourceWithFfmpeg(file, token, fast = false) {
         if (!window.BrowserFFmpeg?.videoSpeedChangerInspectArgs || !window.BrowserFFmpeg?.decodeJsonOutput) throw new Error('Video inspection runtime is unavailable.');
         sourceInspectController?.abort();
@@ -3710,8 +3750,7 @@ The generated `ffmpeg.wasm` for `video-speed-changer` links FFmpeg with x264 and
         if (!asyncState.isCurrent(token)) { controller.abort(); return null; }
         const output = '/inspect.json';
         try {
-          const result = await runner.run({
-            files: [{ name: '/workerfs/input.bin', data: file, workerfs: true }],
+          const result = await runVideoJob(runner, file, {
             outputs: [output],
             args: BrowserFFmpeg.videoSpeedChangerInspectArgs({ input: '/workerfs/input.bin', output, fast }),
             signal: controller.signal
@@ -3842,8 +3881,7 @@ The generated `ffmpeg.wasm` for `video-speed-changer` links FFmpeg with x264 and
           const runner = await getFfmpegRunner();
           if (runId !== conversionGeneration || controller.signal.aborted) throw new DOMException('Conversion cancelled.', 'AbortError');
           const output = '/output.mp4';
-          const result = await runner.run({
-            files: [{ name: '/workerfs/input.bin', data: currentFile, workerfs: true }],
+          const result = await runVideoJob(runner, currentFile, {
             outputs: [output],
             args: BrowserFFmpeg.videoSpeedChangerArgs({ input: '/workerfs/input.bin', output, rate: currentSpeed, encoderSpeed: 'fast', crf: QUALITY_PRESETS[quality].crf, audioBitrateKbps: 128, preservePitch: $('#preservePitchInput').checked, noAudio: $('#noAudioInput').checked }),
             signal: controller.signal,

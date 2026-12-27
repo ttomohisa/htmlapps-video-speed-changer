@@ -5,7 +5,7 @@
 One editable app template produces independent ST and MT distributions. Both share the speed-changing UI, local media handling, source/result lifecycle and output formats.
 
 ```text
-app.config.json                     Product version (1.1.4)
+app.config.json                     Product version (1.1.7)
 APP_SPEC.md                         Product and acceptance contract
 src/index.template.html             Shared editable application
 ffmpeg.release.json                 Builder v1.10.9 profile/variant selection
@@ -41,6 +41,8 @@ Configured npm dependencies remain pinned to exact versions and verified tarball
 The build manifest determines ST versus MT; runtime selection is not inferred from a URL. ST uses the compatible single-thread runtime and works directly via `file://`. MT embeds pthread support and requires non-file loading, cross-origin isolation and SharedArrayBuffer before cached/fresh loader use, conversion or fallback inspection. Unsupported MT remains readable with localized guidance and a standard-app link; it does not silently fetch or substitute a different runtime.
 
 MT budgets: pool 8, video decoder 2, H.264 encoder 4, x264 lookahead 1; audio and filtergraphs stay single-threaded. Device/browser memory and actual media determine performance.
+
+When opened directly, the standard build reads videos up to 32 MiB on the page. For videos over 32 MiB and up to 64 MiB, it tries the worker first and retries once on the page only if the worker reports a file read error. Larger files keep the streaming file input. If your browser cannot read a file, try a copy stored on your device or open the HTML in another supported browser.
 
 Changing source is a generation boundary. Abort old work, clear prior derived metadata/errors/results, revoke obsolete Blob URLs, and reject late progress/result/error/finalization callbacks. Cancelling/failing a reconversion retains any valid previous result with its own settings and automatic filename. Only a successful replacement updates that pair. User-edited filenames survive attempts on the same source.
 
